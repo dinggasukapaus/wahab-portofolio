@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <radialGradient id="a1" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#78350F" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#111114"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="#111114"/>
+  <rect width="960" height="540" fill="url(#a1)"/>
+  <ellipse cx="480" cy="255" rx="115" ry="145" fill="#D6B298" fill-opacity="0.28" stroke="#F5D0B5" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="480" cy="255" r="190" stroke="#E5A93C" stroke-opacity="0.25" stroke-dasharray="5 7" stroke-width="1.5"/>
+  <text x="480" y="455" text-anchor="middle" fill="#D4D4D8" font-family="monospace" font-size="14" letter-spacing="3">BEAUTY RETOUCH • 16-BIT</text>
+</svg>

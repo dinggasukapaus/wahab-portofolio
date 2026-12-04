@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="ba1" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </radialGradient>
+    <radialGradient id="skin1" cx="46%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#F7D7C4"/>
+      <stop offset="65%" stop-color="#D9A78C"/>
+      <stop offset="100%" stop-color="#9A6B52"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="#09090B"/>
+  <rect width="800" height="600" fill="url(#ba1)"/>
+  <ellipse cx="400" cy="295" rx="145" ry="185" fill="url(#skin1)"/>
+  <ellipse cx="400" cy="295" rx="145" ry="185" stroke="#FDE68A" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="400" y="545" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="14">DODGE &amp; BURN • COLOR GRADED</text>
+</svg>

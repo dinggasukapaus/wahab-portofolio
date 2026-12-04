@@ -1,0 +1,50 @@
+---
+import { landing, withBase } from '../lib/content';
+
+const { trustBar } = landing;
+---
+
+{trustBar?.enabled && (
+  <section class="border-b border-zinc-800/80 bg-zinc-950/90">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      {trustBar.stats && trustBar.stats.length > 0 && (
+        <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
+          {trustBar.stats.map((stat) => (
+            <div class="border-l border-zinc-800 pl-4">
+              <div class="font-display text-2xl font-bold text-zinc-100 sm:text-3xl">
+                {stat.value}
+              </div>
+              <div class="mt-1 text-xs text-zinc-400 sm:text-sm">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {trustBar.clientLogos && trustBar.clientLogos.length > 0 && (
+        <div class="mt-8 border-t border-zinc-900 pt-6">
+          <p class="font-mono-spec mb-4 text-[11px] uppercase tracking-widest text-zinc-500">
+            Brand & Studio Kolaborasi
+          </p>
+          <div class="grid grid-cols-2 items-center gap-6 sm:grid-cols-3 md:grid-cols-5">
+            {trustBar.clientLogos.map((client) => (
+              <div class="flex items-center justify-center rounded-lg border border-zinc-900 bg-zinc-900/30 px-4 py-3 opacity-80 transition hover:border-zinc-800 hover:opacity-100">
+                {client.logo ? (
+                  <img
+                    src={withBase(client.logo)}
+                    alt={client.name}
+                    class="h-6 w-auto max-w-full object-contain"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span class="font-display text-xs font-semibold tracking-widest text-zinc-400">
+                    {client.name}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+)}

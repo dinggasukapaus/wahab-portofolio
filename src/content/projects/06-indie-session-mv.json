@@ -1,0 +1,15 @@
+{
+  "title": "Orbit Documentary — Short Feature",
+  "category": "color-grading",
+  "aspectRatio": "16:9",
+  "client": "Orbit Media Originals",
+  "role": "Finishing Editor & Colorist",
+  "durationOrCount": "08:20",
+  "tools": "DaVinci Resolve Studio, Premiere Pro",
+  "thumbnail": "/media/photos/project-doc.svg",
+  "previewLoop": "",
+  "fullVideoUrl": "https://vimeo.com/76979871",
+  "summary": "Menyamakan warna dari 3 kamera berbeda (RED, Sony FX3, dan Drone) dalam dokumenter arsitektur agar konsisten dari awal hingga akhir film.",
+  "featured": true,
+  "order": 6
+}

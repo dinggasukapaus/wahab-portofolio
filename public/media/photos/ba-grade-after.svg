@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#042F2E"/>
+      <stop offset="55%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#451A03"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg2)"/>
+  <rect x="90" y="140" width="620" height="310" rx="14" fill="#0F172A" stroke="#E5A93C" stroke-opacity="0.7" stroke-width="2"/>
+  <circle cx="260" cy="285" r="85" fill="#F59E0B" fill-opacity="0.85"/>
+  <polygon points="340,420 490,220 650,420" fill="#14B8A6" fill-opacity="0.65"/>
+  <text x="400" y="545" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="14">ACESCCT • TEAL &amp; AMBER 35MM</text>
+</svg>

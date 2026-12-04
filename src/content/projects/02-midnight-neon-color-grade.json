@@ -1,0 +1,15 @@
+{
+  "title": "Midnight Neon — Music Video Grade",
+  "category": "color-grading",
+  "aspectRatio": "16:9",
+  "client": "Sora & The Echo",
+  "role": "Senior Colorist",
+  "durationOrCount": "03:40",
+  "tools": "DaVinci Resolve Studio (ACEScct)",
+  "thumbnail": "/media/photos/project-neon.svg",
+  "previewLoop": "",
+  "fullVideoUrl": "https://vimeo.com/76979871",
+  "summary": "Menerjemahkan footage Sony S-Log3 dalam kondisi low-light menjadi palet teal-amber sinematik dengan halation film 35mm serta isolasi skin tone tetap natural.",
+  "featured": true,
+  "order": 2
+}

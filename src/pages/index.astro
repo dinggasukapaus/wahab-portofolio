@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import { site, withBase } from '../lib/content';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import TrustBar from '../components/TrustBar.astro';
+import PortfolioGrid from '../components/PortfolioGrid.astro';
+import BeforeAfterShowcase from '../components/BeforeAfterShowcase.astro';
+import WorkflowSection from '../components/WorkflowSection.astro';
+import PricingSection from '../components/PricingSection.astro';
+import TestimonialsAndFaq from '../components/TestimonialsAndFaq.astro';
+import FooterCta from '../components/FooterCta.astro';
+
+const metaTitle = site.seo?.metaTitle || site.brandName;
+const metaDesc = site.seo?.metaDescription || site.brandTagline;
+const ogImage = site.seo?.ogImage ? withBase(site.seo.ogImage) : '';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDesc} />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDesc} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-zinc-950 text-zinc-100 antialiased">
+    <Navbar />
+    <main>
+      <Hero />
+      <TrustBar />
+      <PortfolioGrid />
+      <BeforeAfterShowcase />
+      <WorkflowSection />
+      <PricingSection />
+      <TestimonialsAndFaq />
+    </main>
+    <FooterCta />
+  </body>
+</html>

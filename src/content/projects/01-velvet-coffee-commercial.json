@@ -1,0 +1,15 @@
+{
+  "title": "Velvet Roast — Brand Launch Film",
+  "category": "video-editing",
+  "aspectRatio": "16:9",
+  "client": "Velvet Roast Coffee",
+  "role": "Lead Video Editor & Sound Designer",
+  "durationOrCount": "01:15",
+  "tools": "Premiere Pro, After Effects, DaVinci Resolve",
+  "thumbnail": "/media/photos/project-velvet.svg",
+  "previewLoop": "",
+  "fullVideoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+  "summary": "Menyusun 45 menit raw footage makro seduh kopi menjadi film peluncuran berdurasi 75 detik dengan sound design foley yang intens dan pacing ritmis.",
+  "featured": true,
+  "order": 1
+}

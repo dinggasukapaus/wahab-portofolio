@@ -1,0 +1,21 @@
+{
+  "tab": "photo",
+  "packageName": "Product & E-Commerce",
+  "targetAudience": "Brand skincare, F&B, aksesoris & katalog marketplace",
+  "priceLabel": "Rp 75.000",
+  "pricePrefix": "Mulai dari",
+  "unit": "/ foto",
+  "highlighted": false,
+  "badgeText": "Diskon >20 SKU",
+  "turnaround": "2–4 hari kerja",
+  "revisions": "2x revisi detail",
+  "features": [
+    "Background cleanup atau isolasi latar bersih",
+    "Hilangkan debu, goresan & pantulan berlebih",
+    "Akurasi warna produk sesuai fisik asli",
+    "Penyesuaian rasio Marketplace, Banner & IG",
+    "Struktur penamaan file rapi per SKU"
+  ],
+  "ctaLabel": "Pilih Paket Produk",
+  "order": 6
+}

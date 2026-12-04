@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#52525B"/>
+  <rect x="90" y="140" width="620" height="310" rx="14" fill="#71717A" stroke="#A1A1AA" stroke-width="2"/>
+  <circle cx="260" cy="285" r="85" fill="#9CA3AF"/>
+  <polygon points="340,420 490,220 650,420" fill="#8C939E"/>
+  <text x="400" y="545" text-anchor="middle" fill="#D4D4D8" font-family="monospace" font-size="14">SONY S-LOG3 • FLAT PROFILE</text>
+</svg>

@@ -1,0 +1,301 @@
+---
+import { landing, getProjects, withBase, getVideoEmbed } from '../lib/content';
+
+const { worksSection } = landing;
+const projects = getProjects().filter((p) => p.featured !== false);
+
+const categoryLabels: Record<string, string> = {
+  'video-editing': 'Video Editing',
+  'color-grading': 'Color Grading',
+  'photo-retouching': 'Photo Retouching',
+};
+---
+
+{worksSection?.enabled && (
+  <section id="work" class="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          {worksSection.eyebrow && (
+            <p class="font-mono-spec text-xs uppercase tracking-widest text-amber-400">
+              {worksSection.eyebrow}
+            </p>
+          )}
+          <h2 class="font-display mt-2 text-2xl font-bold text-zinc-100 sm:text-4xl">
+            {worksSection.title}
+          </h2>
+          {worksSection.subtitle && (
+            <p class="mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
+              {worksSection.subtitle}
+            </p>
+          )}
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori karya">
+          {[
+            { id: 'all', label: 'Semua' },
+            { id: 'video-editing', label: 'Video Editing' },
+            { id: 'color-grading', label: 'Color Grading' },
+            { id: 'photo-retouching', label: 'Photo Retouching' },
+          ].map((tab, idx) => (
+            <button
+              type="button"
+              data-filter-btn={tab.id}
+              class={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition sm:text-sm ${
+                idx === 0
+                  ? 'border-amber-400 bg-amber-400 text-zinc-950'
+                  : 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-zinc-700 hover:text-white'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project, index) => {
+          const embed = getVideoEmbed(project.fullVideoUrl);
+          return (
+            <article
+              data-project-card
+              data-category={project.category}
+              data-title={project.title}
+              data-client={project.client || ''}
+              data-role={project.role || ''}
+              data-duration={project.durationOrCount || ''}
+              data-tools={project.tools || ''}
+              data-summary={project.summary || ''}
+              data-thumb={withBase(project.thumbnail)}
+              data-embed-type={embed.type}
+              data-embed-src={embed.src}
+              class="group cursor-pointer overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-900/40 transition hover:border-amber-400/60"
+            >
+              <div class="relative aspect-video overflow-hidden bg-zinc-900">
+                <img
+                  src={withBase(project.thumbnail)}
+                  alt={project.title}
+                  loading="lazy"
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                {project.previewLoop && (
+                  <video
+                    src={withBase(project.previewLoop)}
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    class="project-hover-video pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  />
+                )}
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent" />
+
+                <div class="absolute top-3 left-3 flex items-center gap-2">
+                  <span class="rounded-full border border-zinc-700/80 bg-zinc-950/80 px-2.5 py-1 text-[11px] font-medium text-zinc-200 backdrop-blur-sm">
+                    {categoryLabels[project.category] || project.category}
+                  </span>
+                </div>
+
+                {project.durationOrCount && (
+                  <span class="font-mono-spec absolute top-3 right-3 rounded-md bg-zinc-950/80 px-2 py-0.5 text-[11px] text-zinc-300">
+                    {project.durationOrCount}
+                  </span>
+                )}
+
+                <div class="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full border border-zinc-700 bg-zinc-950/80 text-zinc-100 transition group-hover:border-amber-400 group-hover:bg-amber-400 group-hover:text-zinc-950">
+                  {embed.type !== 'none' ? (
+                    <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  ) : (
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                  )}
+                </div>
+              </div>
+
+              <div class="p-5">
+                <p class="font-mono-spec text-[11px] uppercase tracking-wider text-zinc-400">
+                  {project.client || `Project #${index + 1}`}
+                </p>
+                <h3 class="font-display mt-1 text-lg font-semibold text-zinc-100 group-hover:text-amber-300">
+                  {project.title}
+                </h3>
+                {project.role && (
+                  <p class="mt-1 text-xs text-zinc-400">{project.role}</p>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Project Case Study Modal -->
+    <div
+      id="project-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Detail Proyek"
+    >
+      <div class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-zinc-800 px-5 py-3.5">
+          <div>
+            <p id="pm-client" class="font-mono-spec text-[11px] uppercase tracking-widest text-amber-400" />
+            <h3 id="pm-title" class="font-display text-lg font-bold text-zinc-100" />
+          </div>
+          <button
+            type="button"
+            id="pm-close"
+            class="cursor-pointer rounded-lg border border-zinc-800 px-2.5 py-1 text-xs text-zinc-300 hover:border-zinc-600 hover:text-white"
+          >
+            Tutup ✕
+          </button>
+        </div>
+
+        <div id="pm-media" class="aspect-video w-full bg-black" />
+
+        <div class="space-y-4 p-5 sm:p-6">
+          <div class="flex flex-wrap gap-3 text-xs text-zinc-300">
+            <span id="pm-role" class="rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1" />
+            <span id="pm-duration" class="font-mono-spec rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1" />
+            <span id="pm-tools" class="rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-amber-300" />
+          </div>
+          <p id="pm-summary" class="text-sm leading-relaxed text-zinc-300" />
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-project-card]');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.filterBtn;
+
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-amber-400', active);
+        b.classList.toggle('bg-amber-400', active);
+        b.classList.toggle('text-zinc-950', active);
+        b.classList.toggle('border-zinc-800', !active);
+        b.classList.toggle('bg-zinc-900/70', !active);
+        b.classList.toggle('text-zinc-300', !active);
+      });
+
+      cards.forEach((card) => {
+        const show = target === 'all' || card.dataset.category === target;
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+
+  // Hover video preview playback
+  cards.forEach((card) => {
+    const hoverVideo = card.querySelector<HTMLVideoElement>('.project-hover-video');
+    if (hoverVideo) {
+      card.addEventListener('mouseenter', () => {
+        hoverVideo.play().catch(() => {});
+      });
+      card.addEventListener('mouseleave', () => {
+        hoverVideo.pause();
+        hoverVideo.currentTime = 0;
+      });
+    }
+  });
+
+  // Case study modal
+  const pModal = document.getElementById('project-modal');
+  const pClose = document.getElementById('pm-close');
+  const pMedia = document.getElementById('pm-media');
+  const pTitle = document.getElementById('pm-title');
+  const pClient = document.getElementById('pm-client');
+  const pRole = document.getElementById('pm-role');
+  const pDuration = document.getElementById('pm-duration');
+  const pTools = document.getElementById('pm-tools');
+  const pSummary = document.getElementById('pm-summary');
+
+  function closeProjectModal() {
+    if (!pModal || !pMedia) return;
+    pMedia.innerHTML = '';
+    pModal.classList.add('hidden');
+    pModal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      if (!pModal || !pMedia) return;
+      const title = card.dataset.title || '';
+      const client = card.dataset.client || '';
+      const role = card.dataset.role || '';
+      const duration = card.dataset.duration || '';
+      const tools = card.dataset.tools || '';
+      const summary = card.dataset.summary || '';
+      const thumb = card.dataset.thumb || '';
+      const embedType = card.dataset.embedType || 'none';
+      const embedSrc = card.dataset.embedSrc || '';
+
+      if (pTitle) pTitle.textContent = title;
+      if (pClient) pClient.textContent = client;
+      if (pRole) {
+        pRole.textContent = role;
+        pRole.classList.toggle('hidden', !role);
+      }
+      if (pDuration) {
+        pDuration.textContent = duration;
+        pDuration.classList.toggle('hidden', !duration);
+      }
+      if (pTools) {
+        pTools.textContent = tools;
+        pTools.classList.toggle('hidden', !tools);
+      }
+      if (pSummary) pSummary.textContent = summary;
+
+      pMedia.innerHTML = '';
+      if (embedType === 'video' && embedSrc) {
+        const video = document.createElement('video');
+        video.src = embedSrc;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.className = 'h-full w-full object-contain';
+        pMedia.appendChild(video);
+      } else if (embedType === 'iframe' && embedSrc) {
+        const iframe = document.createElement('iframe');
+        iframe.src = embedSrc;
+        iframe.className = 'h-full w-full';
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+        iframe.allowFullscreen = true;
+        pMedia.appendChild(iframe);
+      } else if (thumb) {
+        const img = document.createElement('img');
+        img.src = thumb;
+        img.alt = title;
+        img.className = 'h-full w-full object-contain';
+        pMedia.appendChild(img);
+      }
+
+      pModal.classList.remove('hidden');
+      pModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  pClose?.addEventListener('click', closeProjectModal);
+  pModal?.addEventListener('click', (e) => {
+    if (e.target === pModal) closeProjectModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && pModal && !pModal.classList.contains('hidden')) {
+      closeProjectModal();
+    }
+  });
+</script>

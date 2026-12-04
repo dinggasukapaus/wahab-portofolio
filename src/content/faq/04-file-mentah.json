@@ -1,0 +1,5 @@
+{
+  "question": "Apakah saya bisa mendapatkan file proyek mentah (.prproj, .drp, atau .psd)?",
+  "answer": "Bisa. Secara default paket sudah mencakup file final siap tayang (MP4/MOV/JPEG/TIFF). Jika tim internal Anda membutuhkan file proyek lengkap dengan layer/node, tersedia add-on Project File Mentah (+35% dari nilai paket).",
+  "order": 4
+}

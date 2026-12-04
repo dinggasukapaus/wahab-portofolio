@@ -1,0 +1,21 @@
+{
+  "tab": "retainer",
+  "packageName": "Growth Content (Video + Foto)",
+  "targetAudience": "Brand aktif, UMKM berkembang & kreator dengan jadwal rutin",
+  "priceLabel": "Rp 4.250.000",
+  "pricePrefix": "Paket Hemat",
+  "unit": "/ bulan",
+  "highlighted": true,
+  "badgeText": "Hemat 20%",
+  "turnaround": "48 jam per aset",
+  "revisions": "2x revisi per aset",
+  "features": [
+    "10 Video Short-Form (Reels/TikTok/Shorts) per bulan",
+    "15 Foto Produk / Lifestyle Retouched siap posting",
+    "Prioritas antrean pengerjaan (48 jam first draft)",
+    "Konsistensi tone warna & gaya visual brand",
+    "Folder arsip & kalender pengiriman terstruktur"
+  ],
+  "ctaLabel": "Booking Slot Retainer",
+  "order": 7
+}

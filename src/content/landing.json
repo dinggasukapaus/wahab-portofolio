@@ -1,0 +1,103 @@
+{
+  "hero": {
+    "availabilityBadge": "Available for Bookings — Slot Minggu Ini Terbuka",
+    "headline": "Mengubah Footage & Foto Mentah Menjadi Visual Kelas Komersial.",
+    "subheadline": "Spesialis Video Editing, Cinematic Color Grading, dan High-End Photo Retouching untuk brand, agensi kreatif, fotografer, dan content creator.",
+    "primaryCtaLabel": "Tonton Showreel",
+    "secondaryCtaLabel": "Lihat Pricelist",
+    "showreelUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+    "heroPoster": "/media/photos/hero-poster.svg",
+    "heroLoopVideo": ""
+  },
+  "trustBar": {
+    "enabled": true,
+    "stats": [
+      { "value": "180+", "label": "Proyek Video Selesai" },
+      { "value": "1.400+", "label": "Foto Di-Retouch" },
+      { "value": "48 Jam", "label": "Rata-rata First Draft" },
+      { "value": "4K / 10-Bit", "label": "Color Pipeline" }
+    ],
+    "clientLogos": [
+      { "name": "VELVET ROAST", "logo": "/media/logos/client-velvet.svg" },
+      { "name": "AURORA SKIN", "logo": "/media/logos/client-aurora.svg" },
+      { "name": "KINETIC LAB", "logo": "/media/logos/client-kinetic.svg" },
+      { "name": "NOIR ATELIER", "logo": "/media/logos/client-noir.svg" },
+      { "name": "ORBIT MEDIA", "logo": "/media/logos/client-orbit.svg" }
+    ]
+  },
+  "worksSection": {
+    "enabled": true,
+    "eyebrow": "SELECTED WORKS",
+    "title": "Kurasi Karya Photo & Video",
+    "subtitle": "Pilih kategori untuk melihat standar pacing editing, color grading, dan detail retouching kami."
+  },
+  "beforeAfterSection": {
+    "enabled": true,
+    "eyebrow": "THE DIFFERENCE",
+    "title": "Transparansi Proses: Before & After",
+    "subtitle": "Geser slider ke kiri atau kanan untuk membandingkan materi mentah (RAW / Log) dengan hasil akhir yang siap tayang."
+  },
+  "workflowSection": {
+    "enabled": true,
+    "eyebrow": "WORKFLOW & TOOLS",
+    "title": "Proses Kerja Rapi & Terstruktur",
+    "steps": [
+      {
+        "stepNumber": "01",
+        "title": "Kirim Brief & Raw File",
+        "description": "Unggah materi mentah ke Google Drive atau Frame.io beserta referensi mood, musik, dan target rasio."
+      },
+      {
+        "stepNumber": "02",
+        "title": "Editing & Color Pass",
+        "description": "Kami menyusun alur cerita, ritme cut, sound design, atau retouching detail dengan manajemen warna terkalibrasi."
+      },
+      {
+        "stepNumber": "03",
+        "title": "Review & Revisi Terarah",
+        "description": "Anda menerima preview beresolusi bersih untuk memberi catatan revisi berbasis timestamp atau detail foto."
+      },
+      {
+        "stepNumber": "04",
+        "title": "Final Master Delivery",
+        "description": "File final siap tayang (16:9, 9:16, TIFF/JPEG/PSD) dikirim rapi tanpa watermark setelah pelunasan."
+      }
+    ],
+    "toolsTitle": "Pipeline & Software Standar Industri",
+    "tools": [
+      { "name": "DaVinci Resolve Studio", "category": "Color Grading & Finishing", "icon": "" },
+      { "name": "Adobe Premiere Pro", "category": "Commercial & Narrative Cut", "icon": "" },
+      { "name": "After Effects", "category": "Motion Graphics & Cleanup", "icon": "" },
+      { "name": "Adobe Photoshop", "category": "High-End Retouching", "icon": "" },
+      { "name": "Capture One Pro", "category": "RAW Processing & Tethering", "icon": "" }
+    ]
+  },
+  "pricingSection": {
+    "enabled": true,
+    "eyebrow": "RATE CARD & PACKAGES",
+    "title": "Investasi Jelas, Tanpa Biaya Tersembunyi",
+    "subtitle": "Pilih kategori layanan sesuai kebutuhan proyek Anda. Klik paket untuk langsung konsultasi via WhatsApp.",
+    "tabLabels": {
+      "video": "Video Editing",
+      "photo": "Photo Editing",
+      "retainer": "Paket Bulanan"
+    }
+  },
+  "testimonialsSection": {
+    "enabled": true,
+    "eyebrow": "CLIENT FEEDBACK",
+    "title": "Dipercaya Kreator, Fotografer & Brand"
+  },
+  "faqSection": {
+    "enabled": true,
+    "eyebrow": "FAQ",
+    "title": "Pertanyaan yang Sering Diajukan"
+  },
+  "footerCta": {
+    "headline": "Siap Meningkatkan Kualitas Visual Proyek Anda?",
+    "subheadline": "Kirimkan link brief atau raw footage Anda hari ini. Kami balas dengan estimasi waktu dan penawaran terbaik dalam kurang dari 2 jam kerja.",
+    "primaryButtonLabel": "Chat via WhatsApp",
+    "secondaryButtonLabel": "Kirim Brief via Email",
+    "copyrightText": "© 2026 Kala Visual Studio. Dikelola dengan Pages CMS & GitHub Pages."
+  }
+}

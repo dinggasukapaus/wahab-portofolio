@@ -1,0 +1,30 @@
+{
+  "brandName": "KALA VISUAL",
+  "brandTagline": "Photo Retouching & Video Post-Production",
+  "logoImage": "/media/logos/kala-mark.svg",
+  "navLinks": [
+    { "label": "Karya", "href": "#work" },
+    { "label": "Before/After", "href": "#before-after" },
+    { "label": "Alur Kerja", "href": "#workflow" },
+    { "label": "Pricelist", "href": "#pricing" },
+    { "label": "FAQ", "href": "#faq" }
+  ],
+  "navCtaLabel": "Book Project",
+  "contact": {
+    "whatsappNumber": "6281234567890",
+    "whatsappDefaultMsg": "Halo Kala Visual, saya ingin konsultasi mengenai jasa photo/video editing.",
+    "email": "hello@kalavisual.example.com",
+    "bookingUrl": "",
+    "socials": [
+      { "platform": "Instagram", "url": "https://instagram.com" },
+      { "platform": "Behance", "url": "https://behance.net" },
+      { "platform": "YouTube", "url": "https://youtube.com" },
+      { "platform": "Vimeo", "url": "https://vimeo.com" }
+    ]
+  },
+  "seo": {
+    "metaTitle": "Kala Visual — Photo Retouching, Color Grading & Video Editing",
+    "metaDescription": "Jasa photo editing, high-end retouching, color grading, dan video editing profesional untuk brand, agensi, dan kreator.",
+    "ogImage": "/media/photos/hero-poster.svg"
+  }
+}

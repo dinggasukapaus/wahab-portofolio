@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="pr2" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#E5A93C" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#27272A"/>
+      <stop offset="50%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="#09090B"/>
+  <rect width="800" height="600" fill="url(#pr2)"/>
+  <rect x="330" y="140" width="140" height="290" rx="22" fill="url(#glass)" stroke="#E5A93C" stroke-opacity="0.7" stroke-width="2"/>
+  <rect x="360" y="95" width="80" height="45" rx="6" fill="#E5A93C"/>
+  <rect x="352" y="245" width="96" height="80" rx="6" fill="#18181B" stroke="#E5A93C" stroke-opacity="0.5"/>
+  <text x="400" y="290" text-anchor="middle" fill="#F4F4F5" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="2">AURORA</text>
+  <text x="400" y="545" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="14">CLEANED • COLOR MATCHED</text>
+</svg>

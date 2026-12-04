@@ -1,0 +1,21 @@
+{
+  "tab": "video",
+  "packageName": "Commercial & Color Grading",
+  "targetAudience": "Brand campaign, TVC/digital ads, MV & proyek agensi",
+  "priceLabel": "Rp 2.500.000",
+  "pricePrefix": "Mulai dari",
+  "unit": "/ proyek",
+  "highlighted": false,
+  "badgeText": "Pro Pipeline",
+  "turnaround": "5–10 hari kerja",
+  "revisions": "3x revisi terstruktur",
+  "features": [
+    "Multi-cam sync & editing naratif tingkat lanjut",
+    "Color grading DaVinci Resolve (ACES / Film Look)",
+    "Ekspor multi-rasio (16:9 Master + 9:16 Ads Cutdown)",
+    "Audio mixing & master H.264 / ProRes",
+    "Dedicated review link via Frame.io / Google Drive"
+  ],
+  "ctaLabel": "Konsultasi Commercial",
+  "order": 3
+}

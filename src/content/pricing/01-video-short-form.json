@@ -1,0 +1,21 @@
+{
+  "tab": "video",
+  "packageName": "Short-Form / Reels & TikTok",
+  "targetAudience": "Content creator, personal branding & iklan promo cepat",
+  "priceLabel": "Rp 350.000",
+  "pricePrefix": "Mulai dari",
+  "unit": "/ video",
+  "highlighted": false,
+  "badgeText": "",
+  "turnaround": "1–2 hari kerja",
+  "revisions": "2x revisi minor",
+  "features": [
+    "Durasi akhir 15–60 detik (rasio vertikal 9:16)",
+    "Raw footage maksimal 15 menit",
+    "Dynamic pacing cut & transisi ritmis",
+    "Basic color correction & audio leveling",
+    "Kinetic subtitle + musik & SFX bebas royalti"
+  ],
+  "ctaLabel": "Pilih Paket Short-Form",
+  "order": 1
+}

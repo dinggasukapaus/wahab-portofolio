@@ -1,0 +1,21 @@
+{
+  "tab": "video",
+  "packageName": "Long-Form / YouTube & Profile",
+  "targetAudience": "YouTuber, podcast visual, company profile & dokumentasi",
+  "priceLabel": "Rp 1.150.000",
+  "pricePrefix": "Mulai dari",
+  "unit": "/ video",
+  "highlighted": true,
+  "badgeText": "Best Seller",
+  "turnaround": "3–5 hari kerja",
+  "revisions": "2x revisi terarah",
+  "features": [
+    "Durasi akhir 3–12 menit (16:9 Full HD / 4K)",
+    "Storyline assembly & kurasi B-roll",
+    "Motion graphics (lower third, title, callout)",
+    "Color grading konsisten antar kamera",
+    "Sound design & pembersihan noise audio"
+  ],
+  "ctaLabel": "Pilih Paket Long-Form",
+  "order": 2
+}

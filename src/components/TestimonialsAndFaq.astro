@@ -1,0 +1,86 @@
+---
+import { landing, getTestimonials, getFaqItems, withBase } from '../lib/content';
+
+const { testimonialsSection, faqSection } = landing;
+const testimonials = getTestimonials();
+const faqs = getFaqItems();
+---
+
+{testimonialsSection?.enabled && testimonials.length > 0 && (
+  <section id="testimonials" class="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        {testimonialsSection.eyebrow && (
+          <p class="font-mono-spec text-xs uppercase tracking-widest text-amber-400">
+            {testimonialsSection.eyebrow}
+          </p>
+        )}
+        <h2 class="font-display mt-2 text-2xl font-bold text-zinc-100 sm:text-4xl">
+          {testimonialsSection.title}
+        </h2>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {testimonials.map((t) => (
+          <blockquote class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6">
+            <p class="text-sm leading-relaxed text-zinc-300">"{t.quote}"</p>
+            <footer class="mt-6 flex items-center gap-3 border-t border-zinc-800/80 pt-4">
+              {t.avatar ? (
+                <img
+                  src={withBase(t.avatar)}
+                  alt={t.clientName}
+                  class="h-10 w-10 rounded-full object-cover"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="font-display flex h-10 w-10 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-xs font-bold text-amber-300">
+                  {t.clientName.slice(0, 2).toUpperCase()}
+                </div>
+              )}
+              <div>
+                <div class="text-sm font-semibold text-zinc-100">{t.clientName}</div>
+                {t.clientRole && (
+                  <div class="text-xs text-zinc-400">{t.clientRole}</div>
+                )}
+              </div>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{faqSection?.enabled && faqs.length > 0 && (
+  <section id="faq" class="border-b border-zinc-800/80 bg-zinc-950/70 py-16 sm:py-24">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="text-center">
+        {faqSection.eyebrow && (
+          <p class="font-mono-spec text-xs uppercase tracking-widest text-amber-400">
+            {faqSection.eyebrow}
+          </p>
+        )}
+        <h2 class="font-display mt-2 text-2xl font-bold text-zinc-100 sm:text-4xl">
+          {faqSection.title}
+        </h2>
+      </div>
+
+      <div class="mt-10 space-y-3">
+        {faqs.map((faq, idx) => (
+          <details
+            open={idx === 0}
+            class="group rounded-2xl border border-zinc-800 bg-zinc-900/40 px-5 py-4 transition open:border-zinc-700"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-zinc-100 sm:text-base">
+              <span>{faq.question}</span>
+              <span class="shrink-0 text-amber-400 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+              {faq.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

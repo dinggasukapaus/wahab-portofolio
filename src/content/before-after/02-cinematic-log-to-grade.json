@@ -1,0 +1,10 @@
+{
+  "title": "Night Commercial — S-Log3 ke Cinematic Grade",
+  "mediaType": "video-grade",
+  "beforeLabel": "Log Footage",
+  "afterLabel": "Final Grade",
+  "beforeImage": "/media/photos/ba-grade-before.svg",
+  "afterImage": "/media/photos/ba-grade-after.svg",
+  "notes": "Transformasi ACEScct dari profil flat S-Log3 dengan pemisahan shadow teal, highlight amber, dan film grain 35mm halus.",
+  "order": 2
+}

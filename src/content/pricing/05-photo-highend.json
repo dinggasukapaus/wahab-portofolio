@@ -1,0 +1,21 @@
+{
+  "tab": "photo",
+  "packageName": "High-End Beauty & Editorial",
+  "targetAudience": "Fotografer fashion, model, klinik kecantikan & potret eksekutif",
+  "priceLabel": "Rp 150.000",
+  "pricePrefix": "Mulai dari",
+  "unit": "/ foto",
+  "highlighted": true,
+  "badgeText": "Best Seller",
+  "turnaround": "1–3 hari kerja",
+  "revisions": "2x revisi detail",
+  "features": [
+    "Frequency separation (tekstur kulit tetap alami)",
+    "Micro Dodge & Burn untuk dimensi cahaya",
+    "Pembersihan flyaway hair, noda & objek pengganggu",
+    "Color grading editorial & profil warna akurat",
+    "Output High-Res TIFF / JPEG (opsi PSD layered)"
+  ],
+  "ctaLabel": "Pilih Paket Retouching",
+  "order": 5
+}

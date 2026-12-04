@@ -1,0 +1,37 @@
+{
+  "addonsTitle": "Layanan Tambahan (Add-Ons)",
+  "addons": [
+    {
+      "name": "Express Delivery (24 Jam)",
+      "price": "+40% dari harga paket",
+      "note": "Prioritas antrean pengerjaan untuk kebutuhan tayang mendesak."
+    },
+    {
+      "name": "Project File Mentah (PRPROJ / DRP / PSD Layered)",
+      "price": "+35% dari harga paket",
+      "note": "File kerja lengkap beserta struktur layer dan node untuk arsip tim internal."
+    },
+    {
+      "name": "Revisi Tambahan (Di Luar Kuota)",
+      "price": "Rp 100.000 / sesi",
+      "note": "Berlaku jika ada perubahan konsep mendadak setelah struktur disetujui."
+    },
+    {
+      "name": "Custom Thumbnail YouTube",
+      "price": "Rp 100.000 / desain",
+      "note": "Desain thumbnail CTR tinggi lengkap dengan retouching ekspresi & teks."
+    }
+  ],
+  "termsTitle": "Syarat & Ketentuan Singkat",
+  "terms": [
+    "Pembayaran DP 50% di awal untuk mengunci jadwal pengerjaan, pelunasan 50% sebelum pengiriman file master tanpa watermark.",
+    "Transfer raw footage/foto melalui Google Drive, WeTransfer, atau Frame.io dengan struktur folder yang jelas.",
+    "Estimasi harga dapat menyesuaikan jika durasi raw footage melebihi batas paket atau membutuhkan cleanup VFX kompleks."
+  ],
+  "customQuoteBanner": {
+    "enabled": true,
+    "title": "Butuh Penawaran Khusus untuk Campaign Agensi atau Produksi Besar?",
+    "description": "Kami terbuka untuk kerja sama proyek multi-deliverables, wedding highlight bulk, maupun kontrak produksi jangka panjang.",
+    "buttonLabel": "Ajukan Custom Quote"
+  }
+}

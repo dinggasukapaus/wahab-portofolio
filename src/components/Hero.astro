@@ -1,0 +1,158 @@
+---
+import { landing, withBase, getVideoEmbed } from '../lib/content';
+
+const { hero } = landing;
+const showreelEmbed = getVideoEmbed(hero.showreelUrl);
+---
+
+<section id="top" class="relative overflow-hidden border-b border-zinc-800/80 bg-zinc-950">
+  <!-- Background visual (loop video if provided, otherwise high-res poster frame) -->
+  <div class="pointer-events-none absolute inset-0">
+    {hero.heroLoopVideo ? (
+      <video
+        src={withBase(hero.heroLoopVideo)}
+        poster={withBase(hero.heroPoster)}
+        autoplay
+        muted
+        loop
+        playsinline
+        class="h-full w-full object-cover opacity-35"
+      />
+    ) : (
+      hero.heroPoster && (
+        <img
+          src={withBase(hero.heroPoster)}
+          alt="Showreel Poster"
+          class="h-full w-full object-cover opacity-40"
+        />
+      )
+    )}
+    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/75 to-zinc-950/60" />
+    <div class="film-grain absolute inset-0" />
+  </div>
+
+  <div class="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:py-32">
+    <div class="max-w-3xl">
+      {hero.availabilityBadge && (
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-3.5 py-1.5 text-xs font-medium text-zinc-300 backdrop-blur-sm">
+          <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+          <span>{hero.availabilityBadge}</span>
+        </div>
+      )}
+
+      <h1 class="font-display text-3xl font-bold tracking-tight text-zinc-50 sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+        {hero.headline}
+      </h1>
+
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+        {hero.subheadline}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3.5">
+        {showreelEmbed.type !== 'none' && (
+          <button
+            type="button"
+            id="open-showreel-btn"
+            class="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-zinc-100 px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-amber-400"
+          >
+            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span>{hero.primaryCtaLabel || 'Tonton Showreel'}</span>
+          </button>
+        )}
+
+        <a
+          href="#pricing"
+          class="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900/70 px-6 py-3 text-sm font-semibold text-zinc-100 transition hover:border-amber-400/70 hover:text-amber-300"
+        >
+          <span>{hero.secondaryCtaLabel || 'Lihat Pricelist'}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Showreel Modal -->
+  {showreelEmbed.type !== 'none' && (
+    <div
+      id="showreel-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Showreel Player"
+      data-embed-type={showreelEmbed.type}
+      data-embed-src={showreelEmbed.src}
+    >
+      <div class="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
+          <span class="font-mono-spec text-xs uppercase tracking-widest text-zinc-400">
+            Showreel — Official Cut
+          </span>
+          <button
+            type="button"
+            id="close-showreel-btn"
+            class="cursor-pointer rounded-lg border border-zinc-800 px-2.5 py-1 text-xs text-zinc-300 transition hover:border-zinc-600 hover:text-white"
+          >
+            Tutup ✕
+          </button>
+        </div>
+        <div id="showreel-player-slot" class="aspect-video w-full bg-black" />
+      </div>
+    </div>
+  )}
+</section>
+
+<script>
+  const openBtn = document.getElementById('open-showreel-btn');
+  const closeBtn = document.getElementById('close-showreel-btn');
+  const modal = document.getElementById('showreel-modal');
+  const slot = document.getElementById('showreel-player-slot');
+
+  function openShowreel() {
+    if (!modal || !slot) return;
+    const type = modal.getAttribute('data-embed-type');
+    const src = modal.getAttribute('data-embed-src');
+    if (!src) return;
+
+    slot.innerHTML = '';
+    if (type === 'video') {
+      const video = document.createElement('video');
+      video.src = src;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.className = 'h-full w-full object-contain';
+      slot.appendChild(video);
+    } else {
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.className = 'h-full w-full';
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.allowFullscreen = true;
+      slot.appendChild(iframe);
+    }
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeShowreel() {
+    if (!modal || !slot) return;
+    slot.innerHTML = '';
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  openBtn?.addEventListener('click', openShowreel);
+  closeBtn?.addEventListener('click', closeShowreel);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeShowreel();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeShowreel();
+    }
+  });
+</script>

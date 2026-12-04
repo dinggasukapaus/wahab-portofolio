@@ -1,0 +1,5 @@
+{
+  "question": "Bagaimana sistem pembayaran dan jadwal booking slot?",
+  "answer": "Untuk mengunci slot jadwal pengerjaan, kami menerapkan DP 50% di awal. Pelunasan 50% dilakukan setelah preview final disetujui, sebelum file master resolusi penuh tanpa watermark dikirimkan.",
+  "order": 3
+}

@@ -1,0 +1,21 @@
+{
+  "tab": "photo",
+  "packageName": "Basic Color & Culling",
+  "targetAudience": "Event, pre-wedding, dokumentasi & lifestyle batch",
+  "priceLabel": "Rp 350.000",
+  "pricePrefix": "Mulai dari",
+  "unit": "/ 30 foto",
+  "highlighted": false,
+  "badgeText": "",
+  "turnaround": "2–3 hari kerja",
+  "revisions": "1x penyesuaian tone",
+  "features": [
+    "Seleksi & kurasi foto terbaik (culling)",
+    "Koreksi exposure, contrast & white balance",
+    "Crop, straightening & framing presisi",
+    "Color grading seragam sesuai mood referensi",
+    "Ekspor High-Res JPEG siap cetak & sosmed"
+  ],
+  "ctaLabel": "Pilih Paket Basic",
+  "order": 4
+}
