@@ -6,23 +6,49 @@
     "primaryCtaLabel": "Tonton Showreel",
     "secondaryCtaLabel": "Lihat Pricelist",
     "showreelUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-    "heroPoster": "/media/photos/hero-poster.svg",
-    "heroLoopVideo": ""
+    "heroPoster": "/media/photos/hero-poster.svg"
   },
   "trustBar": {
     "enabled": true,
     "stats": [
-      { "value": "180+", "label": "Proyek Video Selesai" },
-      { "value": "1.400+", "label": "Foto Di-Retouch" },
-      { "value": "48 Jam", "label": "Rata-rata First Draft" },
-      { "value": "4K / 10-Bit", "label": "Color Pipeline" }
+      {
+        "value": "180+",
+        "label": "Proyek Video Selesai"
+      },
+      {
+        "value": "1.400+",
+        "label": "Foto Di-Retouch"
+      },
+      {
+        "value": "48 Jam",
+        "label": "Rata-rata First Draft"
+      },
+      {
+        "value": "4K / 10-Bit",
+        "label": "Color Pipeline"
+      }
     ],
     "clientLogos": [
-      { "name": "VELVET ROAST", "logo": "/media/logos/client-velvet.svg" },
-      { "name": "AURORA SKIN", "logo": "/media/logos/client-aurora.svg" },
-      { "name": "KINETIC LAB", "logo": "/media/logos/client-kinetic.svg" },
-      { "name": "NOIR ATELIER", "logo": "/media/logos/client-noir.svg" },
-      { "name": "ORBIT MEDIA", "logo": "/media/logos/client-orbit.svg" }
+      {
+        "name": "VELVET ROAST",
+        "logo": "/media/logos/client-velvet.svg"
+      },
+      {
+        "name": "AURORA SKIN",
+        "logo": "/media/logos/client-aurora.svg"
+      },
+      {
+        "name": "KINETIC LAB",
+        "logo": "/media/logos/client-kinetic.svg"
+      },
+      {
+        "name": "NOIR ATELIER",
+        "logo": "/media/logos/client-noir.svg"
+      },
+      {
+        "name": "ORBIT MEDIA",
+        "logo": "/media/logos/client-orbit.svg"
+      }
     ]
   },
   "worksSection": {
@@ -65,11 +91,26 @@
     ],
     "toolsTitle": "Pipeline & Software Standar Industri",
     "tools": [
-      { "name": "DaVinci Resolve Studio", "category": "Color Grading & Finishing", "icon": "" },
-      { "name": "Adobe Premiere Pro", "category": "Commercial & Narrative Cut", "icon": "" },
-      { "name": "After Effects", "category": "Motion Graphics & Cleanup", "icon": "" },
-      { "name": "Adobe Photoshop", "category": "High-End Retouching", "icon": "" },
-      { "name": "Capture One Pro", "category": "RAW Processing & Tethering", "icon": "" }
+      {
+        "name": "DaVinci Resolve Studio",
+        "category": "Color Grading & Finishing"
+      },
+      {
+        "name": "Adobe Premiere Pro",
+        "category": "Commercial & Narrative Cut"
+      },
+      {
+        "name": "After Effects",
+        "category": "Motion Graphics & Cleanup"
+      },
+      {
+        "name": "Adobe Photoshop",
+        "category": "High-End Retouching"
+      },
+      {
+        "name": "Capture One Pro",
+        "category": "RAW Processing & Tethering"
+      }
     ]
   },
   "pricingSection": {
@@ -89,7 +130,7 @@
     "title": "Dipercaya Kreator, Fotografer & Brand"
   },
   "faqSection": {
-    "enabled": true,
+    "enabled": false,
     "eyebrow": "FAQ",
     "title": "Pertanyaan yang Sering Diajukan"
   },
