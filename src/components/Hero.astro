@@ -39,7 +39,7 @@ const showScrollCue = hero.showScrollCue !== false;
 
   <!-- Foreground Content (Editable & Toggleable via Pages CMS) -->
   {showOverlay && (
-    <div class="relative z-10 mx-auto w-full max-w-6xl px-4 pt-28 pb-20 sm:px-6 sm:pt-32 sm:pb-24">
+    <div class="relative z-10 mx-auto w-full max-w-6xl px-4 pt-28 pb-24 sm:px-6 sm:pt-32 sm:pb-24">
       <div class="max-w-2xl">
         {showBadge && (
           <div
@@ -100,15 +100,15 @@ const showScrollCue = hero.showScrollCue !== false;
     </div>
   )}
 
-  <!-- Minimal bottom scroll indicator -->
+  <!-- Minimal bottom scroll indicator (visible on mobile and desktop) -->
   {showScrollCue && (
     <a
       href="#about"
       aria-label="Scroll to About section"
-      class="group absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-[10px] font-medium tracking-[0.25em] text-[#FAEBCD]/80 uppercase transition hover:text-[#F7C873] sm:flex"
+      class="group absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.25em] text-[#FAEBCD]/95 uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] transition hover:text-[#F7C873] active:scale-95 sm:bottom-6"
     >
       <span>{hero.scrollCueLabel || 'Scroll'}</span>
-      <span class="h-6 w-[1px] bg-gradient-to-b from-[#F7C873] to-transparent transition-all duration-300 group-hover:h-8" />
+      <span class="animate-gentle-float h-6 w-[1.5px] bg-gradient-to-b from-[#F7C873] to-transparent transition-all duration-300 group-hover:h-8" />
     </a>
   )}
 </section>
