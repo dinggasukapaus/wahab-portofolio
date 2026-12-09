@@ -1,14 +1,36 @@
-# Kala Visual — Photo & Video Editing Landing Page
+# Titik Semu — Photography, Videography & Graduation Landing Page
 
-Template landing page portofolio & rate card untuk jasa **Photo Editing / Retouching**, **Color Grading**, dan **Video Editing**, siap di-deploy ke **GitHub Pages** dan dikelola penuh melalui **Pages CMS** (`pagescms.org`).
+Website personal branding & portofolio untuk **Titik Semu** (`@titik.semu_photography` & `@titik.semu_graduation`), dibangun menggunakan **Astro 5** + **Tailwind CSS v4**, siap di-deploy ke **GitHub Pages**, dan dikelola penuh melalui **Pages CMS** (`.pages.yml`).
+
+---
 
 ## Fitur Utama
 
-- **100% Editable via Pages CMS** (`.pages.yml` mencakup identitas, navbar, hero, trust bar, portofolio, slider before/after, alur kerja, software, price list, add-ons, syarat kerja, testimoni, FAQ, dan footer CTA).
-- **Showreel-First Hero + Modal Player** (mendukung YouTube, Vimeo, maupun file MP4/WebM langsung).
-- **Filterable Portfolio Grid** (`Video Editing`, `Color Grading`, `Photo Retouching`) + **Case Study Modal** + **Hover Loop Preview**.
-- **Interactive Before / After Comparison Slider** (mendukung mouse, sentuhan mobile, dan keyboard).
-- **Tabbed Price List** (`Video Editing`, `Photo Editing`, `Paket Bulanan`) dengan badge *Best Seller*, daftar Add-Ons, ketentuan kerja, dan tombol WhatsApp yang otomatis mengisi nama paket pilihan pengunjung.
+- **100% Editable via Pages CMS (`.pages.yml`)**
+  - Seluruh teks, label form, placeholder, foto/banner, logo, tautan sosial media, hingga toggle aktif/nonaktif section dan elemen Hero bisa diatur langsung dari panel Pages CMS.
+- **Kategori Dinamis (`type: reference`)**
+  - **Kategori Portfolio (`src/content/portfolio-categories/`)**: Tambah, ubah, atau urutkan kategori filter galeri langsung dari CMS — tombol filter di halaman utama otomatis menyesuaikan.
+  - **Kategori Price List (`src/content/pricing-categories/`)**: Tambah, ubah, atau urutkan tab harga langsung dari CMS — tab di section Pricing dan grup pilihan di form Contact Us otomatis mengikuti.
+- **Full-Page Image Banner & Scroll Flow**
+  - Banner layar penuh di bagian atas (`#top`) dengan tombol *smooth scroll* ke **About** (`#about`), serta opsi di CMS untuk menampilkan/menyembunyikan teks overlay dan badge di atas banner.
+- **About / The Prologue (`#about`)**
+  - Menampilkan kutipan (*quote*) dari fotografer/videografer ternama, prolog personal branding foto & video, serta tautan ke `@titik.semu_photography`.
+- **Pinterest-Style Masonry Portfolio Gallery (`#work`)**
+  - Menampilkan foto sesuai **rasio asli** saat diunggah (portrait, square, maupun landscape) tanpa terpotong paksa, serta pemutar video dari **YouTube**, **Google Drive**, Vimeo, atau MP4/WebM langsung di modal *lightbox* (mendukung *swipe* kiri/kanan pada layar sentuh dan tombol panah keyboard).
+- **Graduation Highlight Section (`#graduation`)**
+  - Ditempatkan tepat di atas Pricing dengan latar highlight hangat (`#FAEBCD`), berisi galeri foto & video wisuda, tautan `@titik.semu_graduation`, serta **Graduation Price List**.
+- **Interactive Pricing → Contact Us → WhatsApp (`#pricing` & `#contact`)**
+  - Klik tombol paket pada **Graduation Price List** atau **Pricing & Packages** akan otomatis men-scroll ke form **Contact Us** dan mengisi pilihan paket pada form.
+  - Saat form dikirim (`Name`, `Email`, `Package`, `Message`), pesan otomatis diformat berdasarkan **Template Pesan WhatsApp** di Pages CMS (`{name}`, `{email}`, `{package}`, `{message}`) lalu diarahkan ke `https://wa.me/`.
+- **Animasi Halus & Navigasi Responsif**
+  - Scroll reveal per-section dan per-elemen, *eased smooth scroll* saat klik menu navigasi / tombol CTA, efek hover & gesture *swipe* lightbox, tombol **Back to Top** dengan indikator progres scroll, serta navbar responsif (wordmark otomatis disembunyikan pada tampilan mobile).
+
+---
+
+## Palet Warna & Tipografi
+
+- **Palet Warna:** `#F8F8F8` (Canvas), `#FAEBCD` (Warm Cream Highlight), `#F7C873` (Gold Accent & CTA), `#434343` (Primary Ink).
+- **Font:** `Playfair Display` (judul & kutipan) + `Plus Jakarta Sans` (teks isi, pricelist, form) + `JetBrains Mono` (label teknis/spec).
 
 ---
 
@@ -21,30 +43,39 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:4321` di browser.
+Dengan konfigurasi `base: '/wahab-portofolio'` di `astro.config.mjs`, buka `http://localhost:4321/wahab-portofolio` di browser.
+
+Untuk memeriksa build produksi:
+
+```bash
+npm run build
+```
 
 ---
 
 ## Cara Deploy ke GitHub Pages
 
-1. Push seluruh isi folder ini ke repositori GitHub Anda (branch `main`).
-2. Jika URL GitHub Pages Anda berbentuk `https://username.github.io/nama-repo/` (bukan root domain), edit `astro.config.mjs`:
+1. Push seluruh perubahan ke branch `main` di repositori GitHub.
+2. Pastikan konfigurasi `site` dan `base` di `astro.config.mjs` sesuai dengan URL GitHub Pages Anda:
    ```js
-   site: 'https://username.github.io',
-   base: '/nama-repo',
+   site: 'https://dinggasukapaus.github.io',
+   base: '/wahab-portofolio',
    ```
 3. Di repositori GitHub, buka **Settings → Pages → Build and deployment → Source**, lalu pilih **GitHub Actions**.
-4. Setiap push ke `main` (termasuk commit otomatis dari Pages CMS) akan langsung memicu `.github/workflows/deploy.yml` dan memperbarui website.
+4. Setiap push ke branch `main` (termasuk perubahan konten dari Pages CMS) akan memicu workflow deploy otomatis ke GitHub Pages.
 
 ---
 
-## Cara Menghubungkan ke Pages CMS
+## Panduan Singkat Pages CMS
 
-1. Buka [app.pagescms.org](https://app.pagescms.org) dan login menggunakan akun GitHub.
-2. Pilih repositori landing page Anda. Pages CMS otomatis membaca file `.pages.yml`.
-3. Klien Anda bisa langsung mengedit seluruh teks, harga, testimoni, dan mengunggah foto/gambar baru tanpa menyentuh kode.
-
-### Catatan Ukuran Media
-- **Foto / Thumbnail / Before-After:** gunakan WebP/JPEG/PNG terkompresi di bawah **4 MB** agar upload langsung lewat Pages CMS berjalan lancar.
-- **Video Loop Hero / Hover Preview:** gunakan MP4/WebM pendek tanpa audio (`< 4 MB`).
-- **Showreel & Video Full Proyek:** unggah ke Vimeo, YouTube (Unlisted), atau CDN video, lalu tempel URL-nya di kolom link video di Pages CMS.
+1. Buka [app.pagescms.org](https://app.pagescms.org), login dengan GitHub, lalu pilih repositori ini.
+2. **Identitas, WhatsApp Template & Sosmed (`src/content/site.json`):**
+   - Isi nomor WhatsApp (`628xxx` tanpa `+` atau spasi).
+   - Atur **Template Pesan Form Contact Us -> WhatsApp** menggunakan variabel `{name}`, `{email}`, `{package}`, dan `{message}`.
+3. **Pengaturan Halaman Utama (`src/content/landing.json`):**
+   - Atur banner Hero (termasuk toggle blok teks/tombol), kutipan & prolog About, header Portfolio, Graduation, Pricing, Contact Us, serta toggle aktif/nonaktif section opsional.
+4. **Menambah Kategori Baru:**
+   - Buka **Kategori Portfolio (Dinamis)** atau **Kategori Price List (Dinamis)** untuk menambah kategori baru (`name`, `slug`, `order`), lalu pilih kategori tersebut saat menambah karya di **Portfolio Gallery** atau paket di **Price List Utama**.
+5. **Catatan Media & Video:**
+   - **Foto / Banner:** Kompres ke WebP/JPEG/PNG (disarankan lebar maks. `1600px`, ukuran `< 4 MB`) agar halaman cepat dimuat di mobile.
+   - **Video Google Drive:** Pastikan akses link video diset ke **Anyone with the link** agar embed di lightbox dapat diputar.

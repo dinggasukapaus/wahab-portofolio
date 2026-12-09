@@ -3,18 +3,20 @@ import {
   landing,
   pricingExtras,
   getPricingItems,
+  getPricingCategories,
+  resolveCategorySlug,
 } from '../lib/content';
 
 const { pricingSection, footerCta } = landing;
 const allPackages = getPricingItems();
+const categories = getPricingCategories();
 const customOptionLabel =
   footerCta?.contactForm?.customOptionLabel || 'Custom Project / General Consultation';
 
-const tabs = [
-  { id: 'video', label: pricingSection?.tabLabels?.video || 'Videography' },
-  { id: 'photo', label: pricingSection?.tabLabels?.photo || 'Photography' },
-  { id: 'retainer', label: pricingSection?.tabLabels?.retainer || 'Monthly Retainer' },
-] as const;
+// Build dynamic tabs from Pages CMS pricing_categories (showing categories that have packages)
+const tabs = categories.filter((cat) =>
+  allPackages.some((pkg) => resolveCategorySlug(pkg.tab, categories) === cat.slug)
+);
 ---
 
 {pricingSection?.enabled && (
@@ -37,36 +39,40 @@ const tabs = [
           )}
         </div>
 
-        <!-- Tab Switcher -->
-        <div
-          data-reveal
-          style="transition-delay: 100ms;"
-          class="inline-flex flex-wrap rounded-full border border-[#434343]/15 bg-[#FAEBCD]/60 p-1"
-          role="tablist"
-          aria-label="Pricing category tabs"
-        >
-          {tabs.map((tab, idx) => (
-            <button
-              type="button"
-              data-pricing-tab={tab.id}
-              class={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all duration-300 active:scale-95 sm:text-sm ${
-                idx === 0
-                  ? 'bg-[#F7C873] text-[#434343] shadow-sm'
-                  : 'text-[#434343]/75 hover:text-[#434343]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        <!-- Dynamic Tab Switcher (From Pages CMS pricing_categories) -->
+        {tabs.length > 0 && (
+          <div
+            data-reveal
+            style="transition-delay: 100ms;"
+            class="inline-flex flex-wrap rounded-full border border-[#434343]/15 bg-[#FAEBCD]/60 p-1"
+            role="tablist"
+            aria-label="Pricing category tabs"
+          >
+            {tabs.map((tab, idx) => (
+              <button
+                type="button"
+                data-pricing-tab={tab.slug}
+                class={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all duration-300 active:scale-95 sm:text-sm ${
+                  idx === 0
+                    ? 'bg-[#F7C873] text-[#434343] shadow-sm'
+                    : 'text-[#434343]/75 hover:text-[#434343]'
+                }`}
+              >
+                {tab.name}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <!-- Packages Grid -->
       {tabs.map((tab, tabIndex) => {
-        const packages = allPackages.filter((pkg) => pkg.tab === tab.id);
+        const packages = allPackages.filter(
+          (pkg) => resolveCategorySlug(pkg.tab, categories) === tab.slug
+        );
         return (
           <div
-            data-pricing-panel={tab.id}
+            data-pricing-panel={tab.slug}
             class={`mt-12 grid grid-cols-1 gap-6 ${
               packages.length === 1
                 ? 'mx-auto max-w-xl'

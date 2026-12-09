@@ -1,18 +1,24 @@
 ---
-import { landing, getProjects, withBase, getVideoEmbed } from '../lib/content';
+import {
+  landing,
+  getProjects,
+  getPortfolioCategories,
+  resolveCategorySlug,
+  withBase,
+  getVideoEmbed,
+} from '../lib/content';
 
 const { worksSection } = landing;
+const categories = getPortfolioCategories();
 const projects = getProjects().filter((p) => p.featured !== false);
 
-function resolveFilterCategory(cat: string, mediaType?: string, fullVideoUrl?: string): 'photography' | 'videography' {
-  if (mediaType === 'video' || (fullVideoUrl && fullVideoUrl.trim().length > 0)) {
-    return 'videography';
-  }
-  if (cat === 'videography' || cat === 'video-editing' || cat === 'color-grading') {
-    return 'videography';
-  }
-  return 'photography';
-}
+const legacyCategoryMap: Record<string, string> = {
+  'video-editing': 'videography',
+  'color-grading': 'videography',
+  'photo-retouching': 'photography',
+};
+
+const categoryNameMap = new Map(categories.map((c) => [c.slug, c.name]));
 ---
 
 {worksSection?.enabled && (
@@ -35,7 +41,7 @@ function resolveFilterCategory(cat: string, mediaType?: string, fullVideoUrl?: s
           )}
         </div>
 
-        <!-- Category Filter Pills -->
+        <!-- Dynamic Category Filter Pills (From Pages CMS portfolio_categories) -->
         <div
           data-reveal
           style="transition-delay: 100ms;"
@@ -43,21 +49,21 @@ function resolveFilterCategory(cat: string, mediaType?: string, fullVideoUrl?: s
           role="tablist"
           aria-label="Filter portfolio works"
         >
-          {[
-            { id: 'all', label: worksSection.filterLabels?.all || 'All Works' },
-            { id: 'photography', label: worksSection.filterLabels?.photography || 'Photography' },
-            { id: 'videography', label: worksSection.filterLabels?.videography || 'Videography' },
-          ].map((tab, idx) => (
+          <button
+            type="button"
+            data-filter-btn="all"
+            class="cursor-pointer rounded-full border border-[#F7C873] bg-[#F7C873] px-4 py-2 text-xs font-semibold text-[#434343] shadow-sm transition-all duration-300 active:scale-95 sm:text-sm"
+          >
+            {worksSection.allFilterLabel || 'All Works'}
+          </button>
+
+          {categories.map((cat) => (
             <button
               type="button"
-              data-filter-btn={tab.id}
-              class={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 active:scale-95 sm:text-sm ${
-                idx === 0
-                  ? 'border-[#F7C873] bg-[#F7C873] text-[#434343] shadow-sm'
-                  : 'border-[#434343]/15 bg-[#FAEBCD]/40 text-[#434343]/80 hover:border-[#F7C873] hover:bg-[#FAEBCD]'
-              }`}
+              data-filter-btn={cat.slug}
+              class="cursor-pointer rounded-full border border-[#434343]/15 bg-[#FAEBCD]/40 px-4 py-2 text-xs font-semibold text-[#434343]/80 transition-all duration-300 hover:border-[#F7C873] hover:bg-[#FAEBCD] active:scale-95 sm:text-sm"
             >
-              {tab.label}
+              {cat.name}
             </button>
           ))}
         </div>
@@ -67,21 +73,29 @@ function resolveFilterCategory(cat: string, mediaType?: string, fullVideoUrl?: s
       <div class="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
         {projects.map((project, index) => {
           const embed = getVideoEmbed(project.fullVideoUrl);
-          const filterCat = resolveFilterCategory(project.category, project.mediaType, project.fullVideoUrl);
+          const categorySlug = resolveCategorySlug(
+            project.category,
+            categories,
+            legacyCategoryMap
+          );
+          const categoryLabel = categoryNameMap.get(categorySlug) || project.category;
           const thumbSrc = project.thumbnail ? withBase(project.thumbnail) : embed.autoThumb || '';
-          const isVideo = embed.type !== 'none' || filterCat === 'videography';
+          const isVideo =
+            project.mediaType === 'video' ||
+            embed.type !== 'none' ||
+            categorySlug === 'videography';
           const badgeText = isVideo
             ? embed.provider === 'gdrive'
-              ? 'Video • Drive'
-              : 'Video'
-            : 'Photo';
+              ? `${categoryLabel} • Drive`
+              : `${categoryLabel} • Video`
+            : categoryLabel;
 
           return (
             <article
               data-project-card
               data-gallery-item
               data-gallery-group="portfolio"
-              data-category={filterCat}
+              data-category={categorySlug}
               data-title={project.title}
               data-eyebrow={project.client || `Selected Work #${index + 1}`}
               data-role={project.role || ''}

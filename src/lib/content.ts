@@ -2,17 +2,18 @@ import siteData from '../content/site.json';
 import landingData from '../content/landing.json';
 import pricingExtrasData from '../content/pricing-extras.json';
 
+export interface CategoryItem {
+  name: string;
+  slug: string;
+  order?: number;
+}
+
 export interface ProjectItem {
   title: string;
-  mediaType?: 'photo' | 'video';
-  category:
-    | 'photography'
-    | 'videography'
-    | 'video-editing'
-    | 'color-grading'
-    | 'photo-retouching';
-  aspectRatio?: '16:9' | '9:16' | '4:5' | '1:1';
-  videoOrientation?: 'landscape' | 'portrait' | 'square';
+  mediaType?: string;
+  category: string;
+  aspectRatio?: string;
+  videoOrientation?: string;
   client?: string;
   role?: string;
   durationOrCount?: string;
@@ -27,10 +28,10 @@ export interface ProjectItem {
 
 export interface GraduationGalleryItem {
   title: string;
-  mediaType?: 'photo' | 'video';
+  mediaType?: string;
   thumbnail?: string;
   fullVideoUrl?: string;
-  videoOrientation?: 'landscape' | 'portrait' | 'square';
+  videoOrientation?: string;
   caption?: string;
   featured?: boolean;
   order?: number;
@@ -63,7 +64,7 @@ export interface BeforeAfterItem {
 }
 
 export interface PricingItem {
-  tab: 'video' | 'photo' | 'retainer';
+  tab: string;
   packageName: string;
   targetAudience?: string;
   priceLabel: string;
@@ -109,6 +110,45 @@ function unwrapGlob<T extends { order?: number }>(
 export const site = siteData;
 export const landing = landingData;
 export const pricingExtras = pricingExtrasData;
+
+export function getPortfolioCategories(): CategoryItem[] {
+  const modules = import.meta.glob('../content/portfolio-categories/*.json', { eager: true });
+  return unwrapGlob<CategoryItem>(modules);
+}
+
+export function getPricingCategories(): CategoryItem[] {
+  const modules = import.meta.glob('../content/pricing-categories/*.json', { eager: true });
+  return unwrapGlob<CategoryItem>(modules);
+}
+
+export function resolveCategorySlug(
+  rawValue: string | undefined,
+  categories: CategoryItem[],
+  legacyMap: Record<string, string> = {}
+): string {
+  if (!rawValue) return '';
+  const trimmed = rawValue.trim();
+  const lower = trimmed.toLowerCase();
+
+  // Direct slug or name match
+  const direct = categories.find(
+    (c) => c.slug.toLowerCase() === lower || c.name.toLowerCase() === lower
+  );
+  if (direct) return direct.slug;
+
+  // Handle Pages CMS file-path references (e.g. src/content/.../01-photography.json)
+  const fileBase = lower.split('/').pop()?.replace(/\.json$/i, '') || '';
+  const strippedBase = fileBase.replace(/^\d+-/, '');
+  const byPath = categories.find(
+    (c) => c.slug.toLowerCase() === fileBase || c.slug.toLowerCase() === strippedBase
+  );
+  if (byPath) return byPath.slug;
+
+  // Legacy category mapping fallback
+  if (legacyMap[lower]) return legacyMap[lower];
+
+  return lower;
+}
 
 export function getProjects(): ProjectItem[] {
   const modules = import.meta.glob('../content/projects/*.json', { eager: true });

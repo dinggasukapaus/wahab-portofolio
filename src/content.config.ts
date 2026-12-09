@@ -1,20 +1,32 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const portfolioCategories = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/portfolio-categories' }),
+  schema: z.object({
+    name: z.string(),
+    slug: z.string(),
+    order: z.number().optional(),
+  }),
+});
+
+const pricingCategories = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/pricing-categories' }),
+  schema: z.object({
+    name: z.string(),
+    slug: z.string(),
+    order: z.number().optional(),
+  }),
+});
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
-    mediaType: z.enum(['photo', 'video']).optional(),
-    category: z.enum([
-      'photography',
-      'videography',
-      'video-editing',
-      'color-grading',
-      'photo-retouching',
-    ]),
-    aspectRatio: z.enum(['16:9', '9:16', '4:5', '1:1']).optional(),
-    videoOrientation: z.enum(['landscape', 'portrait', 'square']).optional(),
+    mediaType: z.string().optional(),
+    category: z.string(),
+    aspectRatio: z.string().optional(),
+    videoOrientation: z.string().optional(),
     client: z.string().optional(),
     role: z.string().optional(),
     durationOrCount: z.string().optional(),
@@ -32,10 +44,10 @@ const graduationGallery = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/graduation-gallery' }),
   schema: z.object({
     title: z.string(),
-    mediaType: z.enum(['photo', 'video']).optional(),
+    mediaType: z.string().optional(),
     thumbnail: z.string().optional(),
     fullVideoUrl: z.string().optional(),
-    videoOrientation: z.enum(['landscape', 'portrait', 'square']).optional(),
+    videoOrientation: z.string().optional(),
     caption: z.string().optional(),
     featured: z.boolean().optional(),
     order: z.number().optional(),
@@ -77,7 +89,7 @@ const beforeAfter = defineCollection({
 const pricing = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/pricing' }),
   schema: z.object({
-    tab: z.enum(['video', 'photo', 'retainer']),
+    tab: z.string(),
     packageName: z.string(),
     targetAudience: z.string().optional(),
     priceLabel: z.string(),
@@ -114,6 +126,8 @@ const faq = defineCollection({
 });
 
 export const collections = {
+  'portfolio-categories': portfolioCategories,
+  'pricing-categories': pricingCategories,
   projects,
   'graduation-gallery': graduationGallery,
   'graduation-pricing': graduationPricing,

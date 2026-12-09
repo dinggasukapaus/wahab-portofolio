@@ -4,13 +4,16 @@ import {
   site,
   withBase,
   getPricingItems,
+  getPricingCategories,
   getGraduationPricing,
+  resolveCategorySlug,
 } from '../lib/content';
 
-const { footerCta } = landing;
+const { footerCta, graduationSection } = landing;
 const formCfg = footerCta.contactForm;
 const customOptionLabel = formCfg?.customOptionLabel || 'Custom Project / General Consultation';
 const mainPackages = getPricingItems();
+const pricingCategories = getPricingCategories();
 const gradPackages = getGraduationPricing();
 
 const waNumber = (site.contact?.whatsappNumber || '').replace(/[^\d]/g, '');
@@ -159,21 +162,27 @@ const mailUrl = site.contact?.email ? `mailto:${site.contact.email}` : '';
                   {formCfg?.packagePlaceholder || 'Pilih paket atau layanan...'}
                 </option>
                 {gradPackages.length > 0 && (
-                  <optgroup label="Graduation Packages">
+                  <optgroup label={graduationSection?.pricingTitle || 'Graduation Packages'}>
                     {gradPackages.map((pkg) => {
                       const val = `${pkg.packageName} (${pkg.priceLabel}${pkg.unit ? ` ${pkg.unit}` : ''})`;
                       return <option value={val}>{val}</option>;
                     })}
                   </optgroup>
                 )}
-                {mainPackages.length > 0 && (
-                  <optgroup label="Photo, Video & Retainer Packages">
-                    {mainPackages.map((pkg) => {
-                      const val = `${pkg.packageName} (${pkg.priceLabel}${pkg.unit ? ` ${pkg.unit}` : ''})`;
-                      return <option value={val}>{val}</option>;
-                    })}
-                  </optgroup>
-                )}
+                {pricingCategories.map((cat) => {
+                  const catPackages = mainPackages.filter(
+                    (pkg) => resolveCategorySlug(pkg.tab, pricingCategories) === cat.slug
+                  );
+                  if (catPackages.length === 0) return null;
+                  return (
+                    <optgroup label={cat.name}>
+                      {catPackages.map((pkg) => {
+                        const val = `${pkg.packageName} (${pkg.priceLabel}${pkg.unit ? ` ${pkg.unit}` : ''})`;
+                        return <option value={val}>{val}</option>;
+                      })}
+                    </optgroup>
+                  );
+                })}
                 <option value={customOptionLabel}>{customOptionLabel}</option>
               </select>
             </div>

@@ -219,19 +219,9 @@ content:
           - name: subtitle
             label: Subjudul Section
             type: text
-          - name: filterLabels
-            label: Label Tombol Filter Portofolio
-            type: object
-            fields:
-              - name: all
-                label: Label Tab Semua Karya
-                type: string
-              - name: photography
-                label: Label Tab Fotografi
-                type: string
-              - name: videography
-                label: Label Tab Videografi
-                type: string
+          - name: allFilterLabel
+            label: Label Tombol Semua Karya (cth. All Works)
+            type: string
 
       - name: graduationSection
         label: 4. Section Graduation (Highlight di Atas Pricing)
@@ -280,33 +270,8 @@ content:
             type: string
           - name: subtitle
             label: Subjudul Section
+            description: "Tab kategori harga diambil otomatis dari koleksi Kategori Price List."
             type: text
-          - name: filterLabels
-            label: Label Tombol Filter Portofolio
-            type: object
-            fields:
-              - name: all
-                label: Label Tab Semua Karya
-                type: string
-              - name: photography
-                label: Label Tab Fotografi
-                type: string
-              - name: videography
-                label: Label Tab Videografi
-                type: string
-          - name: tabLabels
-            label: Label Tab Harga
-            type: object
-            fields:
-              - name: video
-                label: Label Tab Video
-                type: string
-              - name: photo
-                label: Label Tab Photo
-                type: string
-              - name: retainer
-                label: Label Tab Retainer
-                type: string
 
       - name: footerCta
         label: 6. Section Contact Us & Footer
@@ -411,6 +376,26 @@ content:
             label: Aktifkan Section Ini?
             type: boolean
 
+  - name: portfolio_categories
+    label: Kategori Portfolio (Dinamis)
+    type: collection
+    path: src/content/portfolio-categories
+    format: json
+    view:
+      fields: [name, slug, order]
+    fields:
+      - name: name
+        label: Nama Kategori (Tampil di Tombol Filter)
+        type: string
+        required: true
+      - name: slug
+        label: Slug / ID Kategori (huruf kecil tanpa spasi, cth. wedding)
+        type: string
+        required: true
+      - name: order
+        label: Urutan Tampil
+        type: number
+
   - name: projects
     label: Portfolio Gallery (Photo & Video Masonry)
     type: collection
@@ -430,11 +415,12 @@ content:
             - video
       - name: category
         label: Kategori Filter
-        type: select
+        type: reference
         options:
-          values:
-            - photography
-            - videography
+          collection: portfolio_categories
+          value: '{fields.slug}'
+          label: '{fields.name}'
+          search: name,slug
       - name: client
         label: Nama Klien / Sesi
         type: string
@@ -563,20 +549,40 @@ content:
         label: Urutan Tampil
         type: number
 
+  - name: pricing_categories
+    label: Kategori Price List / Tab Harga (Dinamis)
+    type: collection
+    path: src/content/pricing-categories
+    format: json
+    view:
+      fields: [name, slug, order]
+    fields:
+      - name: name
+        label: Nama Tab Harga (cth. Wedding, Videography)
+        type: string
+        required: true
+      - name: slug
+        label: Slug / ID Tab (huruf kecil tanpa spasi, cth. wedding)
+        type: string
+        required: true
+      - name: order
+        label: Urutan Tampil
+        type: number
+
   - name: pricing
-    label: Price List Utama (Photo, Video & Retainer)
+    label: Price List Utama (Dinamis sesuai Kategori)
     type: collection
     path: src/content/pricing
     format: json
     fields:
       - name: tab
         label: Kategori Tab
-        type: select
+        type: reference
         options:
-          values:
-            - video
-            - photo
-            - retainer
+          collection: pricing_categories
+          value: '{fields.slug}'
+          label: '{fields.name}'
+          search: name,slug
       - name: packageName
         label: Nama Paket
         type: string

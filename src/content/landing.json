@@ -41,11 +41,7 @@
     "eyebrow": "PORTFOLIO GALLERY",
     "title": "Selected Works",
     "subtitle": "Kurasi foto dan video pilihan dalam rasio asli — klik karya untuk melihat detail penuh atau memutar video.",
-    "filterLabels": {
-      "all": "All Works",
-      "photography": "Photography",
-      "videography": "Videography"
-    }
+    "allFilterLabel": "All Works"
   },
   "beforeAfterSection": {
     "enabled": false,
@@ -76,12 +72,7 @@
     "enabled": true,
     "eyebrow": "INVESTMENT & PACKAGES",
     "title": "Pricing & Packages",
-    "subtitle": "Pilih paket layanan foto atau video Anda. Klik tombol pada paket untuk langsung terisi di formulir Contact Us.",
-    "tabLabels": {
-      "video": "Videography",
-      "photo": "Photography",
-      "retainer": "Monthly Retainer"
-    }
+    "subtitle": "Pilih paket layanan foto atau video Anda. Klik tombol pada paket untuk langsung terisi di formulir Contact Us."
   },
   "testimonialsSection": {
     "enabled": false,
