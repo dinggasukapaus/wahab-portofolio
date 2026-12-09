@@ -1,9 +1,8 @@
 {
   "title": "Graduation Highlight Film (Reels)",
   "mediaType": "video",
-  "videoOrientation": "portrait",
-  "thumbnail": "/media/photos/gallery-vertical-916.svg",
   "fullVideoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+  "videoOrientation": "portrait",
   "caption": "Video highlight wisuda 45 detik siap unggah Instagram Reels & TikTok.",
   "featured": true,
   "order": 2
