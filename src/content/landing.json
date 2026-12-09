@@ -1,6 +1,6 @@
 {
   "hero": {
-    "showContentOverlay": true,
+    "showContentOverlay": false,
     "showBadge": true,
     "availabilityBadge": "Photography & Videography • Open for Bookings",
     "showHeadline": true,
@@ -11,15 +11,7 @@
     "primaryCtaLabel": "Explore Our Story",
     "showScrollCue": true,
     "scrollCueLabel": "Scroll",
-    "secondaryCtaLabel": "",
-    "showreelUrl": "",
-    "heroPoster": "/media/photos/hero-banner.jpg",
-    "heroLoopVideo": ""
-  },
-  "trustBar": {
-    "enabled": false,
-    "stats": [],
-    "clientLogos": []
+    "heroPoster": "/media/photos/hero-banner.jpg"
   },
   "aboutSection": {
     "enabled": true,
@@ -43,20 +35,6 @@
     "subtitle": "Kurasi foto dan video pilihan dalam rasio asli — klik karya untuk melihat detail penuh atau memutar video.",
     "allFilterLabel": "All Works"
   },
-  "beforeAfterSection": {
-    "enabled": false,
-    "eyebrow": "THE DIFFERENCE",
-    "title": "Before & After",
-    "subtitle": ""
-  },
-  "workflowSection": {
-    "enabled": false,
-    "eyebrow": "WORKFLOW",
-    "title": "Our Process",
-    "steps": [],
-    "toolsTitle": "",
-    "tools": []
-  },
   "graduationSection": {
     "enabled": true,
     "eyebrow": "SPECIAL FEATURE",
@@ -74,23 +52,12 @@
     "title": "Pricing & Packages",
     "subtitle": "Pilih paket layanan foto atau video Anda. Klik tombol pada paket untuk langsung terisi di formulir Contact Us."
   },
-  "testimonialsSection": {
-    "enabled": false,
-    "eyebrow": "TESTIMONIALS",
-    "title": "Client Feedback"
-  },
-  "faqSection": {
-    "enabled": false,
-    "eyebrow": "FAQ",
-    "title": "Frequently Asked Questions"
-  },
   "footerCta": {
     "eyebrow": "CONTACT US",
     "headline": "Let's Create Something Meaningful",
     "subheadline": "Isi detail di bawah atau pilih paket dari daftar harga. Pesan Anda akan langsung diformat untuk diteruskan ke WhatsApp kami.",
     "socialsHeading": "Instagram & Channels",
     "submitButtonLabel": "Send Message via WhatsApp",
-    "primaryButtonLabel": "Chat via WhatsApp",
     "secondaryButtonLabel": "Send Email",
     "showFooterLogo": true,
     "copyrightText": "© 2026 Titik Semu. All rights reserved.",
@@ -106,5 +73,20 @@
       "messagePlaceholder": "Ceritakan tanggal sesi, lokasi, referensi mood, atau kebutuhan Anda...",
       "helperNote": "Otomatis diteruskan ke WhatsApp resmi Titik Semu."
     }
+  },
+  "trustBar": {
+    "enabled": false
+  },
+  "beforeAfterSection": {
+    "enabled": false
+  },
+  "workflowSection": {
+    "enabled": false
+  },
+  "testimonialsSection": {
+    "enabled": false
+  },
+  "faqSection": {
+    "enabled": false
   }
 }
