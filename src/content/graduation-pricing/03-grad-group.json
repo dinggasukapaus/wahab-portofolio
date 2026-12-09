@@ -1,0 +1,19 @@
+{
+  "packageName": "Graduation Group / Bestie",
+  "targetAudience": "Foto bersama teman seangkatan atau sahabat (3–6 orang)",
+  "priceLabel": "Rp 1.150.000",
+  "pricePrefix": "Mulai dari",
+  "unit": "/ grup (2 jam)",
+  "highlighted": false,
+  "badgeText": "Group Session",
+  "turnaround": "3–5 hari kerja",
+  "revisions": "1x penyesuaian tone",
+  "features": [
+    "2 jam sesi foto bersama & potret individu bergantian",
+    "100+ foto edited & color graded",
+    "Pengarahan gaya editorial & candid yang santai",
+    "Pengiriman rapi via Google Drive per folder"
+  ],
+  "ctaLabel": "Select Group Package",
+  "order": 3
+}

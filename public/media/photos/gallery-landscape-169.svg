@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#434343"/>
+  <rect x="48" y="48" width="864" height="444" rx="20" stroke="#F7C873" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="480" cy="245" r="56" fill="#F7C873"/>
+  <path d="M466 222L506 245L466 268V222Z" fill="#434343"/>
+  <text x="480" y="385" text-anchor="middle" fill="#FAEBCD" font-family="Georgia, serif" font-size="24" letter-spacing="3">CINEMA FILM 16:9</text>
+</svg>

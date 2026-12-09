@@ -1,30 +1,38 @@
 {
-  "brandName": "KALA VISUAL",
-  "brandTagline": "Photo Retouching & Video Post-Production",
-  "logoImage": "/media/logos/kala-mark.svg",
+  "brandName": "TITIK SEMU",
+  "brandTagline": "Photography & Videography Studio",
+  "logoMark": "/media/logos/titik-semu-mark.png",
+  "logoImage": "/media/logos/titik-semu-wordmark.png",
   "navLinks": [
-    { "label": "Karya", "href": "#work" },
-    { "label": "Before/After", "href": "#before-after" },
-    { "label": "Alur Kerja", "href": "#workflow" },
-    { "label": "Pricelist", "href": "#pricing" },
-    { "label": "FAQ", "href": "#faq" }
+    { "label": "About", "href": "#about" },
+    { "label": "Portfolio", "href": "#work" },
+    { "label": "Graduation", "href": "#graduation" },
+    { "label": "Pricing", "href": "#pricing" },
+    { "label": "Contact", "href": "#contact" }
   ],
-  "navCtaLabel": "Book Project",
+  "navCtaLabel": "Book Now",
   "contact": {
     "whatsappNumber": "6281234567890",
-    "whatsappDefaultMsg": "Halo Kala Visual, saya ingin konsultasi mengenai jasa photo/video editing.",
-    "email": "hello@kalavisual.example.com",
+    "whatsappDefaultMsg": "Halo Titik Semu, saya ingin konsultasi mengenai sesi foto / video.",
+    "whatsappMessageTemplate": "Halo Titik Semu,\n\nNama: {name}\nEmail: {email}\nPaket Pilihan: {package}\n\nPesan:\n{message}",
+    "email": "hello@titiksemu.example.com",
     "bookingUrl": "",
     "socials": [
-      { "platform": "Instagram", "url": "https://instagram.com" },
-      { "platform": "Behance", "url": "https://behance.net" },
-      { "platform": "YouTube", "url": "https://youtube.com" },
-      { "platform": "Vimeo", "url": "https://vimeo.com" }
+      {
+        "platform": "Instagram — Titik Semu Photography",
+        "handle": "@titik.semu_photography",
+        "url": "https://www.instagram.com/titik.semu_photography/"
+      },
+      {
+        "platform": "Instagram — Titik Semu Graduation",
+        "handle": "@titik.semu_graduation",
+        "url": "https://www.instagram.com/titik.semu_graduation/"
+      }
     ]
   },
   "seo": {
-    "metaTitle": "Kala Visual — Photo Retouching, Color Grading & Video Editing",
-    "metaDescription": "Jasa photo editing, high-end retouching, color grading, dan video editing profesional untuk brand, agensi, dan kreator.",
-    "ogImage": "/media/photos/hero-poster.svg"
+    "metaTitle": "Titik Semu — Photography, Videography & Graduation Storytelling",
+    "metaDescription": "Personal branding fotografi, videografi, dan dokumentasi wisuda oleh Titik Semu. Mengabadikan cerita visual yang hangat, jujur, dan abadi.",
+    "ogImage": "/media/photos/hero-banner.jpg"
   }
 }

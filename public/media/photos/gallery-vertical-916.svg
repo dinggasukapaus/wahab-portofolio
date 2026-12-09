@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" fill="none">
+  <rect width="540" height="960" fill="#F2E2C4"/>
+  <rect x="40" y="40" width="460" height="880" rx="28" fill="#434343"/>
+  <circle cx="270" cy="430" r="64" fill="#F7C873"/>
+  <path d="M254 404L300 430L254 456V404Z" fill="#434343"/>
+  <text x="270" y="790" text-anchor="middle" fill="#FAEBCD" font-family="Georgia, serif" font-size="20" letter-spacing="3">VERTICAL REEL 9:16</text>
+</svg>

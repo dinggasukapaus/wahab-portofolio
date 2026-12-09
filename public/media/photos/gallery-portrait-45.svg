@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none">
+  <rect width="600" height="750" fill="#EAE0CE"/>
+  <rect x="44" y="44" width="512" height="662" rx="20" fill="#F8F8F8" stroke="#F7C873" stroke-width="3"/>
+  <circle cx="300" cy="290" r="90" fill="#434343" fill-opacity="0.12"/>
+  <path d="M160 540L260 410L340 490L440 350" stroke="#434343" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="635" text-anchor="middle" fill="#434343" font-family="Georgia, serif" font-size="20" letter-spacing="2">EDITORIAL 4:5</text>
+</svg>

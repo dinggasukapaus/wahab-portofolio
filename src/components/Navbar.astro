@@ -1,52 +1,198 @@
 ---
-import { site, withBase, buildWhatsAppUrl } from '../lib/content';
+import { site, withBase } from '../lib/content';
 
-const ctaHref = site.contact?.bookingUrl
-  ? site.contact.bookingUrl
-  : buildWhatsAppUrl(site.contact?.whatsappNumber, site.contact?.whatsappDefaultMsg);
+const ctaHref = site.contact?.bookingUrl ? site.contact.bookingUrl : '#contact';
 ---
 
-<header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+<header
+  id="site-navbar"
+  class="fixed top-0 right-0 left-0 z-40 border-b border-transparent transition-all duration-500"
+  data-navbar-top="true"
+>
   <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-    <a href="#top" class="flex items-center gap-3 text-zinc-100 transition hover:opacity-90">
-      {site.logoImage && (
+    <a
+      href="#top"
+      class="group flex items-center gap-2.5 transition-opacity hover:opacity-90 active:scale-[0.98]"
+      aria-label={site.brandName}
+    >
+      {site.logoMark && (
+        <img
+          src={withBase(site.logoMark)}
+          alt={`${site.brandName} mark`}
+          class="h-8 w-8 object-contain transition-transform duration-500 group-hover:rotate-6 sm:h-9 sm:w-9"
+        />
+      )}
+      {site.logoImage ? (
         <img
           src={withBase(site.logoImage)}
           alt={site.brandName}
-          class="h-8 w-8 rounded-md border border-zinc-800 object-contain"
+          class="navbar-wordmark hidden h-4 w-auto object-contain transition-all duration-500 sm:block sm:h-5"
         />
-      )}
-      <div class="leading-tight">
-        <span class="font-display block text-sm font-bold tracking-wider uppercase text-zinc-100">
+      ) : (
+        <span class="font-display hidden text-base font-semibold tracking-[0.2em] uppercase sm:inline">
           {site.brandName}
         </span>
-        {site.brandTagline && (
-          <span class="hidden text-[11px] text-zinc-400 sm:block">{site.brandTagline}</span>
-        )}
-      </div>
+      )}
     </a>
 
-    <nav class="hidden items-center gap-6 md:flex">
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Primary Navigation">
       {site.navLinks?.map((item) => (
         <a
           href={item.href}
-          class="text-sm font-medium text-zinc-400 transition hover:text-zinc-100"
+          data-nav-link={item.href}
+          class="navbar-link relative py-1 text-sm font-medium transition-all duration-300 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#F7C873] after:transition-all after:duration-300 hover:after:w-full active:scale-95"
         >
           {item.label}
         </a>
       ))}
     </nav>
 
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2.5">
       <a
         href={ctaHref}
         target={ctaHref.startsWith('http') ? '_blank' : undefined}
         rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-        class="inline-flex items-center gap-2 rounded-full bg-amber-400 px-4 py-2 text-xs font-semibold tracking-wide text-zinc-950 transition hover:bg-amber-300 sm:text-sm"
+        class="inline-flex items-center gap-2 rounded-full bg-[#F7C873] px-4 py-2 text-xs font-semibold tracking-wide text-[#434343] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f5bd58] hover:shadow-md active:scale-95 sm:px-5 sm:text-sm"
       >
-        <span>{site.navCtaLabel || 'Book Project'}</span>
+        <span>{site.navCtaLabel || 'Book Now'}</span>
         <span aria-hidden="true">→</span>
       </a>
+
+      <!-- Mobile menu toggle -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="navbar-mobile-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors md:hidden"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <svg id="icon-menu-open" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="icon-menu-close" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
     </div>
   </div>
+
+  <!-- Mobile Dropdown Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="pointer-events-none max-h-0 overflow-hidden border-t border-[#434343]/10 bg-[#F8F8F8]/95 opacity-0 backdrop-blur-md transition-all duration-300 ease-out md:hidden"
+  >
+    <nav class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4" aria-label="Mobile Navigation">
+      {site.navLinks?.map((item) => (
+        <a
+          href={item.href}
+          data-nav-link={item.href}
+          data-mobile-nav-link
+          class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#434343] transition hover:bg-[#FAEBCD]/70 active:scale-[0.99]"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
 </header>
+
+<style>
+  #site-navbar[data-navbar-top="true"] {
+    background-color: rgba(67, 67, 67, 0.14);
+    backdrop-filter: blur(4px);
+    color: #F8F8F8;
+  }
+
+  #site-navbar[data-navbar-top="true"] .navbar-wordmark {
+    filter: brightness(0) invert(1) opacity(0.95);
+  }
+
+  #site-navbar[data-navbar-top="true"] .navbar-link {
+    color: rgba(248, 248, 248, 0.88);
+  }
+
+  #site-navbar[data-navbar-top="true"] .navbar-link:hover {
+    color: #FAEBCD;
+  }
+
+  #site-navbar[data-navbar-top="true"] .navbar-mobile-btn {
+    border-color: rgba(248, 248, 248, 0.35);
+    color: #F8F8F8;
+    background-color: rgba(67, 67, 67, 0.25);
+  }
+
+  #site-navbar[data-navbar-top="false"] {
+    background-color: rgba(248, 248, 248, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom-color: rgba(67, 67, 67, 0.1);
+    box-shadow: 0 6px 24px -12px rgba(67, 67, 67, 0.14);
+    color: #434343;
+  }
+
+  #site-navbar[data-navbar-top="false"] .navbar-wordmark {
+    filter: none;
+  }
+
+  #site-navbar[data-navbar-top="false"] .navbar-link {
+    color: rgba(67, 67, 67, 0.8);
+  }
+
+  #site-navbar[data-navbar-top="false"] .navbar-link:hover {
+    color: #434343;
+  }
+
+  .navbar-link[data-nav-active="true"]::after {
+    width: 100%;
+  }
+
+  [data-mobile-nav-link][data-nav-active="true"] {
+    background-color: rgba(247, 200, 115, 0.35);
+    font-weight: 600;
+  }
+
+  #site-navbar[data-navbar-top="false"] .navbar-mobile-btn {
+    border-color: rgba(67, 67, 67, 0.2);
+    color: #434343;
+    background-color: rgba(250, 235, 205, 0.4);
+  }
+</style>
+
+<script>
+  const navbar = document.getElementById('site-navbar');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('icon-menu-open');
+  const iconClose = document.getElementById('icon-menu-close');
+  const mobileLinks = document.querySelectorAll('[data-mobile-nav-link]');
+
+  let menuOpen = false;
+
+  function syncNavbarState() {
+    if (!navbar) return;
+    const isTop = window.scrollY < 48 && !menuOpen;
+    navbar.setAttribute('data-navbar-top', isTop ? 'true' : 'false');
+  }
+
+  function setMenu(open: boolean) {
+    menuOpen = open;
+    if (!drawer || !toggleBtn) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    drawer.classList.toggle('max-h-96', open);
+    drawer.classList.toggle('max-h-0', !open);
+    drawer.classList.toggle('opacity-100', open);
+    drawer.classList.toggle('opacity-0', !open);
+    drawer.classList.toggle('pointer-events-none', !open);
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+    syncNavbarState();
+  }
+
+  toggleBtn?.addEventListener('click', () => setMenu(!menuOpen));
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  window.addEventListener('scroll', syncNavbarState, { passive: true });
+  syncNavbarState();
+</script>

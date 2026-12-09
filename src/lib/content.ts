@@ -4,17 +4,50 @@ import pricingExtrasData from '../content/pricing-extras.json';
 
 export interface ProjectItem {
   title: string;
-  category: 'video-editing' | 'color-grading' | 'photo-retouching';
+  mediaType?: 'photo' | 'video';
+  category:
+    | 'photography'
+    | 'videography'
+    | 'video-editing'
+    | 'color-grading'
+    | 'photo-retouching';
   aspectRatio?: '16:9' | '9:16' | '4:5' | '1:1';
+  videoOrientation?: 'landscape' | 'portrait' | 'square';
   client?: string;
   role?: string;
   durationOrCount?: string;
   tools?: string;
-  thumbnail: string;
+  thumbnail?: string;
   previewLoop?: string;
   fullVideoUrl?: string;
   summary?: string;
   featured?: boolean;
+  order?: number;
+}
+
+export interface GraduationGalleryItem {
+  title: string;
+  mediaType?: 'photo' | 'video';
+  thumbnail?: string;
+  fullVideoUrl?: string;
+  videoOrientation?: 'landscape' | 'portrait' | 'square';
+  caption?: string;
+  featured?: boolean;
+  order?: number;
+}
+
+export interface GraduationPricingItem {
+  packageName: string;
+  targetAudience?: string;
+  priceLabel: string;
+  pricePrefix?: string;
+  unit?: string;
+  highlighted?: boolean;
+  badgeText?: string;
+  turnaround?: string;
+  revisions?: string;
+  features?: string[];
+  ctaLabel?: string;
   order?: number;
 }
 
@@ -82,6 +115,16 @@ export function getProjects(): ProjectItem[] {
   return unwrapGlob<ProjectItem>(modules);
 }
 
+export function getGraduationGallery(): GraduationGalleryItem[] {
+  const modules = import.meta.glob('../content/graduation-gallery/*.json', { eager: true });
+  return unwrapGlob<GraduationGalleryItem>(modules);
+}
+
+export function getGraduationPricing(): GraduationPricingItem[] {
+  const modules = import.meta.glob('../content/graduation-pricing/*.json', { eager: true });
+  return unwrapGlob<GraduationPricingItem>(modules);
+}
+
 export function getBeforeAfterItems(): BeforeAfterItem[] {
   const modules = import.meta.glob('../content/before-after/*.json', { eager: true });
   return unwrapGlob<BeforeAfterItem>(modules);
@@ -115,17 +158,24 @@ export function withBase(path?: string): string {
 
 export function buildWhatsAppUrl(phone?: string, message?: string): string {
   const digits = (phone || '').replace(/[^\d]/g, '');
-  if (!digits) return '#footer-cta';
+  if (!digits) return '#contact';
   const query = message ? `?text=${encodeURIComponent(message)}` : '';
   return `https://wa.me/${digits}${query}`;
 }
 
-export function getVideoEmbed(url?: string): { type: 'iframe' | 'video' | 'none'; src: string } {
+export interface VideoEmbedResult {
+  type: 'iframe' | 'video' | 'none';
+  src: string;
+  provider?: 'youtube' | 'gdrive' | 'vimeo' | 'direct';
+  autoThumb?: string;
+}
+
+export function getVideoEmbed(url?: string): VideoEmbedResult {
   if (!url) return { type: 'none', src: '' };
   const trimmed = url.trim();
 
   if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(trimmed)) {
-    return { type: 'video', src: withBase(trimmed) };
+    return { type: 'video', src: withBase(trimmed), provider: 'direct' };
   }
 
   const ytMatch = trimmed.match(
@@ -135,6 +185,19 @@ export function getVideoEmbed(url?: string): { type: 'iframe' | 'video' | 'none'
     return {
       type: 'iframe',
       src: `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?autoplay=1&rel=0`,
+      provider: 'youtube',
+      autoThumb: `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`,
+    };
+  }
+
+  const gdriveMatch = trimmed.match(
+    /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=[^&]+&)?id=)([A-Za-z0-9_-]{10,})/
+  );
+  if (gdriveMatch?.[1]) {
+    return {
+      type: 'iframe',
+      src: `https://drive.google.com/file/d/${gdriveMatch[1]}/preview`,
+      provider: 'gdrive',
     };
   }
 
@@ -143,6 +206,7 @@ export function getVideoEmbed(url?: string): { type: 'iframe' | 'video' | 'none'
     return {
       type: 'iframe',
       src: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`,
+      provider: 'vimeo',
     };
   }
 

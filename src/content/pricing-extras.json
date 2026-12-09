@@ -1,37 +1,32 @@
 {
-  "addonsTitle": "Layanan Tambahan (Add-Ons)",
+  "addonsTitle": "Additional Services (Add-Ons)",
   "addons": [
     {
       "name": "Express Delivery (24 Jam)",
       "price": "+40% dari harga paket",
-      "note": "Prioritas antrean pengerjaan untuk kebutuhan tayang mendesak."
+      "note": "Prioritas antrean editing untuk kebutuhan tayang mendesak."
     },
     {
-      "name": "Project File Mentah (PRPROJ / DRP / PSD Layered)",
-      "price": "+35% dari harga paket",
-      "note": "File kerja lengkap beserta struktur layer dan node untuk arsip tim internal."
+      "name": "Extra Edited Photos",
+      "price": "Rp 25.000 / foto",
+      "note": "Tambahan foto pilihan dengan retouching dan tone warna seragam."
     },
     {
-      "name": "Revisi Tambahan (Di Luar Kuota)",
+      "name": "Extra Revision Session",
       "price": "Rp 100.000 / sesi",
-      "note": "Berlaku jika ada perubahan konsep mendadak setelah struktur disetujui."
-    },
-    {
-      "name": "Custom Thumbnail YouTube",
-      "price": "Rp 100.000 / desain",
-      "note": "Desain thumbnail CTR tinggi lengkap dengan retouching ekspresi & teks."
+      "note": "Berlaku untuk penyesuaian konsep tambahan di luar kuota revisi paket."
     }
   ],
-  "termsTitle": "Syarat & Ketentuan Singkat",
+  "termsTitle": "Booking Terms & Notes",
   "terms": [
-    "Pembayaran DP 50% di awal untuk mengunci jadwal pengerjaan, pelunasan 50% sebelum pengiriman file master tanpa watermark.",
-    "Transfer raw footage/foto melalui Google Drive, WeTransfer, atau Frame.io dengan struktur folder yang jelas.",
-    "Estimasi harga dapat menyesuaikan jika durasi raw footage melebihi batas paket atau membutuhkan cleanup VFX kompleks."
+    "Pembayaran DP 50% di awal untuk mengunci jadwal sesi atau antrean pengerjaan, pelunasan sebelum pengiriman file master.",
+    "Pengiriman materi dan hasil akhir dilakukan melalui Google Drive dengan folder terstruktur dan kualitas penuh.",
+    "Jadwal sesi outdoor dapat disesuaikan jika terjadi kondisi cuaca yang tidak mendukung."
   ],
   "customQuoteBanner": {
     "enabled": true,
-    "title": "Butuh Penawaran Khusus untuk Campaign Agensi atau Produksi Besar?",
-    "description": "Kami terbuka untuk kerja sama proyek multi-deliverables, wedding highlight bulk, maupun kontrak produksi jangka panjang.",
-    "buttonLabel": "Ajukan Custom Quote"
+    "title": "Need a Custom Photo or Video Production Package?",
+    "description": "Terbuka untuk liputan event khusus, dokumentasi brand campaign, wedding story, atau kebutuhan kolaborasi jangka panjang.",
+    "buttonLabel": "Inquire Custom Package"
   }
 }

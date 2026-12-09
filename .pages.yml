@@ -1,20 +1,20 @@
 media:
   - name: photos
-    label: Foto, Thumbnail & Before/After
+    label: Foto, Banner & Thumbnail
     input: public/media/photos
     output: /media/photos
     categories: [image]
     rename: safe
 
   - name: logos
-    label: Logo Brand & Software
+    label: Logo & Ikon
     input: public/media/logos
     output: /media/logos
     categories: [image]
     rename: safe
 
   - name: loops
-    label: Video Loop Pendek (< 4MB)
+    label: Video Loop Pendek (< 4MB, Opsional)
     input: public/media/loops
     output: /media/loops
     categories: [video]
@@ -23,19 +23,24 @@ media:
 
 content:
   - name: site
-    label: Identitas, Navbar & Kontak
+    label: Identitas, Navbar, WhatsApp Template & Sosmed
     type: file
     path: src/content/site.json
     fields:
       - name: brandName
-        label: Nama Brand / Editor
+        label: Nama Brand
         type: string
         required: true
       - name: brandTagline
         label: Tagline Singkat
         type: string
+      - name: logoMark
+        label: Logo Ikon (Mark)
+        type: image
+        options:
+          media: logos
       - name: logoImage
-        label: Logo (Opsional)
+        label: Logo Wordmark (Teks)
         type: image
         options:
           media: logos
@@ -45,37 +50,44 @@ content:
         list: true
         fields:
           - name: label
-            label: Teks Menu
+            label: Teks Menu (Bahasa Inggris)
             type: string
           - name: href
-            label: Target Section (cth. #work, #pricing)
+            label: Target Section (cth. #about, #work, #graduation, #pricing, #contact)
             type: string
       - name: navCtaLabel
         label: Teks Tombol CTA Navbar
         type: string
       - name: contact
-        label: Informasi Kontak & Booking
+        label: Pengaturan Kontak, WhatsApp & Sosmed
         type: object
         fields:
           - name: whatsappNumber
-            label: Nomor WhatsApp (format 628xxx)
+            label: Nomor WhatsApp (format 628xxx tanpa + atau spasi)
             type: string
           - name: whatsappDefaultMsg
-            label: Pesan Otomatis WhatsApp
+            label: Pesan Default WA (Cadangan jika klik link langsung)
+            type: text
+          - name: whatsappMessageTemplate
+            label: Template Pesan Form Contact Us -> WhatsApp
+            description: "Gunakan variabel {name}, {email}, {package}, dan {message} agar otomatis terisi dari form."
             type: text
           - name: email
             label: Email Bisnis
             type: string
           - name: bookingUrl
-            label: Link Calendly / Form Booking (Opsional)
+            label: Link Booking Eksternal (Opsional, kosongkan agar menuju #contact)
             type: string
           - name: socials
-            label: Media Sosial
+            label: Media Sosial (Instagram dll)
             type: object
             list: true
             fields:
               - name: platform
-                label: Platform (Instagram, Behance, YouTube, dll)
+                label: Nama Platform / Akun
+                type: string
+              - name: handle
+                label: Handle (cth. @titik.semu_photography)
                 type: string
               - name: url
                 label: URL Profil
@@ -102,170 +114,188 @@ content:
     path: src/content/landing.json
     fields:
       - name: hero
-        label: Section Hero (Atas)
+        label: 1. Section Top (Full-Page Image Banner)
         type: object
         fields:
+          - name: showContentOverlay
+            label: Tampilkan Blok Teks & Tombol di Atas Banner?
+            description: "Matikan jika ingin menampilkan foto banner penuh tanpa teks/tombol."
+            type: boolean
+          - name: showBadge
+            label: Tampilkan Badge Status?
+            type: boolean
           - name: availabilityBadge
-            label: Status Ketersediaan (cth. Available for Projects)
+            label: Badge Status Atas
             type: string
+          - name: showHeadline
+            label: Tampilkan Headline Utama (H1)?
+            type: boolean
           - name: headline
             label: Headline Utama (H1)
             type: string
-            required: true
+          - name: showSubheadline
+            label: Tampilkan Subheadline?
+            type: boolean
           - name: subheadline
             label: Subheadline / Deskripsi Singkat
             type: text
+          - name: showPrimaryCta
+            label: Tampilkan Tombol Smooth Scroll ke About?
+            type: boolean
           - name: primaryCtaLabel
-            label: Teks Tombol Utama (cth. Tonton Showreel)
+            label: Teks Tombol Smooth Scroll ke About
             type: string
-          - name: secondaryCtaLabel
-            label: Teks Tombol Kedua (cth. Lihat Pricelist)
-            type: string
-          - name: showreelUrl
-            label: Link Video Showreel Full (Vimeo/YouTube/CDN)
+          - name: showScrollCue
+            label: Tampilkan Indikator Scroll Bawah?
+            type: boolean
+          - name: scrollCueLabel
+            label: Teks Indikator Scroll Bawah
             type: string
           - name: heroPoster
-            label: Poster Frame Showreel (Fallback Mobile)
+            label: Gambar Banner Full-Page
             type: image
             options:
               media: photos
-          - name: heroLoopVideo
-            label: Video Loop Background (< 4MB, Opsional)
-            type: file
-            options:
-              media: loops
 
-      - name: trustBar
-        label: Section Trust Bar (Metrik & Logo Klien)
+      - name: aboutSection
+        label: 2. Section About / Prolog & Quote
         type: object
         fields:
           - name: enabled
             label: Tampilkan Section Ini?
             type: boolean
-          - name: stats
-            label: Angka Pencapaian
-            type: object
-            list: true
-            fields:
-              - name: value
-                label: Angka (cth. 150+)
-                type: string
-              - name: label
-                label: Keterangan
-                type: string
-          - name: clientLogos
-            label: Logo Klien / Brand
-            type: object
-            list: true
-            fields:
-              - name: name
-                label: Nama Brand
-                type: string
-              - name: logo
-                label: File Logo (PNG/SVG)
-                type: image
-                options:
-                  media: logos
+          - name: eyebrow
+            label: Eyebrow (Bahasa Inggris)
+            type: string
+          - name: title
+            label: Judul Section (Bahasa Inggris)
+            type: string
+          - name: quote
+            label: Quote Fotografer / Videografer Ternama
+            type: text
+          - name: quoteAuthor
+            label: Nama Tokoh Pemilik Quote
+            type: string
+          - name: quoteRole
+            label: Profesi / Keterangan Tokoh
+            type: string
+          - name: storyTitle
+            label: Subjudul Prolog Personal Branding
+            type: string
+          - name: storyBody
+            label: Narasi Prolog Personal Branding (Photo & Video)
+            type: text
+          - name: aboutImage
+            label: Foto Pendukung About (Opsional)
+            type: image
+            options:
+              media: photos
+          - name: imageCaptionLeft
+            label: Caption Kiri di Bawah Foto About
+            type: string
+          - name: imageCaptionRight
+            label: Caption Kanan di Bawah Foto About
+            type: string
+          - name: instagramLabel
+            label: Label Tombol Instagram
+            type: string
+          - name: instagramUrl
+            label: Link Instagram Photography
+            type: string
 
       - name: worksSection
-        label: Header Section Portofolio
+        label: 3. Header Section Portfolio Gallery
         type: object
         fields:
           - name: enabled
             label: Tampilkan Section Ini?
             type: boolean
           - name: eyebrow
-            label: Label Kecil
+            label: Eyebrow (Bahasa Inggris)
             type: string
           - name: title
-            label: Judul Section
+            label: Judul Section (Bahasa Inggris)
             type: string
           - name: subtitle
             label: Subjudul Section
             type: text
+          - name: filterLabels
+            label: Label Tombol Filter Portofolio
+            type: object
+            fields:
+              - name: all
+                label: Label Tab Semua Karya
+                type: string
+              - name: photography
+                label: Label Tab Fotografi
+                type: string
+              - name: videography
+                label: Label Tab Videografi
+                type: string
 
-      - name: beforeAfterSection
-        label: Header Section Before / After
+      - name: graduationSection
+        label: 4. Section Graduation (Highlight di Atas Pricing)
         type: object
         fields:
           - name: enabled
             label: Tampilkan Section Ini?
             type: boolean
           - name: eyebrow
-            label: Label Kecil
+            label: Eyebrow (Bahasa Inggris)
             type: string
           - name: title
-            label: Judul Section
+            label: Judul Section (Bahasa Inggris)
             type: string
           - name: subtitle
-            label: Subjudul Section
+            label: Deskripsi Singkat Graduation
             type: text
-
-      - name: workflowSection
-        label: Section Alur Kerja & Software
-        type: object
-        fields:
-          - name: enabled
-            label: Tampilkan Section Ini?
-            type: boolean
-          - name: eyebrow
-            label: Label Kecil
+          - name: instagramLabel
+            label: Handle Instagram Graduation
             type: string
-          - name: title
-            label: Judul Section
+          - name: instagramUrl
+            label: Link Instagram Graduation
             type: string
-          - name: steps
-            label: Langkah Kerja
-            type: object
-            list: true
-            fields:
-              - name: stepNumber
-                label: Nomor (cth. "01")
-                type: string
-              - name: title
-                label: Judul Langkah
-                type: string
-              - name: description
-                label: Penjelasan Singkat
-                type: text
-          - name: toolsTitle
-            label: Judul Daftar Software
+          - name: galleryTitle
+            label: Judul Sub-Bagian Galeri Graduation
             type: string
-          - name: tools
-            label: Software yang Dikuasai
-            type: object
-            list: true
-            fields:
-              - name: name
-                label: Nama Software
-                type: string
-              - name: category
-                label: Fokus (cth. Color & Editing)
-                type: string
-              - name: icon
-                label: Ikon (Opsional)
-                type: image
-                options:
-                  media: logos
+          - name: pricingTitle
+            label: Judul Sub-Bagian Pricelist Graduation
+            type: string
+          - name: pricingSubtitle
+            label: Subjudul Pricelist Graduation
+            type: text
 
       - name: pricingSection
-        label: Header Section Price List
+        label: 5. Header Section Pricing
         type: object
         fields:
           - name: enabled
             label: Tampilkan Section Ini?
             type: boolean
           - name: eyebrow
-            label: Label Kecil
+            label: Eyebrow (Bahasa Inggris)
             type: string
           - name: title
-            label: Judul Section
+            label: Judul Section (Bahasa Inggris)
             type: string
           - name: subtitle
             label: Subjudul Section
             type: text
+          - name: filterLabels
+            label: Label Tombol Filter Portofolio
+            type: object
+            fields:
+              - name: all
+                label: Label Tab Semua Karya
+                type: string
+              - name: photography
+                label: Label Tab Fotografi
+                type: string
+              - name: videography
+                label: Label Tab Videografi
+                type: string
           - name: tabLabels
-            label: Label Nama Tab Harga
+            label: Label Tab Harga
             type: object
             fields:
               - name: video
@@ -278,109 +308,164 @@ content:
                 label: Label Tab Retainer
                 type: string
 
-      - name: testimonialsSection
-        label: Header Section Testimoni
-        type: object
-        fields:
-          - name: enabled
-            label: Tampilkan Section Ini?
-            type: boolean
-          - name: eyebrow
-            label: Label Kecil
-            type: string
-          - name: title
-            label: Judul Section Testimoni
-            type: string
-
-      - name: faqSection
-        label: Header Section FAQ
-        type: object
-        fields:
-          - name: enabled
-            label: Tampilkan Section Ini?
-            type: boolean
-          - name: eyebrow
-            label: Label Kecil
-            type: string
-          - name: title
-            label: Judul Section FAQ
-            type: string
-
       - name: footerCta
-        label: Section Footer & Ajakan Booking
+        label: 6. Section Contact Us & Footer
         type: object
         fields:
+          - name: eyebrow
+            label: Eyebrow (Bahasa Inggris)
+            type: string
           - name: headline
-            label: Headline Footer
+            label: Judul Contact Us (Bahasa Inggris)
             type: string
           - name: subheadline
-            label: Deskripsi Ajakan
+            label: Deskripsi Singkat Form
             type: text
-          - name: primaryButtonLabel
-            label: Teks Tombol Utama (WA/Booking)
+          - name: socialsHeading
+            label: Judul Daftar Instagram / Channels
+            type: string
+          - name: submitButtonLabel
+            label: Teks Tombol Kirim Form ke WhatsApp
             type: string
           - name: secondaryButtonLabel
             label: Teks Tombol Email
             type: string
+          - name: showFooterLogo
+            label: Tampilkan Logo di Footer Bawah?
+            type: boolean
           - name: copyrightText
             label: Teks Copyright Bawah
             type: string
+          - name: contactForm
+            label: Pengaturan Label & Placeholder Form Contact Us
+            type: object
+            fields:
+              - name: nameLabel
+                label: Label Input Name
+                type: string
+              - name: namePlaceholder
+                label: Placeholder Input Name
+                type: string
+              - name: emailLabel
+                label: Label Input Email
+                type: string
+              - name: emailPlaceholder
+                label: Placeholder Input Email
+                type: string
+              - name: packageLabel
+                label: Label Dropdown Package
+                type: string
+              - name: packagePlaceholder
+                label: Teks Pilihan Awal Dropdown Package
+                type: string
+              - name: customOptionLabel
+                label: Teks Opsi Custom / Konsultasi Umum
+                type: string
+              - name: messageLabel
+                label: Label Input Message
+                type: string
+              - name: messagePlaceholder
+                label: Placeholder Input Message
+                type: string
+              - name: helperNote
+                label: Catatan Kecil di Bawah Tombol Kirim
+                type: text
+
+      - name: trustBar
+        label: "[Nonaktif] Trust Bar (Brand & Studio)"
+        type: object
+        fields:
+          - name: enabled
+            label: Aktifkan Section Ini?
+            type: boolean
+
+      - name: beforeAfterSection
+        label: "[Nonaktif] Before / After"
+        type: object
+        fields:
+          - name: enabled
+            label: Aktifkan Section Ini?
+            type: boolean
+
+      - name: workflowSection
+        label: "[Nonaktif] Workflow"
+        type: object
+        fields:
+          - name: enabled
+            label: Aktifkan Section Ini?
+            type: boolean
+
+      - name: testimonialsSection
+        label: "[Nonaktif] Testimonials"
+        type: object
+        fields:
+          - name: enabled
+            label: Aktifkan Section Ini?
+            type: boolean
+
+      - name: faqSection
+        label: "[Nonaktif] FAQ"
+        type: object
+        fields:
+          - name: enabled
+            label: Aktifkan Section Ini?
+            type: boolean
 
   - name: projects
-    label: Portofolio Karya
+    label: Portfolio Gallery (Photo & Video Masonry)
     type: collection
     path: src/content/projects
     format: json
     fields:
       - name: title
-        label: Judul Proyek
+        label: Judul Karya
         type: string
         required: true
+      - name: mediaType
+        label: Jenis Media
+        type: select
+        options:
+          values:
+            - photo
+            - video
       - name: category
-        label: Kategori
+        label: Kategori Filter
         type: select
         options:
           values:
-            - video-editing
-            - color-grading
-            - photo-retouching
-      - name: aspectRatio
-        label: Rasio Tampilan Kartu
-        type: select
-        options:
-          values:
-            - "16:9"
-            - "9:16"
-            - "4:5"
-            - "1:1"
+            - photography
+            - videography
       - name: client
-        label: Nama Klien / Brand
+        label: Nama Klien / Sesi
         type: string
       - name: role
-        label: Peran Anda
+        label: Peran
         type: string
       - name: durationOrCount
         label: Durasi / Jumlah Foto
         type: string
       - name: tools
-        label: Software
+        label: Software / Gear (Opsional)
         type: string
       - name: thumbnail
-        label: Thumbnail / Hasil Akhir
+        label: Gambar / Poster Thumbnail (Rasio Asli Otomatis)
         type: image
         options:
           media: photos
-        required: true
-      - name: previewLoop
-        label: Video Loop Hover (< 4MB, Opsional)
-        type: file
-        options:
-          media: loops
       - name: fullVideoUrl
-        label: Link Video Lengkap (Vimeo/YouTube/CDN)
+        label: Link Video (YouTube atau Google Drive)
+        description: "Opsional untuk foto. Untuk YouTube / Google Drive, pastikan file Drive diset Anyone with the link."
         type: string
+      - name: videoOrientation
+        label: Orientasi Video Modal (jika Video)
+        type: select
+        options:
+          values:
+            - landscape
+            - portrait
+            - square
       - name: summary
-        label: Brief & Pendekatan Editing
+        label: Cerita / Deskripsi Singkat
         type: text
       - name: featured
         label: Tampilkan di Halaman Utama?
@@ -389,56 +474,103 @@ content:
         label: Urutan Tampil
         type: number
 
-  - name: before_after
-    label: Before / After Showcase
+  - name: graduation_gallery
+    label: Graduation Gallery (Photo & Video)
     type: collection
-    path: src/content/before-after
+    path: src/content/graduation-gallery
     format: json
     fields:
       - name: title
-        label: Judul Perbandingan
+        label: Judul Momen Wisuda
         type: string
         required: true
       - name: mediaType
-        label: Jenis Karya
+        label: Jenis Media
         type: select
         options:
           values:
             - photo
-            - video-grade
-      - name: beforeLabel
-        label: Label Kiri (cth. RAW Capture / Log Footage)
-        type: string
-      - name: afterLabel
-        label: Label Kanan (cth. Final Retouch / Final Grade)
-        type: string
-      - name: beforeImage
-        label: Gambar Before
+            - video
+      - name: thumbnail
+        label: Foto / Thumbnail Video (Rasio Asli Otomatis)
         type: image
         options:
           media: photos
-        required: true
-      - name: afterImage
-        label: Gambar After
-        type: image
+      - name: fullVideoUrl
+        label: Link Video YouTube / Google Drive (Opsional)
+        type: string
+      - name: videoOrientation
+        label: Orientasi Video Modal
+        type: select
         options:
-          media: photos
-        required: true
-      - name: notes
-        label: Catatan Perbaikan
+          values:
+            - portrait
+            - landscape
+            - square
+      - name: caption
+        label: Keterangan Singkat
         type: text
+      - name: featured
+        label: Tampilkan?
+        type: boolean
+      - name: order
+        label: Urutan Tampil
+        type: number
+
+  - name: graduation_pricing
+    label: Graduation Price List
+    type: collection
+    path: src/content/graduation-pricing
+    format: json
+    fields:
+      - name: packageName
+        label: Nama Paket Graduation
+        type: string
+        required: true
+      - name: targetAudience
+        label: Cocok Untuk
+        type: string
+      - name: priceLabel
+        label: Teks Harga (cth. Rp 450.000)
+        type: string
+        required: true
+      - name: pricePrefix
+        label: Awalan Harga (cth. Mulai dari)
+        type: string
+      - name: unit
+        label: Satuan (cth. / sesi)
+        type: string
+      - name: highlighted
+        label: Tandai Most Popular?
+        type: boolean
+      - name: badgeText
+        label: Teks Badge
+        type: string
+      - name: turnaround
+        label: Estimasi Pengerjaan
+        type: string
+      - name: revisions
+        label: Kuota Revisi
+        type: string
+      - name: features
+        label: Daftar Fitur Paket
+        type: string
+        list: true
+      - name: ctaLabel
+        label: Teks Tombol Paket
+        type: string
       - name: order
         label: Urutan Tampil
         type: number
 
   - name: pricing
-    label: Price List (Paket Jasa)
+    label: Price List Utama (Photo, Video & Retainer)
     type: collection
     path: src/content/pricing
     format: json
     fields:
       - name: tab
-        label: Masuk Tab Mana?
+        label: Kategori Tab
         type: select
         options:
           values:
@@ -457,16 +589,16 @@ content:
         type: string
         required: true
       - name: pricePrefix
-        label: Awalan Harga (cth. Mulai dari)
+        label: Awalan Harga
         type: string
       - name: unit
-        label: Satuan (cth. / video, / foto, / bulan)
+        label: Satuan
         type: string
       - name: highlighted
         label: Tandai Best Seller?
         type: boolean
       - name: badgeText
-        label: Teks Badge (cth. Best Seller)
+        label: Teks Badge
         type: string
       - name: turnaround
         label: Estimasi Pengerjaan
@@ -530,47 +662,3 @@ content:
           - name: buttonLabel
             label: Teks Tombol
             type: string
-
-  - name: testimonials
-    label: Testimoni Klien
-    type: collection
-    path: src/content/testimonials
-    format: json
-    fields:
-      - name: clientName
-        label: Nama Klien
-        type: string
-        required: true
-      - name: clientRole
-        label: Jabatan / Brand
-        type: string
-      - name: quote
-        label: Isi Testimoni
-        type: text
-        required: true
-      - name: avatar
-        label: Foto Klien (Opsional)
-        type: image
-        options:
-          media: photos
-      - name: order
-        label: Urutan Tampil
-        type: number
-
-  - name: faq
-    label: FAQ (Tanya Jawab)
-    type: collection
-    path: src/content/faq
-    format: json
-    fields:
-      - name: question
-        label: Pertanyaan
-        type: string
-        required: true
-      - name: answer
-        label: Jawaban
-        type: text
-        required: true
-      - name: order
-        label: Urutan Tampil
-        type: number

@@ -1,0 +1,85 @@
+<!-- Floating Back-to-Top Button with Scroll Progress Ring -->
+<button
+  type="button"
+  id="back-to-top-btn"
+  aria-label="Back to top"
+  title="Back to top"
+  class="pointer-events-none fixed right-5 bottom-6 z-40 flex h-12 w-12 translate-y-4 cursor-pointer items-center justify-center rounded-full bg-[#434343] text-[#F8F8F8] opacity-0 shadow-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-[#F7C873] hover:text-[#434343] active:scale-90 sm:right-7 sm:bottom-8"
+>
+  <!-- Circular Scroll Progress SVG -->
+  <svg
+    class="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+    viewBox="0 0 48 48"
+    aria-hidden="true"
+  >
+    <circle
+      cx="24"
+      cy="24"
+      r="21"
+      fill="none"
+      stroke="rgba(250, 235, 205, 0.2)"
+      stroke-width="2"
+    />
+    <circle
+      id="back-to-top-progress"
+      cx="24"
+      cy="24"
+      r="21"
+      fill="none"
+      stroke="#F7C873"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-dasharray="131.95"
+      stroke-dashoffset="131.95"
+    />
+  </svg>
+
+  <svg
+    class="relative h-4 w-4 transition-transform duration-300"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.4"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6" />
+  </svg>
+</button>
+
+<script>
+  const backToTopBtn = document.getElementById('back-to-top-btn');
+  const progressCircle = document.getElementById('back-to-top-progress');
+  const CIRCUMFERENCE = 2 * Math.PI * 21; // ~131.95
+
+  function updateBackToTop() {
+    if (!backToTopBtn) return;
+    const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+
+    if (progressCircle) {
+      progressCircle.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - progress));
+    }
+
+    const visible = scrollY > 320;
+    backToTopBtn.classList.toggle('opacity-100', visible);
+    backToTopBtn.classList.toggle('translate-y-0', visible);
+    backToTopBtn.classList.toggle('pointer-events-auto', visible);
+
+    backToTopBtn.classList.toggle('opacity-0', !visible);
+    backToTopBtn.classList.toggle('translate-y-4', !visible);
+    backToTopBtn.classList.toggle('pointer-events-none', !visible);
+  }
+
+  backToTopBtn?.addEventListener('click', () => {
+    const scrollApi = (window as unknown as { titikSemuScrollTo?: (t: string) => void }).titikSemuScrollTo;
+    if (scrollApi) {
+      scrollApi('#top');
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  window.addEventListener('scroll', updateBackToTop, { passive: true });
+  updateBackToTop();
+</script>

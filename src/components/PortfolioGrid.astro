@@ -4,48 +4,57 @@ import { landing, getProjects, withBase, getVideoEmbed } from '../lib/content';
 const { worksSection } = landing;
 const projects = getProjects().filter((p) => p.featured !== false);
 
-const categoryLabels: Record<string, string> = {
-  'video-editing': 'Video Editing',
-  'color-grading': 'Color Grading',
-  'photo-retouching': 'Photo Retouching',
-};
+function resolveFilterCategory(cat: string, mediaType?: string, fullVideoUrl?: string): 'photography' | 'videography' {
+  if (mediaType === 'video' || (fullVideoUrl && fullVideoUrl.trim().length > 0)) {
+    return 'videography';
+  }
+  if (cat === 'videography' || cat === 'video-editing' || cat === 'color-grading') {
+    return 'videography';
+  }
+  return 'photography';
+}
 ---
 
 {worksSection?.enabled && (
-  <section id="work" class="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-24">
+  <section id="work" data-section-reveal class="scroll-mt-16 border-b border-[#434343]/10 bg-[#F8F8F8] py-20 sm:py-28">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div>
+        <div data-reveal>
           {worksSection.eyebrow && (
-            <p class="font-mono-spec text-xs uppercase tracking-widest text-amber-400">
+            <p class="font-mono-spec text-xs font-medium tracking-[0.22em] text-[#434343]/65 uppercase">
               {worksSection.eyebrow}
             </p>
           )}
-          <h2 class="font-display mt-2 text-2xl font-bold text-zinc-100 sm:text-4xl">
+          <h2 class="font-display mt-2 text-3xl font-semibold tracking-tight text-[#434343] sm:text-4xl">
             {worksSection.title}
           </h2>
           {worksSection.subtitle && (
-            <p class="mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
+            <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#434343]/75 sm:text-base">
               {worksSection.subtitle}
             </p>
           )}
         </div>
 
-        <!-- Category Filter Tabs -->
-        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori karya">
+        <!-- Category Filter Pills -->
+        <div
+          data-reveal
+          style="transition-delay: 100ms;"
+          class="inline-flex flex-wrap gap-2"
+          role="tablist"
+          aria-label="Filter portfolio works"
+        >
           {[
-            { id: 'all', label: 'Semua' },
-            { id: 'video-editing', label: 'Video Editing' },
-            { id: 'color-grading', label: 'Color Grading' },
-            { id: 'photo-retouching', label: 'Photo Retouching' },
+            { id: 'all', label: worksSection.filterLabels?.all || 'All Works' },
+            { id: 'photography', label: worksSection.filterLabels?.photography || 'Photography' },
+            { id: 'videography', label: worksSection.filterLabels?.videography || 'Videography' },
           ].map((tab, idx) => (
             <button
               type="button"
               data-filter-btn={tab.id}
-              class={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition sm:text-sm ${
+              class={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 active:scale-95 sm:text-sm ${
                 idx === 0
-                  ? 'border-amber-400 bg-amber-400 text-zinc-950'
-                  : 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-zinc-700 hover:text-white'
+                  ? 'border-[#F7C873] bg-[#F7C873] text-[#434343] shadow-sm'
+                  : 'border-[#434343]/15 bg-[#FAEBCD]/40 text-[#434343]/80 hover:border-[#F7C873] hover:bg-[#FAEBCD]'
               }`}
             >
               {tab.label}
@@ -54,119 +63,103 @@ const categoryLabels: Record<string, string> = {
         </div>
       </div>
 
-      <!-- Grid -->
-      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Pinterest-Style Masonry Grid (Preserves Original Image Aspect Ratio) -->
+      <div class="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
         {projects.map((project, index) => {
           const embed = getVideoEmbed(project.fullVideoUrl);
+          const filterCat = resolveFilterCategory(project.category, project.mediaType, project.fullVideoUrl);
+          const thumbSrc = project.thumbnail ? withBase(project.thumbnail) : embed.autoThumb || '';
+          const isVideo = embed.type !== 'none' || filterCat === 'videography';
+          const badgeText = isVideo
+            ? embed.provider === 'gdrive'
+              ? 'Video • Drive'
+              : 'Video'
+            : 'Photo';
+
           return (
             <article
               data-project-card
-              data-category={project.category}
+              data-gallery-item
+              data-gallery-group="portfolio"
+              data-category={filterCat}
               data-title={project.title}
-              data-client={project.client || ''}
+              data-eyebrow={project.client || `Selected Work #${index + 1}`}
               data-role={project.role || ''}
               data-duration={project.durationOrCount || ''}
               data-tools={project.tools || ''}
               data-summary={project.summary || ''}
-              data-thumb={withBase(project.thumbnail)}
+              data-thumb={thumbSrc}
               data-embed-type={embed.type}
               data-embed-src={embed.src}
-              class="group cursor-pointer overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-900/40 transition hover:border-amber-400/60"
+              data-orientation={project.videoOrientation || (project.aspectRatio === '9:16' ? 'portrait' : project.aspectRatio === '1:1' ? 'square' : 'landscape')}
+              data-reveal
+              style={`transition-delay: ${Math.min(index * 60, 300)}ms;`}
+              class="editorial-card group relative mb-5 break-inside-avoid cursor-pointer overflow-hidden rounded-2xl border border-[#434343]/10 bg-[#FAEBCD]/45"
             >
-              <div class="relative aspect-video overflow-hidden bg-zinc-900">
-                <img
-                  src={withBase(project.thumbnail)}
-                  alt={project.title}
-                  loading="lazy"
-                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-                {project.previewLoop && (
-                  <video
-                    src={withBase(project.previewLoop)}
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                    class="project-hover-video pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              <div class="relative w-full overflow-hidden bg-[#FAEBCD]">
+                {thumbSrc ? (
+                  <img
+                    src={thumbSrc}
+                    alt={project.title}
+                    loading="lazy"
+                    class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
+                ) : (
+                  <div class="flex aspect-video w-full flex-col items-center justify-center bg-[#434343] p-6 text-center text-[#FAEBCD]">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#F7C873] text-[#434343]">
+                      ▶
+                    </span>
+                    <span class="font-display mt-3 text-base font-medium">{project.title}</span>
+                  </div>
                 )}
-                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent" />
 
+                {/* Subtle hover overlay */}
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a2723]/75 via-[#2a2723]/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+                {/* Top pill badge */}
                 <div class="absolute top-3 left-3 flex items-center gap-2">
-                  <span class="rounded-full border border-zinc-700/80 bg-zinc-950/80 px-2.5 py-1 text-[11px] font-medium text-zinc-200 backdrop-blur-sm">
-                    {categoryLabels[project.category] || project.category}
+                  <span class="rounded-full border border-[#F8F8F8]/30 bg-[#434343]/75 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
+                    {badgeText}
                   </span>
                 </div>
 
-                {project.durationOrCount && (
-                  <span class="font-mono-spec absolute top-3 right-3 rounded-md bg-zinc-950/80 px-2 py-0.5 text-[11px] text-zinc-300">
-                    {project.durationOrCount}
-                  </span>
-                )}
-
-                <div class="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full border border-zinc-700 bg-zinc-950/80 text-zinc-100 transition group-hover:border-amber-400 group-hover:bg-amber-400 group-hover:text-zinc-950">
-                  {embed.type !== 'none' ? (
-                    <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                {/* Play or Zoom indicator */}
+                <div class="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#F7C873] text-[#434343] shadow-md transition-all duration-300 group-hover:scale-110">
+                  {isVideo ? (
+                    <svg class="ml-0.5 h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M8 5v14l11-7z" />
                     </svg>
                   ) : (
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6m0 0v6m0-6l-7 7M9 21H3m0 0v-6m0 6l7-7" />
                     </svg>
                   )}
                 </div>
               </div>
 
-              <div class="p-5">
-                <p class="font-mono-spec text-[11px] uppercase tracking-wider text-zinc-400">
-                  {project.client || `Project #${index + 1}`}
-                </p>
-                <h3 class="font-display mt-1 text-lg font-semibold text-zinc-100 group-hover:text-amber-300">
+              <div class="p-4 sm:p-5">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-mono-spec truncate text-[11px] tracking-wider text-[#434343]/60 uppercase">
+                    {project.client || `Work #${index + 1}`}
+                  </p>
+                  {project.durationOrCount && (
+                    <span class="font-mono-spec shrink-0 text-[10px] text-[#434343]/65">
+                      {project.durationOrCount}
+                    </span>
+                  )}
+                </div>
+                <h3 class="font-display mt-1 text-lg font-semibold text-[#434343] transition-colors group-hover:text-[#1f1f1f]">
                   {project.title}
                 </h3>
-                {project.role && (
-                  <p class="mt-1 text-xs text-zinc-400">{project.role}</p>
+                {project.summary && (
+                  <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#434343]/75">
+                    {project.summary}
+                  </p>
                 )}
               </div>
             </article>
           );
         })}
-      </div>
-    </div>
-
-    <!-- Project Case Study Modal -->
-    <div
-      id="project-modal"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Detail Proyek"
-    >
-      <div class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl">
-        <div class="flex items-center justify-between border-b border-zinc-800 px-5 py-3.5">
-          <div>
-            <p id="pm-client" class="font-mono-spec text-[11px] uppercase tracking-widest text-amber-400" />
-            <h3 id="pm-title" class="font-display text-lg font-bold text-zinc-100" />
-          </div>
-          <button
-            type="button"
-            id="pm-close"
-            class="cursor-pointer rounded-lg border border-zinc-800 px-2.5 py-1 text-xs text-zinc-300 hover:border-zinc-600 hover:text-white"
-          >
-            Tutup ✕
-          </button>
-        </div>
-
-        <div id="pm-media" class="aspect-video w-full bg-black" />
-
-        <div class="space-y-4 p-5 sm:p-6">
-          <div class="flex flex-wrap gap-3 text-xs text-zinc-300">
-            <span id="pm-role" class="rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1" />
-            <span id="pm-duration" class="font-mono-spec rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1" />
-            <span id="pm-tools" class="rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-amber-300" />
-          </div>
-          <p id="pm-summary" class="text-sm leading-relaxed text-zinc-300" />
-        </div>
       </div>
     </div>
   </section>
@@ -182,12 +175,14 @@ const categoryLabels: Record<string, string> = {
 
       filterBtns.forEach((b) => {
         const active = b === btn;
-        b.classList.toggle('border-amber-400', active);
-        b.classList.toggle('bg-amber-400', active);
-        b.classList.toggle('text-zinc-950', active);
-        b.classList.toggle('border-zinc-800', !active);
-        b.classList.toggle('bg-zinc-900/70', !active);
-        b.classList.toggle('text-zinc-300', !active);
+        b.classList.toggle('border-[#F7C873]', active);
+        b.classList.toggle('bg-[#F7C873]', active);
+        b.classList.toggle('text-[#434343]', active);
+        b.classList.toggle('shadow-sm', active);
+
+        b.classList.toggle('border-[#434343]/15', !active);
+        b.classList.toggle('bg-[#FAEBCD]/40', !active);
+        b.classList.toggle('text-[#434343]/80', !active);
       });
 
       cards.forEach((card) => {
@@ -195,107 +190,5 @@ const categoryLabels: Record<string, string> = {
         card.classList.toggle('hidden', !show);
       });
     });
-  });
-
-  // Hover video preview playback
-  cards.forEach((card) => {
-    const hoverVideo = card.querySelector<HTMLVideoElement>('.project-hover-video');
-    if (hoverVideo) {
-      card.addEventListener('mouseenter', () => {
-        hoverVideo.play().catch(() => {});
-      });
-      card.addEventListener('mouseleave', () => {
-        hoverVideo.pause();
-        hoverVideo.currentTime = 0;
-      });
-    }
-  });
-
-  // Case study modal
-  const pModal = document.getElementById('project-modal');
-  const pClose = document.getElementById('pm-close');
-  const pMedia = document.getElementById('pm-media');
-  const pTitle = document.getElementById('pm-title');
-  const pClient = document.getElementById('pm-client');
-  const pRole = document.getElementById('pm-role');
-  const pDuration = document.getElementById('pm-duration');
-  const pTools = document.getElementById('pm-tools');
-  const pSummary = document.getElementById('pm-summary');
-
-  function closeProjectModal() {
-    if (!pModal || !pMedia) return;
-    pMedia.innerHTML = '';
-    pModal.classList.add('hidden');
-    pModal.classList.remove('flex');
-    document.body.style.overflow = '';
-  }
-
-  cards.forEach((card) => {
-    card.addEventListener('click', () => {
-      if (!pModal || !pMedia) return;
-      const title = card.dataset.title || '';
-      const client = card.dataset.client || '';
-      const role = card.dataset.role || '';
-      const duration = card.dataset.duration || '';
-      const tools = card.dataset.tools || '';
-      const summary = card.dataset.summary || '';
-      const thumb = card.dataset.thumb || '';
-      const embedType = card.dataset.embedType || 'none';
-      const embedSrc = card.dataset.embedSrc || '';
-
-      if (pTitle) pTitle.textContent = title;
-      if (pClient) pClient.textContent = client;
-      if (pRole) {
-        pRole.textContent = role;
-        pRole.classList.toggle('hidden', !role);
-      }
-      if (pDuration) {
-        pDuration.textContent = duration;
-        pDuration.classList.toggle('hidden', !duration);
-      }
-      if (pTools) {
-        pTools.textContent = tools;
-        pTools.classList.toggle('hidden', !tools);
-      }
-      if (pSummary) pSummary.textContent = summary;
-
-      pMedia.innerHTML = '';
-      if (embedType === 'video' && embedSrc) {
-        const video = document.createElement('video');
-        video.src = embedSrc;
-        video.controls = true;
-        video.autoplay = true;
-        video.playsInline = true;
-        video.className = 'h-full w-full object-contain';
-        pMedia.appendChild(video);
-      } else if (embedType === 'iframe' && embedSrc) {
-        const iframe = document.createElement('iframe');
-        iframe.src = embedSrc;
-        iframe.className = 'h-full w-full';
-        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
-        iframe.allowFullscreen = true;
-        pMedia.appendChild(iframe);
-      } else if (thumb) {
-        const img = document.createElement('img');
-        img.src = thumb;
-        img.alt = title;
-        img.className = 'h-full w-full object-contain';
-        pMedia.appendChild(img);
-      }
-
-      pModal.classList.remove('hidden');
-      pModal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    });
-  });
-
-  pClose?.addEventListener('click', closeProjectModal);
-  pModal?.addEventListener('click', (e) => {
-    if (e.target === pModal) closeProjectModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && pModal && !pModal.classList.contains('hidden')) {
-      closeProjectModal();
-    }
   });
 </script>

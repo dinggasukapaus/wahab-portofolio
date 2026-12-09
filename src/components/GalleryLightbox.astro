@@ -1,0 +1,239 @@
+<!-- Shared Swipeable Lightbox Modal for Portfolio & Graduation Galleries -->
+<div
+  id="gallery-lightbox"
+  class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-[#23211e]/90 p-3 opacity-0 backdrop-blur-md transition-opacity duration-300 sm:p-6"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Gallery Preview"
+>
+  <div
+    id="lb-dialog"
+    class="relative flex max-h-[92vh] w-full max-w-4xl scale-95 flex-col overflow-hidden rounded-3xl border border-[#FAEBCD]/20 bg-[#F8F8F8] text-[#434343] shadow-2xl transition-transform duration-300"
+  >
+    <!-- Header -->
+    <div class="flex items-center justify-between gap-4 border-b border-[#434343]/10 bg-[#FAEBCD]/50 px-5 py-3.5">
+      <div class="min-w-0">
+        <p id="lb-eyebrow" class="font-mono-spec truncate text-[11px] font-medium tracking-widest text-[#434343]/65 uppercase" />
+        <h3 id="lb-title" class="font-display truncate text-lg font-semibold text-[#434343] sm:text-xl" />
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <span id="lb-counter" class="font-mono-spec hidden rounded-full bg-[#434343]/10 px-2.5 py-1 text-[11px] text-[#434343] sm:inline-block" />
+        <button
+          type="button"
+          id="lb-close"
+          class="cursor-pointer rounded-full border border-[#434343]/20 bg-[#F8F8F8] px-3 py-1.5 text-xs font-semibold text-[#434343] transition hover:border-[#F7C873] hover:bg-[#F7C873] active:scale-95"
+        >
+          Close ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Media Stage (supports horizontal touch swipe gesture) -->
+    <div
+      id="lb-stage"
+      class="relative flex min-h-[260px] items-center justify-center overflow-hidden bg-[#2b2927] p-2 select-none sm:p-4"
+    >
+      <div id="lb-media-slot" class="flex w-full items-center justify-center" />
+
+      <!-- Prev / Next floating gesture buttons -->
+      <button
+        type="button"
+        id="lb-prev"
+        aria-label="Previous item"
+        class="absolute top-1/2 left-3 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#FAEBCD]/30 bg-[#434343]/70 text-[#F8F8F8] backdrop-blur-sm transition hover:scale-105 hover:bg-[#F7C873] hover:text-[#434343] active:scale-95"
+      >
+        ←
+      </button>
+      <button
+        type="button"
+        id="lb-next"
+        aria-label="Next item"
+        class="absolute top-1/2 right-3 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#FAEBCD]/30 bg-[#434343]/70 text-[#F8F8F8] backdrop-blur-sm transition hover:scale-105 hover:bg-[#F7C873] hover:text-[#434343] active:scale-95"
+      >
+        →
+      </button>
+    </div>
+
+    <!-- Metadata / Story Footer -->
+    <div id="lb-footer" class="space-y-3 overflow-y-auto px-5 py-4 sm:px-6 sm:py-5">
+      <div id="lb-chips" class="flex flex-wrap gap-2 text-xs" />
+      <p id="lb-summary" class="text-sm leading-relaxed text-[#434343]/85" />
+      <p class="font-mono-spec text-[10px] tracking-wider text-[#434343]/50 uppercase">
+        Tip: Swipe left/right or use arrow keys to browse
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const lightbox = document.getElementById('gallery-lightbox');
+  const lbDialog = document.getElementById('lb-dialog');
+  const lbClose = document.getElementById('lb-close');
+  const lbPrev = document.getElementById('lb-prev');
+  const lbNext = document.getElementById('lb-next');
+  const lbStage = document.getElementById('lb-stage');
+  const lbMediaSlot = document.getElementById('lb-media-slot');
+  const lbEyebrow = document.getElementById('lb-eyebrow');
+  const lbTitle = document.getElementById('lb-title');
+  const lbCounter = document.getElementById('lb-counter');
+  const lbChips = document.getElementById('lb-chips');
+  const lbSummary = document.getElementById('lb-summary');
+
+  let activeList: HTMLElement[] = [];
+  let currentIndex = 0;
+  let isOpen = false;
+
+  function renderLightboxItem(index: number) {
+    if (!activeList.length || !lbMediaSlot) return;
+    currentIndex = (index + activeList.length) % activeList.length;
+    const item = activeList[currentIndex];
+
+    const title = item.dataset.title || '';
+    const eyebrow = item.dataset.eyebrow || '';
+    const summary = item.dataset.summary || '';
+    const thumb = item.dataset.thumb || '';
+    const embedType = item.dataset.embedType || 'none';
+    const embedSrc = item.dataset.embedSrc || '';
+    const orientation = item.dataset.orientation || 'landscape';
+    const chips = [item.dataset.role, item.dataset.duration, item.dataset.tools].filter(Boolean) as string[];
+
+    if (lbTitle) lbTitle.textContent = title;
+    if (lbEyebrow) {
+      lbEyebrow.textContent = eyebrow;
+      lbEyebrow.classList.toggle('hidden', !eyebrow);
+    }
+    if (lbCounter) {
+      lbCounter.textContent = `${currentIndex + 1} / ${activeList.length}`;
+      lbCounter.classList.toggle('hidden', activeList.length <= 1);
+    }
+    if (lbSummary) {
+      lbSummary.textContent = summary;
+      lbSummary.classList.toggle('hidden', !summary);
+    }
+    if (lbChips) {
+      lbChips.innerHTML = '';
+      chips.forEach((chip) => {
+        const span = document.createElement('span');
+        span.className = 'rounded-full border border-[#434343]/15 bg-[#FAEBCD]/60 px-3 py-1 text-xs font-medium text-[#434343]';
+        span.textContent = chip;
+        lbChips.appendChild(span);
+      });
+      lbChips.classList.toggle('hidden', chips.length === 0);
+    }
+
+    const showNav = activeList.length > 1;
+    lbPrev?.classList.toggle('hidden', !showNav);
+    lbNext?.classList.toggle('hidden', !showNav);
+
+    lbMediaSlot.innerHTML = '';
+    const aspectClass =
+      orientation === 'portrait'
+        ? 'aspect-[9/16] max-h-[68vh] w-auto max-w-full'
+        : orientation === 'square'
+          ? 'aspect-square max-h-[68vh] w-auto max-w-full'
+          : 'aspect-video w-full max-h-[68vh]';
+
+    if (embedType === 'video' && embedSrc) {
+      const video = document.createElement('video');
+      video.src = embedSrc;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.className = `${aspectClass} rounded-xl bg-black object-contain`;
+      lbMediaSlot.appendChild(video);
+    } else if (embedType === 'iframe' && embedSrc) {
+      const iframe = document.createElement('iframe');
+      iframe.src = embedSrc;
+      iframe.className = `${aspectClass} rounded-xl bg-black`;
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.allowFullscreen = true;
+      lbMediaSlot.appendChild(iframe);
+    } else if (thumb) {
+      const img = document.createElement('img');
+      img.src = thumb;
+      img.alt = title;
+      img.className = 'max-h-[70vh] w-auto max-w-full rounded-xl object-contain shadow-lg';
+      lbMediaSlot.appendChild(img);
+    }
+  }
+
+  function openLightbox(clickedEl: HTMLElement) {
+    if (!lightbox || !lbDialog) return;
+    const group = clickedEl.dataset.galleryGroup || 'default';
+    const allInGroup = Array.from(
+      document.querySelectorAll<HTMLElement>(`[data-gallery-item][data-gallery-group="${group}"]`)
+    ).filter((el) => !el.classList.contains('hidden'));
+
+    activeList = allInGroup.length ? allInGroup : [clickedEl];
+    const idx = Math.max(0, activeList.indexOf(clickedEl));
+
+    renderLightboxItem(idx);
+    isOpen = true;
+    lightbox.classList.remove('pointer-events-none', 'opacity-0');
+    lightbox.classList.add('opacity-100');
+    lbDialog.classList.remove('scale-95');
+    lbDialog.classList.add('scale-100');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightbox || !lbDialog || !lbMediaSlot) return;
+    isOpen = false;
+    lbMediaSlot.innerHTML = '';
+    lightbox.classList.add('pointer-events-none', 'opacity-0');
+    lightbox.classList.remove('opacity-100');
+    lbDialog.classList.add('scale-95');
+    lbDialog.classList.remove('scale-100');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement)?.closest<HTMLElement>('[data-gallery-item]');
+    if (target) {
+      openLightbox(target);
+    }
+  });
+
+  lbClose?.addEventListener('click', closeLightbox);
+  lbPrev?.addEventListener('click', () => renderLightboxItem(currentIndex - 1));
+  lbNext?.addEventListener('click', () => renderLightboxItem(currentIndex + 1));
+
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') renderLightboxItem(currentIndex - 1);
+    if (e.key === 'ArrowRight') renderLightboxItem(currentIndex + 1);
+  });
+
+  // Touch & pointer swipe gesture support on stage
+  let touchStartX = 0;
+  let touchStartY = 0;
+  lbStage?.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    },
+    { passive: true }
+  );
+
+  lbStage?.addEventListener(
+    'touchend',
+    (e) => {
+      if (!isOpen || activeList.length <= 1 || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) renderLightboxItem(currentIndex + 1);
+        else renderLightboxItem(currentIndex - 1);
+      }
+    },
+    { passive: true }
+  );
+</script>

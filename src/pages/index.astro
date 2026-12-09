@@ -4,16 +4,21 @@ import { site, withBase } from '../lib/content';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import TrustBar from '../components/TrustBar.astro';
+import AboutSection from '../components/AboutSection.astro';
 import PortfolioGrid from '../components/PortfolioGrid.astro';
 import BeforeAfterShowcase from '../components/BeforeAfterShowcase.astro';
 import WorkflowSection from '../components/WorkflowSection.astro';
+import GraduationSection from '../components/GraduationSection.astro';
 import PricingSection from '../components/PricingSection.astro';
 import TestimonialsAndFaq from '../components/TestimonialsAndFaq.astro';
 import FooterCta from '../components/FooterCta.astro';
+import GalleryLightbox from '../components/GalleryLightbox.astro';
+import BackToTop from '../components/BackToTop.astro';
 
 const metaTitle = site.seo?.metaTitle || site.brandName;
 const metaDesc = site.seo?.metaDescription || site.brandTagline;
 const ogImage = site.seo?.ogImage ? withBase(site.seo.ogImage) : '';
+const favicon = site.logoMark ? withBase(site.logoMark) : '';
 ---
 
 <!doctype html>
@@ -26,24 +31,228 @@ const ogImage = site.seo?.ogImage ? withBase(site.seo.ogImage) : '';
     <meta property="og:title" content={metaTitle} />
     <meta property="og:description" content={metaDesc} />
     {ogImage && <meta property="og:image" content={ogImage} />}
+    {favicon && <link rel="icon" type="image/png" href={favicon} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-zinc-950 text-zinc-100 antialiased">
+  <body class="bg-[#F8F8F8] text-[#434343] antialiased">
     <Navbar />
     <main>
       <Hero />
       <TrustBar />
+      <AboutSection />
       <PortfolioGrid />
       <BeforeAfterShowcase />
       <WorkflowSection />
+      <GraduationSection />
       <PricingSection />
       <TestimonialsAndFaq />
     </main>
     <FooterCta />
+    <GalleryLightbox />
+    <BackToTop />
+
+    <!-- Elegant Scroll Reveal, Eased Anchor Scroll & Active Nav Sync -->
+    <script>
+      const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const sectionRevealEls = document.querySelectorAll<HTMLElement>('[data-section-reveal]');
+      const navLinks = document.querySelectorAll<HTMLElement>('[data-nav-link]');
+      const headerEl = document.getElementById('site-navbar');
+
+      let activeScrollRaf = 0;
+
+      function easeInOutCubic(t: number): number {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function triggerSectionArrive(target: HTMLElement) {
+        if (target.id === 'top') return;
+        target.classList.add('is-revealed');
+        target.classList.remove('section-arrive');
+        void target.offsetWidth;
+        target.classList.add('section-arrive');
+        target.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+          el.classList.add('is-revealed');
+        });
+      }
+
+      function scrollToTarget(selectorOrEl: string | HTMLElement, duration = 760) {
+        const target =
+          typeof selectorOrEl === 'string'
+            ? document.querySelector<HTMLElement>(selectorOrEl)
+            : selectorOrEl;
+        if (!target) return;
+
+        if (activeScrollRaf) {
+          cancelAnimationFrame(activeScrollRaf);
+          activeScrollRaf = 0;
+        }
+
+        const headerOffset = target.id === 'top' ? 0 : (headerEl?.offsetHeight || 64);
+        const startY = window.scrollY;
+        const targetTop =
+          target.id === 'top'
+            ? 0
+            : Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset + 4);
+        const distance = targetTop - startY;
+
+        if (Math.abs(distance) < 4) {
+          triggerSectionArrive(target);
+          return;
+        }
+
+        const startTime = performance.now();
+
+        function step(now: number) {
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / duration);
+          const eased = easeInOutCubic(progress);
+          window.scrollTo(0, startY + distance * eased);
+
+          if (progress < 1) {
+            activeScrollRaf = requestAnimationFrame(step);
+          } else {
+            activeScrollRaf = 0;
+            triggerSectionArrive(target!);
+          }
+        }
+
+        activeScrollRaf = requestAnimationFrame(step);
+      }
+
+      (window as unknown as { titikSemuScrollTo?: typeof scrollToTarget }).titikSemuScrollTo =
+        scrollToTarget;
+
+      // Cancel programmed scroll immediately if user manually interacts (wheel / touch)
+      const cancelOnUserScroll = () => {
+        if (activeScrollRaf) {
+          cancelAnimationFrame(activeScrollRaf);
+          activeScrollRaf = 0;
+        }
+      };
+      window.addEventListener('wheel', cancelOnUserScroll, { passive: true });
+      window.addEventListener('touchstart', cancelOnUserScroll, { passive: true });
+
+      // Smooth animated scroll for all internal anchor links (Scroll, About, Portfolio, Graduation, Pricing, Contact, Logo)
+      document.addEventListener('click', (e) => {
+        const link = (e.target as HTMLElement)?.closest<HTMLAnchorElement>('a[href^="#"]');
+        if (!link) return;
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#') return;
+        const target = document.querySelector<HTMLElement>(hash);
+        if (target) {
+          e.preventDefault();
+          scrollToTarget(target);
+          history.replaceState(null, '', hash);
+        }
+      });
+
+      // Highlight active section in Navbar while scrolling
+      const trackedSections = ['about', 'work', 'graduation', 'pricing', 'contact']
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => Boolean(el));
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + (headerEl?.offsetHeight || 64) + 120;
+        let currentId = '';
+        for (const sec of trackedSections) {
+          if (scrollPos >= sec.offsetTop) {
+            currentId = `#${sec.id}`;
+          }
+        }
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('data-nav-link') === currentId;
+          link.setAttribute('data-nav-active', isMatch ? 'true' : 'false');
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-revealed'));
+        sectionRevealEls.forEach((el) => el.classList.add('is-revealed'));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                requestAnimationFrame(() => {
+                  entry.target.classList.add('is-revealed');
+                });
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.08,
+            rootMargin: '0px 0px -24px 0px',
+          }
+        );
+
+        const sectionObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                requestAnimationFrame(() => {
+                  entry.target.classList.add('is-revealed');
+                });
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.03,
+            rootMargin: '0px 0px -20px 0px',
+          }
+        );
+
+        // Safeguard: if user jumps via anchor link or scrolls fast past elements, reveal any element at or above the viewport
+        let scrollCheckQueued = false;
+        function revealPassedElements() {
+          scrollCheckQueued = false;
+          const cutoff = window.innerHeight * 0.96;
+          revealEls.forEach((el) => {
+            if (!el.classList.contains('is-revealed') && el.offsetParent !== null) {
+              const rect = el.getBoundingClientRect();
+              if (rect.top <= cutoff) {
+                el.classList.add('is-revealed');
+                revealObserver.unobserve(el);
+              }
+            }
+          });
+          sectionRevealEls.forEach((el) => {
+            if (!el.classList.contains('is-revealed')) {
+              const rect = el.getBoundingClientRect();
+              if (rect.top <= cutoff) {
+                el.classList.add('is-revealed');
+                sectionObserver.unobserve(el);
+              }
+            }
+          });
+        }
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!scrollCheckQueued) {
+              scrollCheckQueued = true;
+              requestAnimationFrame(revealPassedElements);
+            }
+          },
+          { passive: true }
+        );
+
+        // Wait one frame after initial paint so hero elements animate in smoothly on load
+        requestAnimationFrame(() => {
+          revealEls.forEach((el) => revealObserver.observe(el));
+          sectionRevealEls.forEach((el) => sectionObserver.observe(el));
+        });
+      }
+    </script>
   </body>
 </html>

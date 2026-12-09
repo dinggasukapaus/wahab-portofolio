@@ -1,0 +1,19 @@
+{
+  "packageName": "Graduation Photo + Video Story",
+  "targetAudience": "Wisudawan yang ingin dokumentasi foto sekaligus video highlight Reels",
+  "priceLabel": "Rp 850.000",
+  "pricePrefix": "Best Value",
+  "unit": "/ sesi (90 menit)",
+  "highlighted": true,
+  "badgeText": "Most Popular",
+  "turnaround": "3–4 hari kerja",
+  "revisions": "2x revisi",
+  "features": [
+    "90 menit sesi foto & video outdoor fleksibel",
+    "60+ foto edited kualitas penuh + raw terpilih",
+    "1 video highlight sinematik (30–60 detik, 9:16 / 16:9)",
+    "Color grading seragam untuk foto dan video"
+  ],
+  "ctaLabel": "Select Photo + Video",
+  "order": 2
+}

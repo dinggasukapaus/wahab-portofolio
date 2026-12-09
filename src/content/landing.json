@@ -1,103 +1,119 @@
 {
   "hero": {
-    "availabilityBadge": "Available for Bookings — Slot Minggu Ini Terbuka",
-    "headline": "Mengubah Footage & Foto Mentah Menjadi Visual Kelas Komersial.",
-    "subheadline": "Spesialis Video Editing, Cinematic Color Grading, dan High-End Photo Retouching untuk brand, agensi kreatif, fotografer, dan content creator.",
-    "primaryCtaLabel": "Tonton Showreel",
-    "secondaryCtaLabel": "Lihat Pricelist",
-    "showreelUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-    "heroPoster": "/media/photos/hero-poster.svg",
+    "showContentOverlay": true,
+    "showBadge": true,
+    "availabilityBadge": "Photography & Videography • Open for Bookings",
+    "showHeadline": true,
+    "headline": "Capturing Quiet Moments Into Timeless Visual Stories.",
+    "showSubheadline": true,
+    "subheadline": "Personal branding fotografi dan videografi yang merayakan ketulusan cahaya, emosi, serta detail cerita di setiap bingkai.",
+    "showPrimaryCta": true,
+    "primaryCtaLabel": "Explore Our Story",
+    "showScrollCue": true,
+    "scrollCueLabel": "Scroll",
+    "secondaryCtaLabel": "",
+    "showreelUrl": "",
+    "heroPoster": "/media/photos/hero-banner.jpg",
     "heroLoopVideo": ""
   },
   "trustBar": {
+    "enabled": false,
+    "stats": [],
+    "clientLogos": []
+  },
+  "aboutSection": {
     "enabled": true,
-    "stats": [
-      { "value": "180+", "label": "Proyek Video Selesai" },
-      { "value": "1.400+", "label": "Foto Di-Retouch" },
-      { "value": "48 Jam", "label": "Rata-rata First Draft" },
-      { "value": "4K / 10-Bit", "label": "Color Pipeline" }
-    ],
-    "clientLogos": [
-      { "name": "VELVET ROAST", "logo": "/media/logos/client-velvet.svg" },
-      { "name": "AURORA SKIN", "logo": "/media/logos/client-aurora.svg" },
-      { "name": "KINETIC LAB", "logo": "/media/logos/client-kinetic.svg" },
-      { "name": "NOIR ATELIER", "logo": "/media/logos/client-noir.svg" },
-      { "name": "ORBIT MEDIA", "logo": "/media/logos/client-orbit.svg" }
-    ]
+    "eyebrow": "ABOUT US",
+    "title": "The Prologue",
+    "quote": "“To me, photography is an art of observation. It's about finding something interesting in an ordinary place.”",
+    "quoteAuthor": "Elliott Erwitt",
+    "quoteRole": "Documentary & Fine Art Photographer",
+    "storyTitle": "Crafting Honest Frames in Motion & Stills",
+    "storyBody": "Titik Semu lahir dari keyakinan bahwa setiap momen—baik potret intim, karya komersial, maupun langkah kecil menuju babak baru—layak diabadikan tanpa kehilangan kejujurannya. Melalui perpaduan fotografi editorial dan videografi naratif, kami merangkai cahaya, ritme, dan rasa menjadi karya visual yang tetap hangat untuk dikenang bertahun-tahun mendatang.",
+    "aboutImage": "/media/photos/hero-banner.jpg",
+    "imageCaptionLeft": "Photo & Video Storytelling",
+    "imageCaptionRight": "@titik.semu_photography",
+    "instagramLabel": "Follow @titik.semu_photography",
+    "instagramUrl": "https://www.instagram.com/titik.semu_photography/"
   },
   "worksSection": {
     "enabled": true,
-    "eyebrow": "SELECTED WORKS",
-    "title": "Kurasi Karya Photo & Video",
-    "subtitle": "Pilih kategori untuk melihat standar pacing editing, color grading, dan detail retouching kami."
+    "eyebrow": "PORTFOLIO GALLERY",
+    "title": "Selected Works",
+    "subtitle": "Kurasi foto dan video pilihan dalam rasio asli — klik karya untuk melihat detail penuh atau memutar video.",
+    "filterLabels": {
+      "all": "All Works",
+      "photography": "Photography",
+      "videography": "Videography"
+    }
   },
   "beforeAfterSection": {
-    "enabled": true,
+    "enabled": false,
     "eyebrow": "THE DIFFERENCE",
-    "title": "Transparansi Proses: Before & After",
-    "subtitle": "Geser slider ke kiri atau kanan untuk membandingkan materi mentah (RAW / Log) dengan hasil akhir yang siap tayang."
+    "title": "Before & After",
+    "subtitle": ""
   },
   "workflowSection": {
+    "enabled": false,
+    "eyebrow": "WORKFLOW",
+    "title": "Our Process",
+    "steps": [],
+    "toolsTitle": "",
+    "tools": []
+  },
+  "graduationSection": {
     "enabled": true,
-    "eyebrow": "WORKFLOW & TOOLS",
-    "title": "Proses Kerja Rapi & Terstruktur",
-    "steps": [
-      {
-        "stepNumber": "01",
-        "title": "Kirim Brief & Raw File",
-        "description": "Unggah materi mentah ke Google Drive atau Frame.io beserta referensi mood, musik, dan target rasio."
-      },
-      {
-        "stepNumber": "02",
-        "title": "Editing & Color Pass",
-        "description": "Kami menyusun alur cerita, ritme cut, sound design, atau retouching detail dengan manajemen warna terkalibrasi."
-      },
-      {
-        "stepNumber": "03",
-        "title": "Review & Revisi Terarah",
-        "description": "Anda menerima preview beresolusi bersih untuk memberi catatan revisi berbasis timestamp atau detail foto."
-      },
-      {
-        "stepNumber": "04",
-        "title": "Final Master Delivery",
-        "description": "File final siap tayang (16:9, 9:16, TIFF/JPEG/PSD) dikirim rapi tanpa watermark setelah pelunasan."
-      }
-    ],
-    "toolsTitle": "Pipeline & Software Standar Industri",
-    "tools": [
-      { "name": "DaVinci Resolve Studio", "category": "Color Grading & Finishing", "icon": "" },
-      { "name": "Adobe Premiere Pro", "category": "Commercial & Narrative Cut", "icon": "" },
-      { "name": "After Effects", "category": "Motion Graphics & Cleanup", "icon": "" },
-      { "name": "Adobe Photoshop", "category": "High-End Retouching", "icon": "" },
-      { "name": "Capture One Pro", "category": "RAW Processing & Tethering", "icon": "" }
-    ]
+    "eyebrow": "SPECIAL FEATURE",
+    "title": "Graduation Moments",
+    "subtitle": "Merayakan hari kelulusan Anda dengan sesi foto dan video yang natural, hangat, dan berkesan bersama keluarga maupun sahabat.",
+    "instagramLabel": "@titik.semu_graduation",
+    "instagramUrl": "https://www.instagram.com/titik.semu_graduation/",
+    "galleryTitle": "Graduation Photo & Video Gallery",
+    "pricingTitle": "Graduation Price List",
+    "pricingSubtitle": "Pilih paket wisuda yang sesuai dengan kebutuhan Anda—klik tombol untuk langsung mengisi form pemesanan."
   },
   "pricingSection": {
     "enabled": true,
-    "eyebrow": "RATE CARD & PACKAGES",
-    "title": "Investasi Jelas, Tanpa Biaya Tersembunyi",
-    "subtitle": "Pilih kategori layanan sesuai kebutuhan proyek Anda. Klik paket untuk langsung konsultasi via WhatsApp.",
+    "eyebrow": "INVESTMENT & PACKAGES",
+    "title": "Pricing & Packages",
+    "subtitle": "Pilih paket layanan foto atau video Anda. Klik tombol pada paket untuk langsung terisi di formulir Contact Us.",
     "tabLabels": {
-      "video": "Video Editing",
-      "photo": "Photo Editing",
-      "retainer": "Paket Bulanan"
+      "video": "Videography",
+      "photo": "Photography",
+      "retainer": "Monthly Retainer"
     }
   },
   "testimonialsSection": {
-    "enabled": true,
-    "eyebrow": "CLIENT FEEDBACK",
-    "title": "Dipercaya Kreator, Fotografer & Brand"
+    "enabled": false,
+    "eyebrow": "TESTIMONIALS",
+    "title": "Client Feedback"
   },
   "faqSection": {
-    "enabled": true,
+    "enabled": false,
     "eyebrow": "FAQ",
-    "title": "Pertanyaan yang Sering Diajukan"
+    "title": "Frequently Asked Questions"
   },
   "footerCta": {
-    "headline": "Siap Meningkatkan Kualitas Visual Proyek Anda?",
-    "subheadline": "Kirimkan link brief atau raw footage Anda hari ini. Kami balas dengan estimasi waktu dan penawaran terbaik dalam kurang dari 2 jam kerja.",
+    "eyebrow": "CONTACT US",
+    "headline": "Let's Create Something Meaningful",
+    "subheadline": "Isi detail di bawah atau pilih paket dari daftar harga. Pesan Anda akan langsung diformat untuk diteruskan ke WhatsApp kami.",
+    "socialsHeading": "Instagram & Channels",
+    "submitButtonLabel": "Send Message via WhatsApp",
     "primaryButtonLabel": "Chat via WhatsApp",
-    "secondaryButtonLabel": "Kirim Brief via Email",
-    "copyrightText": "© 2026 Kala Visual Studio. Dikelola dengan Pages CMS & GitHub Pages."
+    "secondaryButtonLabel": "Send Email",
+    "showFooterLogo": true,
+    "copyrightText": "© 2026 Titik Semu. All rights reserved.",
+    "contactForm": {
+      "nameLabel": "Name",
+      "namePlaceholder": "Nama lengkap Anda",
+      "emailLabel": "Email",
+      "emailPlaceholder": "nama@email.com",
+      "packageLabel": "Package",
+      "packagePlaceholder": "Pilih paket atau layanan...",
+      "customOptionLabel": "Custom Project / General Consultation",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Ceritakan tanggal sesi, lokasi, referensi mood, atau kebutuhan Anda...",
+      "helperNote": "Otomatis diteruskan ke WhatsApp resmi Titik Semu."
+    }
   }
 }
