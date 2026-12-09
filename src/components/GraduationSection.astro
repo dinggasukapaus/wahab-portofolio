@@ -107,13 +107,24 @@ const gradPackages = getGraduationPricing();
                       </div>
                     )}
 
-                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a2723]/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a2723]/90 via-[#2a2723]/35 to-transparent opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100" />
 
-                    <span class="absolute top-3 left-3 rounded-full bg-[#434343]/75 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
+                    <span class="absolute top-3 left-3 z-10 rounded-full bg-[#434343]/75 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
                       {isVideo ? 'Video' : 'Photo'}
                     </span>
 
-                    <div class="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#F7C873] text-[#434343] shadow transition-transform duration-300 group-hover:scale-110">
+                    <div class="pointer-events-none absolute inset-x-0 bottom-0 p-4 pr-14 opacity-100 transition-all duration-300 md:translate-y-1 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100">
+                      <h4 class="font-display text-base leading-snug font-semibold text-[#F8F8F8] drop-shadow-sm">
+                        {item.title}
+                      </h4>
+                      {item.caption && (
+                        <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[#FAEBCD]/90 drop-shadow-sm">
+                          {item.caption}
+                        </p>
+                      )}
+                    </div>
+
+                    <div class="absolute right-3 bottom-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#F7C873] text-[#434343] shadow transition-transform duration-300 group-hover:scale-110">
                       {isVideo ? (
                         <svg class="ml-0.5 h-3 w-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M8 5v14l11-7z" />
@@ -124,17 +135,6 @@ const gradPackages = getGraduationPricing();
                         </svg>
                       )}
                     </div>
-                  </div>
-
-                  <div class="p-4">
-                    <h4 class="font-display text-base font-semibold text-[#434343]">
-                      {item.title}
-                    </h4>
-                    {item.caption && (
-                      <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[#434343]/75">
-                        {item.caption}
-                      </p>
-                    )}
                   </div>
                 </article>
               );
