@@ -23,7 +23,7 @@ Website personal branding & portofolio untuk **Titik Semu** (`@titik.semu_photog
   - Klik tombol paket pada **Graduation Price List** atau **Pricing & Packages** akan otomatis men-scroll ke form **Contact Us** dan mengisi pilihan paket pada form.
   - Saat form dikirim (`Name`, `Email`, `Package`, `Message`), pesan otomatis diformat berdasarkan **Template Pesan WhatsApp** di Pages CMS (`{name}`, `{email}`, `{package}`, `{message}`) lalu diarahkan ke `https://wa.me/`.
 - **Animasi Halus & Navigasi Responsif**
-  - Scroll reveal per-section dan per-elemen, *eased smooth scroll* saat klik menu navigasi / tombol CTA, efek hover & gesture *swipe* lightbox, tombol **Back to Top** dengan indikator progres scroll, serta navbar responsif (wordmark otomatis disembunyikan pada tampilan mobile).
+  - Scroll reveal per-section dan per-elemen, *eased smooth scroll* saat klik menu navigasi / tombol CTA, efek hover & gesture *swipe* lightbox, tombol **Back to Top** dengan indikator progres scroll, serta **navbar editorial split-nav**: menu terbagi mengapit wordmark yang berada di tengah, transparan di atas banner, lalu menjadi **sticky dengan latar frosted-glass (blur)** begitu halaman di-scroll, dan menyusut tinggi secara halus. Di mobile menu berubah menjadi drawer dengan latar glass yang sama.
 
 ---
 

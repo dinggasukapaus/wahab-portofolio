@@ -2,75 +2,77 @@
 import { site, withBase } from '../lib/content';
 
 const ctaHref = site.contact?.bookingUrl ? site.contact.bookingUrl : '#contact';
+const navLinks = site.navLinks ?? [];
+const splitAt = Math.ceil(navLinks.length / 2);
+const leftLinks = navLinks.slice(0, splitAt);
+const rightLinks = navLinks.slice(splitAt);
 ---
 
 <header
   id="site-navbar"
-  class="fixed top-0 right-0 left-0 z-40 border-b border-transparent transition-all duration-500"
-  data-navbar-top="true"
+  class="fixed top-0 right-0 left-0 z-40"
+  data-navbar-state="top"
+  data-menu-open="false"
 >
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-    <a
-      href="#top"
-      class="group flex items-center gap-2.5 transition-opacity hover:opacity-90 active:scale-[0.98]"
-      aria-label={site.brandName}
-    >
+  <div class="nav-inner">
+    <!-- Left nav group (desktop) -->
+    <div class="nav-slot nav-slot-left">
+      <nav class="nav-group nav-group-left" aria-label="Primary Navigation">
+        {leftLinks.map((item) => (
+          <a href={item.href} data-nav-link={item.href} class="nav-link">
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <!-- Centered wordmark -->
+    <a href="#top" class="nav-wordmark" aria-label={site.brandName}>
       {site.logoMark && (
         <img
           src={withBase(site.logoMark)}
-          alt={`${site.brandName} mark`}
-          class="h-8 w-8 object-contain transition-transform duration-500 group-hover:rotate-6 sm:h-9 sm:w-9"
+          alt=""
+          aria-hidden="true"
+          class="nav-mark"
+          decoding="async"
         />
       )}
-      {site.logoImage ? (
-        <img
-          src={withBase(site.logoImage)}
-          alt={site.brandName}
-          class="navbar-wordmark hidden h-4 w-auto object-contain transition-all duration-500 sm:block sm:h-5"
-        />
-      ) : (
-        <span class="font-display hidden text-base font-semibold tracking-[0.2em] uppercase sm:inline">
-          {site.brandName}
-        </span>
-      )}
+      <span class="nav-wordmark-text">{site.brandName}</span>
     </a>
 
-    <nav class="hidden items-center gap-7 md:flex" aria-label="Primary Navigation">
-      {site.navLinks?.map((item) => (
-        <a
-          href={item.href}
-          data-nav-link={item.href}
-          class="navbar-link relative py-1 text-sm font-medium transition-all duration-300 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#F7C873] after:transition-all after:duration-300 hover:after:w-full active:scale-95"
-        >
-          {item.label}
-        </a>
-      ))}
-    </nav>
+    <!-- Right nav group + CTA (desktop) -->
+    <div class="nav-slot nav-slot-right">
+      <nav class="nav-group nav-group-right" aria-label="Secondary Navigation">
+        {rightLinks.map((item) => (
+          <a href={item.href} data-nav-link={item.href} class="nav-link">
+            {item.label}
+          </a>
+        ))}
+      </nav>
 
-    <div class="flex items-center gap-2.5">
       <a
         href={ctaHref}
         target={ctaHref.startsWith('http') ? '_blank' : undefined}
         rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-        class="inline-flex items-center gap-2 rounded-full bg-[#F7C873] px-4 py-2 text-xs font-semibold tracking-wide text-[#434343] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f5bd58] hover:shadow-md active:scale-95 sm:px-5 sm:text-sm"
+        class="nav-cta"
       >
         <span>{site.navCtaLabel || 'Book Now'}</span>
-        <span aria-hidden="true">→</span>
+        <span aria-hidden="true" class="nav-cta-arrow">→</span>
       </a>
 
       <!-- Mobile menu toggle -->
       <button
         type="button"
         id="mobile-menu-toggle"
-        class="navbar-mobile-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors md:hidden"
+        class="nav-mobile-btn"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
       >
-        <svg id="icon-menu-open" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        <svg id="icon-menu-open" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8h17M3.5 16h17" />
         </svg>
-        <svg id="icon-menu-close" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg id="icon-menu-close" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
         </svg>
       </button>
@@ -78,113 +80,476 @@ const ctaHref = site.contact?.bookingUrl ? site.contact.bookingUrl : '#contact';
   </div>
 
   <!-- Mobile Dropdown Drawer -->
-  <div
-    id="mobile-nav-drawer"
-    class="pointer-events-none max-h-0 overflow-hidden border-t border-[#434343]/10 bg-[#F8F8F8]/95 opacity-0 backdrop-blur-md transition-all duration-300 ease-out md:hidden"
-  >
-    <nav class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4" aria-label="Mobile Navigation">
-      {site.navLinks?.map((item) => (
+  <div id="mobile-nav-drawer" class="nav-drawer">
+    <nav class="nav-drawer-inner" aria-label="Mobile Navigation">
+      {navLinks.map((item) => (
         <a
           href={item.href}
           data-nav-link={item.href}
           data-mobile-nav-link
-          class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#434343] transition hover:bg-[#FAEBCD]/70 active:scale-[0.99]"
+          class="nav-drawer-link"
         >
           {item.label}
         </a>
       ))}
+      <a
+        href={ctaHref}
+        target={ctaHref.startsWith('http') ? '_blank' : undefined}
+        rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+        class="nav-drawer-cta"
+      >
+        <span>{site.navCtaLabel || 'Book Now'}</span>
+        <span aria-hidden="true">→</span>
+      </a>
     </nav>
   </div>
 </header>
 
 <style>
-  #site-navbar[data-navbar-top="true"] {
-    background-color: rgba(67, 67, 67, 0.14);
-    backdrop-filter: blur(4px);
-    color: #F8F8F8;
+  /* ============================================================
+     Navbar — split navigation around a centered wordmark.
+     Overlay (transparent) at the top, sticky + glass blur on scroll.
+     ============================================================ */
+  #site-navbar {
+    --nav-h: 104px;
+    --nav-gutter: clamp(20px, 4vw, 56px);
+    --nav-ink: #434343;
+    --nav-on-photo: #f8f8f8;
+
+    border-bottom: 1px solid transparent;
+    color: var(--nav-on-photo);
+    transition:
+      background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.35s ease;
   }
 
-  #site-navbar[data-navbar-top="true"] .navbar-wordmark {
-    filter: brightness(0) invert(1) opacity(0.95);
+  .nav-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: var(--nav-h);
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--nav-gutter);
+    transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  #site-navbar[data-navbar-top="true"] .navbar-link {
-    color: rgba(248, 248, 248, 0.88);
+  .nav-slot {
+    display: flex;
+    align-items: center;
+    min-width: 0;
   }
 
-  #site-navbar[data-navbar-top="true"] .navbar-link:hover {
-    color: #FAEBCD;
+  .nav-slot-left {
+    justify-content: flex-end;
   }
 
-  #site-navbar[data-navbar-top="true"] .navbar-mobile-btn {
-    border-color: rgba(248, 248, 248, 0.35);
-    color: #F8F8F8;
-    background-color: rgba(67, 67, 67, 0.25);
+  .nav-slot-right {
+    justify-content: flex-start;
+    gap: clamp(14px, 1.6vw, 26px);
   }
 
-  #site-navbar[data-navbar-top="false"] {
-    background-color: rgba(248, 248, 248, 0.92);
-    backdrop-filter: blur(12px);
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2vw, 34px);
+  }
+
+  /* ---- links: display serif, wide tracking, quiet hover ---- */
+  .nav-link {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    letter-spacing: 0.07em;
+    line-height: 1;
+    color: inherit;
+    opacity: 0.78;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.28);
+    transition: opacity 0.25s ease;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 1px;
+    background-color: #f7c873;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    opacity: 1;
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  .nav-link[data-nav-active='true']::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link[data-nav-active='true'] {
+    opacity: 1;
+  }
+
+  /* ---- centered wordmark ---- */
+  .nav-wordmark {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1vw, 12px);
+    padding: 0 clamp(14px, 2.4vw, 40px);
+    white-space: nowrap;
+    color: inherit;
+    transition: opacity 0.25s ease;
+  }
+
+  .nav-wordmark:hover {
+    opacity: 0.82;
+  }
+
+  .nav-mark {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+    transition:
+      height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-wordmark:hover .nav-mark {
+    transform: rotate(8deg);
+  }
+
+  .nav-wordmark-text {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.19em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-shadow: 0 1px 16px rgba(0, 0, 0, 0.3);
+    transition: font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ---- CTA ---- */
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1.15rem;
+    border-radius: 999px;
+    background-color: #f7c873;
+    color: #434343;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px -12px rgba(67, 67, 67, 0.6);
+    transition:
+      background-color 0.3s ease,
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s ease;
+  }
+
+  .nav-cta:hover {
+    background-color: #f5bd58;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -12px rgba(67, 67, 67, 0.55);
+  }
+
+  .nav-cta:active {
+    transform: scale(0.97);
+  }
+
+  .nav-cta-arrow {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-cta:hover .nav-cta-arrow {
+    transform: translateX(2px);
+  }
+
+  /* ---- mobile toggle ---- */
+  .nav-mobile-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    width: 38px;
+    cursor: pointer;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    background-color: transparent;
+    color: inherit;
+    opacity: 0.85;
+    transition:
+      opacity 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .nav-mobile-btn:hover {
+    opacity: 1;
+  }
+
+  /* ---- mobile drawer ---- */
+  .nav-drawer {
+    pointer-events: none;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    border-top: 1px solid transparent;
+    background-color: rgba(248, 248, 248, 0.55);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
+    transition:
+      max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.35s ease,
+      border-color 0.35s ease;
+  }
+
+  .nav-drawer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 10px clamp(16px, 4vw, 24px) 22px;
+    color: #434343;
+  }
+
+  /* Drawer open state, driven by data-menu-open on the header */
+  #site-navbar[data-menu-open='true'] .nav-drawer {
+    pointer-events: auto;
+    max-height: 70vh;
+    opacity: 1;
+    overflow-y: auto;
+    border-top-color: rgba(67, 67, 67, 0.1);
+  }
+
+  #site-navbar[data-menu-open='true'] #icon-menu-open {
+    display: none;
+  }
+
+  #site-navbar[data-menu-open='true'] #icon-menu-close {
+    display: block;
+  }
+
+  .nav-drawer-link {
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    color: inherit;
+    opacity: 0.85;
+    transition:
+      background-color 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  .nav-drawer-link:hover,
+  .nav-drawer-link[data-nav-active='true'] {
+    background-color: rgba(247, 200, 115, 0.28);
+    opacity: 1;
+  }
+
+  .nav-drawer-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 12px;
+    padding: 0.85rem 1.25rem;
+    border-radius: 999px;
+    background-color: #f7c873;
+    color: #434343;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  #site-navbar::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -30px;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(28, 26, 23, 0.46) 0%,
+      rgba(28, 26, 23, 0.24) 58%,
+      rgba(28, 26, 23, 0) 100%
+    );
+    opacity: 1;
+    transition: opacity 0.45s ease;
+  }
+
+  #site-navbar[data-navbar-state='scrolled']::before {
+    opacity: 0;
+  }
+
+  /* ============================================================
+     STATE: top of page — transparent overlay on the hero photo
+     ============================================================ */
+  #site-navbar[data-navbar-state='top'] {
+    background-color: transparent;
+    color: var(--nav-on-photo);
+  }
+
+  /* ============================================================
+     STATE: scrolled — sticky bar with frosted glass backdrop
+     ============================================================ */
+  #site-navbar[data-navbar-state='scrolled'] {
+    --nav-h: 68px;
+
+    color: var(--nav-ink);
+    background-color: rgba(248, 248, 248, 0.62);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
     border-bottom-color: rgba(67, 67, 67, 0.1);
-    box-shadow: 0 6px 24px -12px rgba(67, 67, 67, 0.14);
-    color: #434343;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 12px 32px -24px rgba(67, 67, 67, 0.45);
   }
 
-  #site-navbar[data-navbar-top="false"] .navbar-wordmark {
-    filter: none;
+  #site-navbar[data-navbar-state='scrolled'] .nav-link,
+  #site-navbar[data-navbar-state='scrolled'] .nav-wordmark-text {
+    text-shadow: none;
   }
 
-  #site-navbar[data-navbar-top="false"] .navbar-link {
-    color: rgba(67, 67, 67, 0.8);
+  #site-navbar[data-navbar-state='scrolled'] .nav-mark {
+    height: 26px;
   }
 
-  #site-navbar[data-navbar-top="false"] .navbar-link:hover {
-    color: #434343;
+  #site-navbar[data-navbar-state='scrolled'] .nav-wordmark-text {
+    font-size: 0.875rem;
   }
 
-  .navbar-link[data-nav-active="true"]::after {
-    width: 100%;
+  #site-navbar[data-navbar-state='scrolled'] .nav-mobile-btn {
+    border-color: rgba(67, 67, 67, 0.22);
+    background-color: rgba(250, 235, 205, 0.35);
   }
 
-  [data-mobile-nav-link][data-nav-active="true"] {
-    background-color: rgba(247, 200, 115, 0.35);
-    font-weight: 600;
+  #site-navbar[data-navbar-state='scrolled'] .nav-drawer {
+    border-top-color: rgba(67, 67, 67, 0.08);
   }
 
-  #site-navbar[data-navbar-top="false"] .navbar-mobile-btn {
-    border-color: rgba(67, 67, 67, 0.2);
-    color: #434343;
-    background-color: rgba(250, 235, 205, 0.4);
+  /* Fallback when backdrop-filter is unsupported */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #site-navbar[data-navbar-state='scrolled'] {
+      background-color: rgba(248, 248, 248, 0.96);
+    }
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 1023px) {
+    #site-navbar {
+      --nav-h: 84px;
+    }
+
+    .nav-group {
+      gap: 20px;
+    }
+
+    .nav-link {
+      font-size: 0.8125rem;
+    }
+
+    .nav-wordmark-text {
+      font-size: 0.9375rem;
+      letter-spacing: 0.16em;
+    }
+  }
+
+  @media (max-width: 767px) {
+    #site-navbar {
+      --nav-h: 76px;
+    }
+
+    /* Hide desktop link groups; slots stay so the wordmark remains centered */
+    .nav-group {
+      display: none;
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    .nav-slot-right {
+      justify-content: flex-end;
+    }
+
+    .nav-mobile-btn {
+      display: inline-flex;
+    }
+
+    .nav-mark {
+      height: 28px;
+    }
+
+    .nav-wordmark-text {
+      font-size: 0.8125rem;
+      letter-spacing: 0.14em;
+    }
+
+    #site-navbar[data-navbar-state='scrolled'] {
+      --nav-h: 62px;
+    }
+
+    #site-navbar[data-navbar-state='scrolled'] .nav-mark {
+      height: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #site-navbar,
+    .nav-inner,
+    .nav-mark,
+    .nav-wordmark-text,
+    .nav-drawer,
+    .nav-link::after {
+      transition-duration: 0.01ms;
+    }
   }
 </style>
 
 <script>
   const navbar = document.getElementById('site-navbar');
   const toggleBtn = document.getElementById('mobile-menu-toggle');
-  const drawer = document.getElementById('mobile-nav-drawer');
-  const iconOpen = document.getElementById('icon-menu-open');
-  const iconClose = document.getElementById('icon-menu-close');
   const mobileLinks = document.querySelectorAll('[data-mobile-nav-link]');
 
   let menuOpen = false;
+  let ticking = false;
 
   function syncNavbarState() {
     if (!navbar) return;
-    const isTop = window.scrollY < 48 && !menuOpen;
-    navbar.setAttribute('data-navbar-top', isTop ? 'true' : 'false');
+    const isScrolled = window.scrollY > 24 || menuOpen;
+    navbar.setAttribute('data-navbar-state', isScrolled ? 'scrolled' : 'top');
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      syncNavbarState();
+      ticking = false;
+    });
   }
 
   function setMenu(open: boolean) {
     menuOpen = open;
-    if (!drawer || !toggleBtn) return;
+    if (!navbar || !toggleBtn) return;
     toggleBtn.setAttribute('aria-expanded', String(open));
-    drawer.classList.toggle('max-h-96', open);
-    drawer.classList.toggle('max-h-0', !open);
-    drawer.classList.toggle('opacity-100', open);
-    drawer.classList.toggle('opacity-0', !open);
-    drawer.classList.toggle('pointer-events-none', !open);
-    iconOpen?.classList.toggle('hidden', open);
-    iconClose?.classList.toggle('hidden', !open);
+    navbar.setAttribute('data-menu-open', String(open));
     syncNavbarState();
   }
 
@@ -193,6 +558,10 @@ const ctaHref = site.contact?.bookingUrl ? site.contact.bookingUrl : '#contact';
     link.addEventListener('click', () => setMenu(false));
   });
 
-  window.addEventListener('scroll', syncNavbarState, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768 && menuOpen) setMenu(false);
+    onScroll();
+  }, { passive: true });
   syncNavbarState();
 </script>
