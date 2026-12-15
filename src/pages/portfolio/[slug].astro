@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortfolioPageView from '../../components/PortfolioPageView.astro';
+import { getPortfolioPages, getPortfolioTabs } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return getPortfolioPages()
+    .filter((page) => page.enabled !== false)
+    .map((page) => ({
+      params: { slug: page.slug },
+      props: { page },
+    }));
+}
+
+const { page } = Astro.props;
+const tabs = getPortfolioTabs(page.slug);
+const metaTitle = `${page.title} Portfolio`;
+const metaDescription =
+  page.subtitle || page.bannerSubtitle || `${page.title} portfolio by Titik Semu.`;
+---
+
+<BaseLayout title={metaTitle} description={metaDescription} ogImage={page.bannerImage}>
+  <PortfolioPageView page={page} tabs={tabs} />
+</BaseLayout>

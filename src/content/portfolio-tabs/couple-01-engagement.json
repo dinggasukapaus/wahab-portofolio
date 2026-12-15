@@ -1,0 +1,72 @@
+{
+  "page": "couple",
+  "name": "Engagement",
+  "slug": "engagement",
+  "order": 1,
+  "title": "Engagement — Momen Lamaran",
+  "description": "Dokumentasi momen lamaran: dari persiapan, prosesi, sampai reaksi keluarga yang tidak dibuat-buat.",
+  "gallery": [
+    {
+      "title": "Lamaran — Tatap Pertama",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/albert-vincent-wu-m7yojx0alme-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Cincin & Janji",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/amran-ahmed-sifat-ondyiubur-g-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Keluarga yang Menyaksikan",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/caleb-holden-ik07skiu2qy-unsplash.jpg",
+      "aspectRatio": "1:1"
+    },
+    {
+      "title": "Engagement Story (Video)",
+      "mediaType": "video",
+      "thumbnail": "/media/photos/amran-ahmed-sifat-ondyiubur-g-unsplash.jpg",
+      "aspectRatio": "9:16",
+      "fullVideoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "caption": "Highlight lamaran dalam 60 detik."
+    }
+  ],
+  "pricing": [
+    {
+      "packageName": "Engagement Story",
+      "targetAudience": "Sesi 2 jam · 1 fotografer · 40 foto edit",
+      "priceLabel": "Rp 1.500.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "highlighted": true,
+      "badgeText": "Populer",
+      "turnaround": "5 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "2 jam sesi lamaran",
+        "40 foto edit high-res",
+        "1 video highlight 60 detik",
+        "Galeri online privat"
+      ],
+      "ctaLabel": "Pilih Paket"
+    },
+    {
+      "packageName": "Engagement Full",
+      "targetAudience": "Sesi 4 jam · 2 fotografer · 80 foto edit",
+      "priceLabel": "Rp 2.750.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "turnaround": "7 hari kerja",
+      "revisions": "3x revisi",
+      "features": [
+        "4 jam liputan",
+        "80 foto edit high-res",
+        "Video highlight 90 detik",
+        "Cetak 1 foto 20R"
+      ],
+      "ctaLabel": "Pilih Paket"
+    }
+  ]
+}

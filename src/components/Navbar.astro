@@ -1,11 +1,27 @@
 ---
 import { site, withBase } from '../lib/content';
+import NavItem from './NavItem.astro';
 
 const ctaHref = site.contact?.bookingUrl ? site.contact.bookingUrl : '#contact';
 const navLinks = site.navLinks ?? [];
 const splitAt = Math.ceil(navLinks.length / 2);
 const leftLinks = navLinks.slice(0, splitAt);
 const rightLinks = navLinks.slice(splitAt);
+
+const base = import.meta.env.BASE_URL || '/';
+const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isHome = currentPath === (normalizedBase || '/');
+
+function resolveHref(href: string): string {
+  if (!href) return '#';
+  if (/^(https?:|mailto:|tel:)/.test(href)) return href;
+  if (href.startsWith('#')) return isHome ? href : `${normalizedBase}/${href}`;
+  return withBase(href);
+}
+
+const resolvedCta = resolveHref(ctaHref);
+const homeHref = isHome ? '#top' : `${normalizedBase}/`;
 ---
 
 <header
@@ -19,15 +35,13 @@ const rightLinks = navLinks.slice(splitAt);
     <div class="nav-slot nav-slot-left">
       <nav class="nav-group nav-group-left" aria-label="Primary Navigation">
         {leftLinks.map((item) => (
-          <a href={item.href} data-nav-link={item.href} class="nav-link">
-            {item.label}
-          </a>
+          <NavItem item={item} />
         ))}
       </nav>
     </div>
 
     <!-- Centered wordmark -->
-    <a href="#top" class="nav-wordmark" aria-label={site.brandName}>
+    <a href={homeHref} class="nav-wordmark" aria-label={site.brandName}>
       {site.logoMark && (
         <img
           src={withBase(site.logoMark)}
@@ -44,14 +58,12 @@ const rightLinks = navLinks.slice(splitAt);
     <div class="nav-slot nav-slot-right">
       <nav class="nav-group nav-group-right" aria-label="Secondary Navigation">
         {rightLinks.map((item) => (
-          <a href={item.href} data-nav-link={item.href} class="nav-link">
-            {item.label}
-          </a>
+          <NavItem item={item} />
         ))}
       </nav>
 
       <a
-        href={ctaHref}
+        href={resolvedCta}
         target={ctaHref.startsWith('http') ? '_blank' : undefined}
         rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
         class="nav-cta"
@@ -82,18 +94,47 @@ const rightLinks = navLinks.slice(splitAt);
   <!-- Mobile Dropdown Drawer -->
   <div id="mobile-nav-drawer" class="nav-drawer">
     <nav class="nav-drawer-inner" aria-label="Mobile Navigation">
-      {navLinks.map((item) => (
-        <a
-          href={item.href}
-          data-nav-link={item.href}
-          data-mobile-nav-link
-          class="nav-drawer-link"
-        >
-          {item.label}
-        </a>
-      ))}
+      {navLinks.map((item) =>
+        item.children?.length ? (
+          <div class="nav-drawer-group" data-drawer-group data-open="false">
+            <button
+              type="button"
+              class="nav-drawer-group-toggle"
+              data-drawer-group-toggle
+              aria-expanded="false"
+            >
+              <span>{item.label}</span>
+              <svg class="nav-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+                <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="nav-drawer-children">
+              <div>
+                {item.children.map((child) => (
+                  <a
+                    href={resolveHref(child.href)}
+                    data-mobile-nav-link
+                    class="nav-drawer-link nav-drawer-link-sub"
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <a
+            href={resolveHref(item.href)}
+            data-nav-link={item.href}
+            data-mobile-nav-link
+            class="nav-drawer-link"
+          >
+            {item.label}
+          </a>
+        )
+      )}
       <a
-        href={ctaHref}
+        href={resolvedCta}
         target={ctaHref.startsWith('http') ? '_blank' : undefined}
         rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
         class="nav-drawer-cta"
@@ -105,7 +146,9 @@ const rightLinks = navLinks.slice(splitAt);
   </div>
 </header>
 
-<style>
+<!-- Navbar styles must reach the NavItem child component (Astro scopes CSS per file),
+     so they are global — every selector is namespaced under #site-navbar or .nav-* -->
+<style is:global>
   /* ============================================================
      Navbar — split navigation around a centered wordmark.
      Overlay (transparent) at the top, sticky + glass blur on scroll.
@@ -197,6 +240,138 @@ const rightLinks = navLinks.slice(splitAt);
 
   .nav-link[data-nav-active='true'] {
     opacity: 1;
+  }
+
+  /* ---- dropdown (Portfolio submenu) ---- */
+  .nav-item-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* invisible bridge so the pointer can travel to the panel */
+  .nav-item-dropdown::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: -12px;
+    right: -12px;
+    height: 20px;
+  }
+
+  .nav-caret {
+    display: inline-block;
+    width: 9px;
+    height: 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-item-dropdown[data-dropdown-open='true'] .nav-caret,
+  .nav-drawer-group[data-open='true'] .nav-caret {
+    transform: rotate(180deg);
+  }
+
+  .nav-dropdown {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+    min-width: 232px;
+    padding: 8px;
+    border-radius: 18px;
+    border: 1px solid rgba(67, 67, 67, 0.1);
+    background-color: rgba(248, 248, 248, 0.82);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
+    box-shadow: 0 22px 48px -28px rgba(67, 67, 67, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -6px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0.25s ease;
+    z-index: 60;
+  }
+
+  .nav-item-dropdown[data-dropdown-open='true'] .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+
+  .nav-dropdown-link {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    color: #434343;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+  }
+
+  .nav-dropdown-link:hover,
+  .nav-dropdown-link:focus-visible {
+    background-color: rgba(247, 200, 115, 0.35);
+  }
+
+  .nav-dropdown-link[data-nav-active='true'] {
+    background-color: rgba(247, 200, 115, 0.5);
+  }
+
+  /* ---- mobile drawer accordion (submenu) ---- */
+  .nav-drawer-group {
+    display: block;
+  }
+
+  .nav-drawer-group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    color: inherit;
+    opacity: 0.85;
+    transition:
+      background-color 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  .nav-drawer-group-toggle:hover {
+    background-color: rgba(247, 200, 115, 0.28);
+    opacity: 1;
+  }
+
+  .nav-drawer-children {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-drawer-children > div {
+    overflow: hidden;
+  }
+
+  .nav-drawer-group[data-open='true'] .nav-drawer-children {
+    grid-template-rows: 1fr;
+  }
+
+  .nav-drawer-link.nav-drawer-link-sub {
+    padding-left: 1.9rem;
+    font-size: 0.9375rem;
+    opacity: 0.72;
   }
 
   /* ---- centered wordmark ---- */
@@ -344,6 +519,7 @@ const rightLinks = navLinks.slice(splitAt);
   }
 
   .nav-drawer-link {
+    display: block;
     padding: 0.75rem 0.9rem;
     border-radius: 10px;
     font-family: var(--font-display);
@@ -556,6 +732,61 @@ const rightLinks = navLinks.slice(splitAt);
   toggleBtn?.addEventListener('click', () => setMenu(!menuOpen));
   mobileLinks.forEach((link) => {
     link.addEventListener('click', () => setMenu(false));
+  });
+
+  // ---- Portfolio dropdown (desktop: hover + click) ----
+  const dropdowns = document.querySelectorAll<HTMLElement>('[data-nav-dropdown]');
+  let dropdownTimer: number | undefined;
+
+  function setDropdown(root: HTMLElement, open: boolean) {
+    root.setAttribute('data-dropdown-open', String(open));
+    root
+      .querySelector<HTMLElement>('[data-dropdown-trigger]')
+      ?.setAttribute('aria-expanded', String(open));
+  }
+
+  function closeAllDropdowns(except?: HTMLElement) {
+    dropdowns.forEach((d) => {
+      if (d !== except) setDropdown(d, false);
+    });
+  }
+
+  dropdowns.forEach((root) => {
+    const trigger = root.querySelector<HTMLElement>('[data-dropdown-trigger]');
+    root.addEventListener('mouseenter', () => {
+      window.clearTimeout(dropdownTimer);
+      closeAllDropdowns(root);
+      setDropdown(root, true);
+    });
+    root.addEventListener('mouseleave', () => {
+      dropdownTimer = window.setTimeout(() => setDropdown(root, false), 180);
+    });
+    trigger?.addEventListener('click', (e) => {
+      const isOpen = root.getAttribute('data-dropdown-open') === 'true';
+      if (!isOpen && window.matchMedia('(hover: hover)').matches) {
+        e.preventDefault();
+        closeAllDropdowns(root);
+        setDropdown(root, true);
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement)?.closest('[data-nav-dropdown]')) closeAllDropdowns();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllDropdowns();
+  });
+
+  // ---- Mobile drawer accordion ----
+  document.querySelectorAll<HTMLElement>('[data-drawer-group]').forEach((group) => {
+    const toggle = group.querySelector<HTMLButtonElement>('[data-drawer-group-toggle]');
+    toggle?.addEventListener('click', () => {
+      const open = group.getAttribute('data-open') === 'true';
+      group.setAttribute('data-open', String(!open));
+      toggle.setAttribute('aria-expanded', String(!open));
+    });
   });
 
   window.addEventListener('scroll', onScroll, { passive: true });

@@ -1,0 +1,62 @@
+{
+  "page": "family-moment",
+  "name": "Tedak Siten",
+  "slug": "tedak-siten",
+  "order": 3,
+  "title": "Tedak Siten — Turun Tanah",
+  "description": "Dokumentasi prosesi tedak siten yang penuh makna dan warna.",
+  "gallery": [
+    {
+      "title": "Tedak Siten — Prosesi",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/caleb-holden-ik07skiu2qy-unsplash.jpg",
+      "aspectRatio": "1:1"
+    },
+    {
+      "title": "Si Kecil & Orang Tua",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/amran-ahmed-sifat-ondyiubur-g-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Keluarga Menyaksikan",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/jonathan-borba-eg-72fi9wk4-unsplash.jpg",
+      "aspectRatio": "3:2"
+    }
+  ],
+  "pricing": [
+    {
+      "packageName": "Tedak Siten Basic",
+      "targetAudience": "Sesi 2 jam",
+      "priceLabel": "Rp 850.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "turnaround": "4 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "2 jam liputan",
+        "35 foto edit",
+        "Galeri online privat"
+      ],
+      "ctaLabel": "Pilih Paket"
+    },
+    {
+      "packageName": "Tedak Siten Plus",
+      "targetAudience": "Sesi 3 jam · foto + video",
+      "priceLabel": "Rp 1.600.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "highlighted": true,
+      "badgeText": "Populer",
+      "turnaround": "6 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "3 jam liputan",
+        "70 foto edit",
+        "Video highlight 60 detik"
+      ],
+      "ctaLabel": "Pilih Paket"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "page": "graduation",
+  "name": "Graduation",
+  "slug": "graduation",
+  "order": 3,
+  "title": "Graduation — Prosesi Wisuda",
+  "description": "Liputan hari wisuda: prosesi, keluarga, dan selebrasi setelahnya.",
+  "gallery": [
+    {
+      "title": "Prosesi Wisuda",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/leon-wu-llfrmrt-9ay-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Keluarga & Buket",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/caleb-holden-ik07skiu2qy-unsplash.jpg",
+      "aspectRatio": "1:1"
+    },
+    {
+      "title": "Toga & Senyum",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/nikita-shirokov-qggjalogcde-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Graduation Film (Video)",
+      "mediaType": "video",
+      "thumbnail": "/media/photos/leon-wu-llfrmrt-9ay-unsplash.jpg",
+      "aspectRatio": "16:9",
+      "fullVideoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "caption": "Highlight wisuda 90 detik."
+    }
+  ],
+  "pricing": [
+    {
+      "packageName": "Graduation Silver",
+      "targetAudience": "Liputan 3 jam · 1 fotografer",
+      "priceLabel": "Rp 1.250.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "turnaround": "5 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "3 jam liputan",
+        "60 foto edit",
+        "Galeri online privat"
+      ],
+      "ctaLabel": "Pilih Paket"
+    },
+    {
+      "packageName": "Graduation Gold",
+      "targetAudience": "Liputan 5 jam · foto + video",
+      "priceLabel": "Rp 2.400.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "highlighted": true,
+      "badgeText": "Best Value",
+      "turnaround": "7 hari kerja",
+      "revisions": "3x revisi",
+      "features": [
+        "5 jam liputan",
+        "120 foto edit",
+        "Video highlight 90 detik",
+        "Cetak 1 foto 16R"
+      ],
+      "ctaLabel": "Pilih Paket"
+    }
+  ]
+}

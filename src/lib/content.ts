@@ -93,6 +93,54 @@ export interface FaqItem {
   order?: number;
 }
 
+export interface PortfolioPageItem {
+  title: string;
+  slug: string;
+  eyebrow?: string;
+  subtitle?: string;
+  bannerImage?: string;
+  bannerTitle?: string;
+  bannerSubtitle?: string;
+  enabled?: boolean;
+  order?: number;
+}
+
+export interface PortfolioGalleryItem {
+  title: string;
+  mediaType?: string;
+  thumbnail?: string;
+  fullVideoUrl?: string;
+  aspectRatio?: string;
+  caption?: string;
+  order?: number;
+}
+
+export interface PortfolioPackageItem {
+  packageName: string;
+  targetAudience?: string;
+  priceLabel: string;
+  pricePrefix?: string;
+  unit?: string;
+  highlighted?: boolean;
+  badgeText?: string;
+  turnaround?: string;
+  revisions?: string;
+  features?: string[];
+  ctaLabel?: string;
+  order?: number;
+}
+
+export interface PortfolioTabItem {
+  page: string;
+  name: string;
+  slug: string;
+  order?: number;
+  title?: string;
+  description?: string;
+  gallery?: PortfolioGalleryItem[];
+  pricing?: PortfolioPackageItem[];
+}
+
 function sortByOrder<T extends { order?: number }>(items: T[]): T[] {
   return [...items].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 }
@@ -114,6 +162,38 @@ export const pricingExtras = pricingExtrasData;
 export function getPortfolioCategories(): CategoryItem[] {
   const modules = import.meta.glob('../content/portfolio-categories/*.json', { eager: true });
   return unwrapGlob<CategoryItem>(modules);
+}
+
+export function getPortfolioPages(): PortfolioPageItem[] {
+  const modules = import.meta.glob('../content/portfolio-pages/*.json', { eager: true });
+  return unwrapGlob<PortfolioPageItem>(modules);
+}
+
+export function getPortfolioPageBySlug(slug: string): PortfolioPageItem | undefined {
+  return getPortfolioPages().find((page) => page.slug === slug);
+}
+
+export function getPortfolioTabs(pageSlug?: string): PortfolioTabItem[] {
+  const modules = import.meta.glob('../content/portfolio-tabs/*.json', { eager: true });
+  const tabs = unwrapGlob<PortfolioTabItem>(modules);
+  const filtered = pageSlug ? tabs.filter((tab) => tab.page === pageSlug) : tabs;
+  return filtered
+    .map((tab) => ({
+      ...tab,
+      gallery: tab.gallery ? [...tab.gallery].sort((a, b) => (a.order ?? 999) - (b.order ?? 999)) : [],
+      pricing: tab.pricing ? [...tab.pricing].sort((a, b) => (a.order ?? 999) - (b.order ?? 999)) : [],
+    }))
+    .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.name.localeCompare(b.name));
+}
+
+export function getPortfolioTabsByPage(): Map<string, PortfolioTabItem[]> {
+  const map = new Map<string, PortfolioTabItem[]>();
+  for (const tab of getPortfolioTabs()) {
+    const list = map.get(tab.page) ?? [];
+    list.push(tab);
+    map.set(tab.page, list);
+  }
+  return map;
 }
 
 export function getPricingCategories(): CategoryItem[] {

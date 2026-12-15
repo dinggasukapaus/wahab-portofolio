@@ -88,5 +88,11 @@
   },
   "faqSection": {
     "enabled": false
+  },
+  "portfolioPagesSection": {
+    "enabled": true,
+    "eyebrow": "PORTFOLIO",
+    "title": "Pilih Kategori Ceritamu",
+    "subtitle": "Enam kategori dengan galeri foto & video serta price list masing-masing — klik untuk masuk ke halaman kategori."
   }
 }

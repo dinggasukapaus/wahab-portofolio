@@ -1,0 +1,70 @@
+{
+  "page": "product",
+  "name": "Product Photography",
+  "slug": "product",
+  "order": 1,
+  "title": "Product Photography — Foto Produk",
+  "description": "Foto produk untuk e-commerce, katalog, dan konten brand. Harga menyesuaikan jumlah produk dan tingkat styling (dealing).",
+  "gallery": [
+    {
+      "title": "Product — Skincare",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/albert-vincent-wu-m7yojx0alme-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Product — Fashion",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/amran-ahmed-sifat-ondyiubur-g-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Product — F&B",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/caleb-holden-ik07skiu2qy-unsplash.jpg",
+      "aspectRatio": "1:1"
+    },
+    {
+      "title": "Product — Flatlay",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/gallery-square-11.svg",
+      "aspectRatio": "1:1"
+    }
+  ],
+  "pricing": [
+    {
+      "packageName": "Product Basic",
+      "targetAudience": "Dealing · 5 produk · background polos",
+      "priceLabel": "By Dealing",
+      "pricePrefix": "Harga",
+      "unit": "",
+      "highlighted": true,
+      "turnaround": "4–5 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "5 produk",
+        "3 angle per produk",
+        "Retouch basic",
+        "Harga nego sesuai jumlah produk"
+      ],
+      "ctaLabel": "Pilih Paket"
+    },
+    {
+      "packageName": "Product Premium",
+      "targetAudience": "Dealing · 15 produk · styling & properti",
+      "priceLabel": "By Dealing",
+      "pricePrefix": "Harga",
+      "unit": "",
+      "turnaround": "7–10 hari kerja",
+      "revisions": "3x revisi",
+      "features": [
+        "15 produk",
+        "5 angle per produk",
+        "Styling & properti",
+        "Retouch advanced",
+        "Harga nego sesuai kebutuhan"
+      ],
+      "ctaLabel": "Pilih Paket"
+    }
+  ]
+}

@@ -15,10 +15,18 @@ Website personal branding & portofolio untuk **Titik Semu** (`@titik.semu_photog
   - Banner layar penuh di bagian atas (`#top`) dengan tombol *smooth scroll* ke **About** (`#about`), serta opsi di CMS untuk menampilkan/menyembunyikan teks overlay dan badge di atas banner.
 - **About / The Prologue (`#about`)**
   - Menampilkan kutipan (*quote*) dari fotografer/videografer ternama, prolog personal branding foto & video, serta tautan ke `@titik.semu_photography`.
-- **Pinterest-Style Masonry Portfolio Gallery (`#work`)**
+- **Halaman Portfolio per Kategori + Tab (`/portfolio/{kategori}`)**
+  - Menu **Portfolio** di navbar punya submenu 6 halaman kategori: **Couple**, **Graduation**, **Family Moment**, **Event**, **Photo Shout**, dan **Product** (semua bisa diatur dari CMS lewat `src/content/portfolio-pages/`).
+  - Setiap halaman punya **tab internal** (`src/content/portfolio-tabs/`), masing-masing dengan flow yang sama: **banner section → gallery foto/video → pricing**.
+    - **Couple** — 3 tab: Engagement, Prewedding & Afterwedding, Wedding.
+    - **Graduation** — 4 tab: Sidang, Pre & Post Grad, Graduation, Sumpah Profesi.
+    - **Family Moment** — 4 tab: 7 Bulanan, Maternity, Tedak Siten, Birthday.
+    - **Event**, **Photo Shout**, **Product** — 1 tab, harga *by dealing* (bisa beda tiap paket).
+  - Tab bisa di-deep-link lewat hash (`#tab-wedding`) dan tetap *sticky* di bawah navbar saat di-scroll.
+- **Pinterest-Style Masonry Portfolio Gallery**
   - Menampilkan foto sesuai **rasio asli** saat diunggah (portrait, square, maupun landscape) tanpa terpotong paksa, serta pemutar video dari **YouTube**, **Google Drive**, Vimeo, atau MP4/WebM langsung di modal *lightbox* (mendukung *swipe* kiri/kanan pada layar sentuh dan tombol panah keyboard).
-- **Graduation Highlight Section (`#graduation`)**
-  - Ditempatkan tepat di atas Pricing dengan latar highlight hangat (`#FAEBCD`), berisi galeri foto & video wisuda, tautan `@titik.semu_graduation`, serta **Graduation Price List**.
+- **Halaman Index Portfolio (`/portfolio`)**
+  - Banner + grid 6 kartu kategori yang otomatis menampilkan jumlah tab tiap kategori; klik kartu untuk masuk ke halaman kategorinya.
 - **Interactive Pricing → Contact Us → WhatsApp (`#pricing` & `#contact`)**
   - Klik tombol paket pada **Graduation Price List** atau **Pricing & Packages** akan otomatis men-scroll ke form **Contact Us** dan mengisi pilihan paket pada form.
   - Saat form dikirim (`Name`, `Email`, `Package`, `Message`), pesan otomatis diformat berdasarkan **Template Pesan WhatsApp** di Pages CMS (`{name}`, `{email}`, `{package}`, `{message}`) lalu diarahkan ke `https://wa.me/`.
@@ -76,6 +84,10 @@ npm run build
    - Atur banner Hero (termasuk toggle blok teks/tombol), kutipan & prolog About, header Portfolio, Graduation, Pricing, Contact Us, serta toggle aktif/nonaktif section opsional.
 4. **Menambah Kategori Baru:**
    - Buka **Kategori Portfolio (Dinamis)** atau **Kategori Price List (Dinamis)** untuk menambah kategori baru (`name`, `slug`, `order`), lalu pilih kategori tersebut saat menambah karya di **Portfolio Gallery** atau paket di **Price List Utama**.
-5. **Catatan Media & Video:**
+5. **Mengelola Halaman & Tab Portfolio:**
+   - **Portfolio — Halaman Kategori** (`src/content/portfolio-pages/`) → atur nama kategori, `slug` URL (`/portfolio/{slug}`), urutan tampil, banner, dan toggle tampil/sembunyi. Submenu navbar otomatis mengikuti daftar ini.
+   - **Portfolio — Tab** (`src/content/portfolio-tabs/`) → satu file per tab. Isi `page` dengan slug halaman induk (mis. `couple`), lalu atur `name`, `slug`, `order`, judul, deskripsi, **Galeri** (foto/video + rasio + caption), dan **Paket Harga** khusus tab tersebut. Untuk paket *by dealing*, isi `priceLabel` dengan `By Dealing` dan biarkan `pricePrefix`/`unit` kosong.
+   - Ingin menambah tab baru? Cukup tambah file JSON baru di `src/content/portfolio-tabs/` dan isi `page` sesuai halaman induknya — tab otomatis muncul tanpa perlu mengubah kode.
+6. **Catatan Media & Video:**
    - **Foto / Banner:** Kompres ke WebP/JPEG/PNG (disarankan lebar maks. `1600px`, ukuran `< 4 MB`) agar halaman cepat dimuat di mobile.
    - **Video Google Drive:** Pastikan akses link video diset ke **Anyone with the link** agar embed di lightbox dapat diputar.

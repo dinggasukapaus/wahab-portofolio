@@ -1,0 +1,439 @@
+---
+import {
+  site,
+  withBase,
+  getVideoEmbed,
+  type PortfolioPageItem,
+  type PortfolioTabItem,
+} from '../lib/content';
+
+interface Props {
+  page: PortfolioPageItem;
+  tabs: PortfolioTabItem[];
+}
+
+const { page, tabs } = Astro.props;
+const banner = page.bannerImage ? withBase(page.bannerImage) : '';
+const allTabs = tabs ?? [];
+const defaultTab = allTabs[0];
+---
+
+<!-- ============ BANNER SECTION ============ -->
+<section
+  id="top"
+  class="relative flex min-h-[62svh] w-full items-end overflow-hidden bg-[#434343] sm:min-h-[68svh]"
+>
+  {banner && (
+    <img
+      src={banner}
+      alt={page.bannerTitle || page.title}
+      class="absolute inset-0 h-full w-full object-cover object-center"
+      loading="eager"
+      fetchpriority="high"
+    />
+  )}
+  <div class="absolute inset-0 bg-gradient-to-t from-[#2a2723]/85 via-[#2a2723]/45 to-[#2a2723]/60" />
+
+  <div class="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-12 sm:px-6 sm:pb-16">
+    <nav class="font-mono-spec flex items-center gap-2 text-[11px] tracking-[0.18em] text-[#FAEBCD]/75 uppercase" aria-label="Breadcrumb">
+      <a href={withBase('/')} class="transition-colors hover:text-[#F7C873]">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href={withBase('/portfolio')} class="transition-colors hover:text-[#F7C873]">Portfolio</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#F7C873]">{page.title}</span>
+    </nav>
+
+    {page.eyebrow && (
+      <p class="font-mono-spec mt-5 text-xs font-medium tracking-[0.22em] text-[#FAEBCD]/80 uppercase">
+        {page.eyebrow}
+      </p>
+    )}
+    <h1 class="font-display mt-2 text-4xl font-semibold tracking-tight text-[#F8F8F8] sm:text-5xl lg:text-6xl">
+      {page.bannerTitle || page.title}
+    </h1>
+    {(page.bannerSubtitle || page.subtitle) && (
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#FAEBCD]/90 sm:text-base">
+        {page.bannerSubtitle || page.subtitle}
+      </p>
+    )}
+
+    {allTabs.length > 0 && (
+      <div class="font-mono-spec mt-6 flex flex-wrap items-center gap-2 text-[11px] tracking-[0.16em] text-[#FAEBCD]/70 uppercase">
+        <span>{allTabs.length} Tab</span>
+        <span aria-hidden="true">·</span>
+        <span>{allTabs.map((t) => t.name).join(' / ')}</span>
+      </div>
+    )}
+  </div>
+</section>
+
+<!-- ============ TAB NAVIGATION (sticky) ============ -->
+{allTabs.length > 0 && (
+  <div
+    id="portfolio-tabbar"
+    class="sticky top-[63px] z-30 border-b border-[#434343]/10 bg-[#F8F8F8]/70 backdrop-blur-xl md:top-[69px]"
+  >
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div
+        class="flex gap-2 overflow-x-auto py-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        role="tablist"
+        aria-label="Portfolio tabs"
+      >
+        {allTabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-btn-${tab.slug}`}
+            data-portfolio-tab={tab.slug}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`tab-panel-${tab.slug}`}
+            class={`shrink-0 cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all duration-300 active:scale-95 sm:text-sm ${
+              idx === 0
+                ? 'border-[#F7C873] bg-[#F7C873] text-[#434343] shadow-sm'
+                : 'border-[#434343]/15 bg-[#FAEBCD]/40 text-[#434343]/80 hover:border-[#F7C873] hover:bg-[#FAEBCD]'
+            }`}
+          >
+            {tab.name}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
+<!-- ============ TAB PANELS ============ -->
+{allTabs.map((tab, tabIndex) => {
+  const gallery = tab.gallery ?? [];
+  const pricing = tab.pricing ?? [];
+  const groupId = `portfolio-${page.slug}-${tab.slug}`;
+
+  return (
+    <section
+      id={`tab-panel-${tab.slug}`}
+      role="tabpanel"
+      aria-labelledby={`tab-btn-${tab.slug}`}
+      data-portfolio-panel={tab.slug}
+      class={`border-b border-[#434343]/10 bg-[#F8F8F8] py-16 sm:py-20 ${tabIndex === 0 ? '' : 'hidden'}`}
+    >
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <!-- Tab heading -->
+        <div data-reveal class="max-w-3xl">
+          <p class="font-mono-spec text-xs font-medium tracking-[0.22em] text-[#434343]/65 uppercase">
+            {page.title} · {tab.name}
+          </p>
+          <h2 class="font-display mt-2 text-3xl font-semibold tracking-tight text-[#434343] sm:text-4xl">
+            {tab.title || tab.name}
+          </h2>
+          {tab.description && (
+            <p class="mt-3 text-sm leading-relaxed text-[#434343]/75 sm:text-base">
+              {tab.description}
+            </p>
+          )}
+        </div>
+
+        <!-- Gallery (masonry, natural aspect ratio) -->
+        {gallery.length > 0 ? (
+          <div class="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3">
+            {gallery.map((item, index) => {
+              const embed = getVideoEmbed(item.fullVideoUrl);
+              const thumbSrc = item.thumbnail
+                ? withBase(item.thumbnail)
+                : embed.autoThumb || '';
+              const isVideo = item.mediaType === 'video' || embed.type !== 'none';
+              const orientation =
+                item.aspectRatio === '9:16'
+                  ? 'portrait'
+                  : item.aspectRatio === '1:1'
+                    ? 'square'
+                    : item.aspectRatio === '4:5' || item.aspectRatio === '3:4'
+                      ? 'portrait'
+                      : 'landscape';
+
+              return (
+                <article
+                  data-gallery-item
+                  data-gallery-group={groupId}
+                  data-title={item.title}
+                  data-eyebrow={`${page.title} · ${tab.name}`}
+                  data-summary={item.caption || tab.description || ''}
+                  data-thumb={thumbSrc}
+                  data-embed-type={embed.type}
+                  data-embed-src={embed.src}
+                  data-orientation={orientation}
+                  data-reveal
+                  style={`transition-delay: ${Math.min(index * 60, 300)}ms;`}
+                  class="editorial-card group relative mb-5 break-inside-avoid cursor-pointer overflow-hidden rounded-2xl border border-[#434343]/10 bg-[#FAEBCD]/45"
+                >
+                  <div class="relative w-full overflow-hidden bg-[#FAEBCD]">
+                    {thumbSrc ? (
+                      <img
+                        src={thumbSrc}
+                        alt={item.title}
+                        loading="lazy"
+                        class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div class="flex aspect-video w-full flex-col items-center justify-center bg-[#434343] p-6 text-center text-[#FAEBCD]">
+                        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#F7C873] text-[#434343]">▶</span>
+                        <span class="font-display mt-3 text-base font-medium">{item.title}</span>
+                      </div>
+                    )}
+
+                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a2723]/90 via-[#2a2723]/35 to-transparent opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100" />
+
+                    <div class="absolute top-3 left-3 z-10">
+                      <span class="rounded-full border border-[#F8F8F8]/30 bg-[#434343]/75 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
+                        {isVideo ? 'Video' : 'Photo'}
+                      </span>
+                    </div>
+
+                    <div class="pointer-events-none absolute inset-x-0 bottom-0 p-4 pr-14 opacity-100 transition-all duration-300 sm:p-5 sm:pr-16 md:translate-y-1 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100">
+                      <h3 class="font-display text-lg leading-snug font-semibold text-[#F8F8F8] drop-shadow-sm">
+                        {item.title}
+                      </h3>
+                      {item.caption && (
+                        <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#FAEBCD]/90 drop-shadow-sm">
+                          {item.caption}
+                        </p>
+                      )}
+                    </div>
+
+                    <div class="absolute right-3 bottom-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#F7C873] text-[#434343] shadow-md transition-all duration-300 group-hover:scale-110">
+                      {isVideo ? (
+                        <svg class="ml-0.5 h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      ) : (
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6m0 0v6m0-6l-7 7M9 21H3m0 0v-6m0 6l7-7" />
+                        </svg>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <p class="mt-10 rounded-2xl border border-dashed border-[#434343]/20 bg-[#FAEBCD]/30 px-6 py-10 text-center text-sm text-[#434343]/70">
+            Galeri untuk tab ini belum diisi. Tambahkan foto atau video lewat Pages CMS.
+          </p>
+        )}
+
+        <!-- Pricing -->
+        {pricing.length > 0 && (
+          <div class="mt-16 border-t border-[#434343]/10 pt-12">
+            <div data-reveal class="max-w-2xl">
+              <p class="font-mono-spec text-xs font-medium tracking-[0.22em] text-[#434343]/65 uppercase">
+                Price List
+              </p>
+              <h2 class="font-display mt-2 text-2xl font-semibold tracking-tight text-[#434343] sm:text-3xl">
+                {tab.name} — Paket & Harga
+              </h2>
+              <p class="mt-2 text-sm leading-relaxed text-[#434343]/75">
+                Klik paket untuk mengisi form pemesanan di bagian Contact Us.
+              </p>
+            </div>
+
+            <div
+              class={`mt-8 grid grid-cols-1 gap-6 ${
+                pricing.length === 1
+                  ? 'mx-auto max-w-xl'
+                  : pricing.length === 2
+                    ? 'md:grid-cols-2'
+                    : 'lg:grid-cols-3'
+              }`}
+            >
+              {pricing.map((pkg, idx) => {
+                const packageValue = `${page.title} — ${tab.name} · ${pkg.packageName} (${pkg.priceLabel}${pkg.unit ? ` ${pkg.unit}` : ''})`;
+                return (
+                  <div
+                    data-reveal
+                    style={`transition-delay: ${idx * 80}ms;`}
+                    class={`editorial-card relative flex flex-col justify-between rounded-3xl border p-6 sm:p-7 ${
+                      pkg.highlighted
+                        ? 'border-[#F7C873] bg-[#FAEBCD]/70 ring-2 ring-[#F7C873]/40'
+                        : 'border-[#434343]/12 bg-[#FAEBCD]/30'
+                    }`}
+                  >
+                    <div>
+                      <div class="flex items-start justify-between gap-3">
+                        <h3 class="font-display text-xl font-semibold text-[#434343]">
+                          {pkg.packageName}
+                        </h3>
+                        {pkg.badgeText && (
+                          <span
+                            class={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold ${
+                              pkg.highlighted
+                                ? 'bg-[#F7C873] text-[#434343]'
+                                : 'border border-[#434343]/15 bg-[#F8F8F8] text-[#434343]'
+                            }`}
+                          >
+                            {pkg.badgeText}
+                          </span>
+                        )}
+                      </div>
+
+                      {pkg.targetAudience && (
+                        <p class="mt-2 text-xs leading-relaxed text-[#434343]/75">
+                          {pkg.targetAudience}
+                        </p>
+                      )}
+
+                      <div class="mt-5 border-y border-[#434343]/10 py-4">
+                        {pkg.pricePrefix && (
+                          <span class="block text-[11px] font-medium tracking-wider text-[#434343]/60 uppercase">
+                            {pkg.pricePrefix}
+                          </span>
+                        )}
+                        <div class="mt-1 flex items-baseline gap-1.5">
+                          <span class="font-display text-3xl font-semibold text-[#434343]">
+                            {pkg.priceLabel}
+                          </span>
+                          {pkg.unit && (
+                            <span class="text-xs text-[#434343]/70 sm:text-sm">{pkg.unit}</span>
+                          )}
+                        </div>
+
+                        <div class="mt-3 flex flex-wrap gap-2 text-[11px] text-[#434343]/80">
+                          {pkg.turnaround && (
+                            <span class="font-mono-spec rounded-md bg-[#F8F8F8]/90 px-2.5 py-0.5">
+                              ⏱ {pkg.turnaround}
+                            </span>
+                          )}
+                          {pkg.revisions && (
+                            <span class="font-mono-spec rounded-md bg-[#F8F8F8]/90 px-2.5 py-0.5">
+                              ↻ {pkg.revisions}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      {pkg.features && pkg.features.length > 0 && (
+                        <ul class="mt-5 space-y-2.5">
+                          {pkg.features.map((feat) => (
+                            <li class="flex items-start gap-2.5 text-sm text-[#434343]/85">
+                              <span class="mt-0.5 font-bold text-[#c48a20]" aria-hidden="true">✓</span>
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      data-select-package={packageValue}
+                      class={`mt-7 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 active:scale-95 ${
+                        pkg.highlighted
+                          ? 'bg-[#F7C873] text-[#434343] shadow-sm hover:bg-[#f2ba54]'
+                          : 'border border-[#434343]/25 bg-[#F8F8F8] text-[#434343] hover:border-[#F7C873] hover:bg-[#F7C873]'
+                      }`}
+                    >
+                      <span>{pkg.ctaLabel || 'Pilih Paket'}</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+})}
+
+<!-- ============ CTA STRIP ============ -->
+<section class="bg-gradient-to-b from-[#FAEBCD] via-[#FAEBCD] to-[#F5DFB5] py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+      <div class="max-w-2xl">
+        <p class="font-mono-spec text-xs font-medium tracking-[0.22em] text-[#434343]/65 uppercase">
+          Siap Booking?
+        </p>
+        <h2 class="font-display mt-2 text-2xl font-semibold tracking-tight text-[#434343] sm:text-3xl">
+          Diskusikan kebutuhan {page.title.toLowerCase()} Anda
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[#434343]/80">
+          Pilih paket di atas atau hubungi kami langsung lewat WhatsApp untuk penawaran khusus.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={withBase('/portfolio')}
+          class="inline-flex items-center gap-2 rounded-full border border-[#434343]/25 bg-[#F8F8F8] px-5 py-3 text-sm font-semibold text-[#434343] transition-all duration-300 hover:border-[#F7C873] hover:bg-[#F7C873] active:scale-95"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Semua Kategori</span>
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 rounded-full bg-[#434343] px-5 py-3 text-sm font-semibold text-[#F8F8F8] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F7C873] hover:text-[#434343] active:scale-95"
+        >
+          <span>Hubungi Kami</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('[data-portfolio-tab]');
+  const tabPanels = document.querySelectorAll<HTMLElement>('[data-portfolio-panel]');
+  const tabBar = document.getElementById('portfolio-tabbar');
+
+  const ACTIVE_CLASSES = ['border-[#F7C873]', 'bg-[#F7C873]', 'text-[#434343]', 'shadow-sm'];
+  const IDLE_CLASSES = ['border-[#434343]/15', 'bg-[#FAEBCD]/40', 'text-[#434343]/80'];
+
+  function activateTab(slug: string, scrollTabBar = false) {
+    tabBtns.forEach((btn) => {
+      const active = btn.dataset.portfolioTab === slug;
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      ACTIVE_CLASSES.forEach((c) => btn.classList.toggle(c, active));
+      IDLE_CLASSES.forEach((c) => btn.classList.toggle(c, !active));
+    });
+
+    tabPanels.forEach((panel) => {
+      const show = panel.dataset.portfolioPanel === slug;
+      panel.classList.toggle('hidden', !show);
+      if (show) {
+        // Re-run reveal animation for the newly shown tab
+        const reveals = panel.querySelectorAll<HTMLElement>('[data-reveal]');
+        reveals.forEach((el) => el.classList.remove('is-revealed'));
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            reveals.forEach((el) => el.classList.add('is-revealed'));
+          });
+        });
+      }
+    });
+
+    if (scrollTabBar && tabBar) {
+      const headerOffset = (document.getElementById('site-navbar')?.offsetHeight || 68) + 8;
+      const top = tabBar.getBoundingClientRect().top + window.scrollY - headerOffset;
+      if (window.scrollY > top) {
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const slug = btn.dataset.portfolioTab || '';
+      if (!slug) return;
+      activateTab(slug, true);
+      history.replaceState(null, '', `#tab-${slug}`);
+    });
+  });
+
+  // Deep link: /portfolio/couple#tab-wedding
+  const hash = window.location.hash;
+  if (hash.startsWith('#tab-')) {
+    const slug = hash.replace('#tab-', '');
+    if (document.querySelector(`[data-portfolio-panel="${slug}"]`)) {
+      activateTab(slug, true);
+    }
+  }
+</script>

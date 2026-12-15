@@ -1,0 +1,84 @@
+---
+import { withBase } from '../lib/content';
+
+interface NavChild {
+  label: string;
+  href: string;
+}
+
+interface NavItemData {
+  label: string;
+  href: string;
+  children?: NavChild[];
+}
+
+interface Props {
+  item: NavItemData;
+}
+
+const { item } = Astro.props;
+
+const base = import.meta.env.BASE_URL || '/';
+const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isHome = currentPath === (normalizedBase || '/');
+
+function resolveHref(href: string): string {
+  if (!href) return '#';
+  if (/^(https?:|mailto:|tel:)/.test(href)) return href;
+  if (href.startsWith('#')) return isHome ? href : `${normalizedBase}/${href}`;
+  return withBase(href);
+}
+
+function pathMatches(href: string): boolean {
+  if (!href.startsWith('/')) return false;
+  const target = withBase(href).replace(/\/+$/, '');
+  return currentPath === target || currentPath.startsWith(`${target}/`);
+}
+
+const children = item.children ?? [];
+const hasChildren = children.length > 0;
+const parentActive = hasChildren
+  ? pathMatches(item.href) || children.some((c) => pathMatches(c.href))
+  : false;
+---
+
+{hasChildren ? (
+  <div class="nav-item nav-item-dropdown" data-nav-dropdown>
+    <a
+      href={resolveHref(item.href)}
+      class="nav-link"
+      data-dropdown-trigger
+      aria-haspopup="true"
+      aria-expanded="false"
+      data-nav-active={parentActive ? 'true' : 'false'}
+    >
+      {item.label}
+      <svg class="nav-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+        <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+
+    <div class="nav-dropdown" role="menu" aria-label={item.label}>
+      {children.map((child) => (
+        <a
+          href={resolveHref(child.href)}
+          role="menuitem"
+          class="nav-dropdown-link"
+          data-nav-active={pathMatches(child.href) ? 'true' : 'false'}
+        >
+          {child.label}
+        </a>
+      ))}
+    </div>
+  </div>
+) : (
+  <a
+    href={resolveHref(item.href)}
+    class="nav-link"
+    data-nav-link={item.href}
+    data-nav-active={pathMatches(item.href) ? 'true' : 'false'}
+  >
+    {item.label}
+  </a>
+)}

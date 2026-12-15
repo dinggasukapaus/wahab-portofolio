@@ -1,0 +1,63 @@
+{
+  "page": "photo-shout",
+  "name": "Photo Shout",
+  "slug": "photo-shout",
+  "order": 1,
+  "title": "Photo Shout — Sesi Foto Singkat",
+  "description": "Sesi foto singkat dan personal. Harga menyesuaikan lokasi, durasi, dan kebutuhan (dealing).",
+  "gallery": [
+    {
+      "title": "Photo Shout — Personal",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/albert-vincent-wu-m7yojx0alme-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Photo Shout — Couple",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/amran-ahmed-sifat-ondyiubur-g-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Photo Shout — Bestie",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/caleb-holden-ik07skiu2qy-unsplash.jpg",
+      "aspectRatio": "1:1"
+    }
+  ],
+  "pricing": [
+    {
+      "packageName": "Photo Shout Basic",
+      "targetAudience": "Dealing · sesi singkat 1 jam",
+      "priceLabel": "By Dealing",
+      "pricePrefix": "Harga",
+      "unit": "",
+      "highlighted": true,
+      "turnaround": "3–4 hari kerja",
+      "revisions": "1x revisi",
+      "features": [
+        "Sesi ±1 jam",
+        "15–20 foto edit",
+        "Lokasi bebas (dalam kota)",
+        "Harga nego sesuai kebutuhan"
+      ],
+      "ctaLabel": "Pilih Paket"
+    },
+    {
+      "packageName": "Photo Shout Plus",
+      "targetAudience": "Dealing · sesi 2 jam + video singkat",
+      "priceLabel": "By Dealing",
+      "pricePrefix": "Harga",
+      "unit": "",
+      "turnaround": "5–7 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "Sesi ±2 jam",
+        "35–40 foto edit",
+        "Video reels 30 detik",
+        "Harga nego sesuai kebutuhan"
+      ],
+      "ctaLabel": "Pilih Paket"
+    }
+  ]
+}

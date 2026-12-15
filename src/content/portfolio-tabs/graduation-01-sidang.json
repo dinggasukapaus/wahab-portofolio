@@ -1,0 +1,64 @@
+{
+  "page": "graduation",
+  "name": "Sidang",
+  "slug": "sidang",
+  "order": 1,
+  "title": "Sidang — Hari Penentuan",
+  "description": "Momen tegang sekaligus membanggakan saat sidang skripsi: sebelum, saat, dan sesudah.",
+  "gallery": [
+    {
+      "title": "Sidang — Ekspresi Lega",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/leon-wu-llfrmrt-9ay-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Dosen Penguji",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/nikita-shirokov-qggjalogcde-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Sidang Story (Video)",
+      "mediaType": "video",
+      "thumbnail": "/media/photos/leon-wu-llfrmrt-9ay-unsplash.jpg",
+      "aspectRatio": "16:9",
+      "fullVideoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "caption": "Cuplikan momen sidang."
+    }
+  ],
+  "pricing": [
+    {
+      "packageName": "Sidang Basic",
+      "targetAudience": "Liputan 1 jam · 1 fotografer",
+      "priceLabel": "Rp 650.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "turnaround": "3 hari kerja",
+      "revisions": "1x revisi",
+      "features": [
+        "1 jam liputan",
+        "20 foto edit",
+        "Galeri online privat"
+      ],
+      "ctaLabel": "Pilih Paket"
+    },
+    {
+      "packageName": "Sidang Plus",
+      "targetAudience": "Liputan 2 jam · foto + video singkat",
+      "priceLabel": "Rp 1.100.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "highlighted": true,
+      "badgeText": "Populer",
+      "turnaround": "5 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "2 jam liputan",
+        "40 foto edit",
+        "Video recap 30 detik"
+      ],
+      "ctaLabel": "Pilih Paket"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "page": "graduation",
+  "name": "Sumpah Profesi",
+  "slug": "sumpah-profesi",
+  "order": 4,
+  "title": "Sumpah Profesi — Momen Bersejarah",
+  "description": "Dokumentasi sumpah profesi: prosesi, keluarga, dan momen emosional setelahnya.",
+  "gallery": [
+    {
+      "title": "Sumpah Profesi",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/nikita-shirokov-qggjalogcde-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Keluarga Menyaksikan",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/caleb-holden-ik07skiu2qy-unsplash.jpg",
+      "aspectRatio": "1:1"
+    },
+    {
+      "title": "Sumpah Profesi (Video)",
+      "mediaType": "video",
+      "thumbnail": "/media/photos/leon-wu-llfrmrt-9ay-unsplash.jpg",
+      "aspectRatio": "16:9",
+      "fullVideoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "caption": "Cuplikan momen sumpah."
+    }
+  ],
+  "pricing": [
+    {
+      "packageName": "Sumpah Profesi Basic",
+      "targetAudience": "Liputan 2 jam",
+      "priceLabel": "Rp 1.100.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "turnaround": "4 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "2 jam liputan",
+        "45 foto edit",
+        "Galeri online privat"
+      ],
+      "ctaLabel": "Pilih Paket"
+    },
+    {
+      "packageName": "Sumpah Profesi Plus",
+      "targetAudience": "Liputan 4 jam · foto + video",
+      "priceLabel": "Rp 2.100.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "highlighted": true,
+      "badgeText": "Populer",
+      "turnaround": "7 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "4 jam liputan",
+        "90 foto edit",
+        "Video highlight 60 detik"
+      ],
+      "ctaLabel": "Pilih Paket"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "page": "family-moment",
+  "name": "Birthday",
+  "slug": "birthday",
+  "order": 4,
+  "title": "Birthday — Perayaan Ulang Tahun",
+  "description": "Liputan ulang tahun anak maupun dewasa: dekorasi, tamu, dan momen kebersamaan.",
+  "gallery": [
+    {
+      "title": "Birthday Party",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/jonathan-borba-eg-72fi9wk4-unsplash.jpg",
+      "aspectRatio": "3:2"
+    },
+    {
+      "title": "Si Kecil & Kue",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/caleb-holden-ik07skiu2qy-unsplash.jpg",
+      "aspectRatio": "1:1"
+    },
+    {
+      "title": "Birthday Story (Video)",
+      "mediaType": "video",
+      "thumbnail": "/media/photos/albert-vincent-wu-m7yojx0alme-unsplash.jpg",
+      "aspectRatio": "16:9",
+      "fullVideoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "caption": "Recap pesta ulang tahun."
+    }
+  ],
+  "pricing": [
+    {
+      "packageName": "Birthday Basic",
+      "targetAudience": "Sesi 2 jam",
+      "priceLabel": "Rp 800.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "turnaround": "4 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "2 jam liputan",
+        "35 foto edit",
+        "Galeri online privat"
+      ],
+      "ctaLabel": "Pilih Paket"
+    },
+    {
+      "packageName": "Birthday Plus",
+      "targetAudience": "Sesi 3 jam · foto + video",
+      "priceLabel": "Rp 1.550.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "highlighted": true,
+      "badgeText": "Populer",
+      "turnaround": "6 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "3 jam liputan",
+        "70 foto edit",
+        "Video recap 60 detik"
+      ],
+      "ctaLabel": "Pilih Paket"
+    }
+  ]
+}

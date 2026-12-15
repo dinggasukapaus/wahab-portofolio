@@ -1,0 +1,62 @@
+{
+  "page": "family-moment",
+  "name": "7 Bulanan",
+  "slug": "7-bulanan",
+  "order": 1,
+  "title": "7 Bulanan — Tujuh Bulanan",
+  "description": "Tradisi tujuh bulanan dengan pendekatan hangat dan intim di rumah.",
+  "gallery": [
+    {
+      "title": "Tujuh Bulanan",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/caleb-holden-ik07skiu2qy-unsplash.jpg",
+      "aspectRatio": "1:1"
+    },
+    {
+      "title": "Prosesi & Doa",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/albert-vincent-wu-m7yojx0alme-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Keluarga Besar",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/jonathan-borba-eg-72fi9wk4-unsplash.jpg",
+      "aspectRatio": "3:2"
+    }
+  ],
+  "pricing": [
+    {
+      "packageName": "7 Bulanan Basic",
+      "targetAudience": "Sesi 2 jam · dokumentasi acara",
+      "priceLabel": "Rp 900.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "turnaround": "4 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "2 jam liputan",
+        "35 foto edit",
+        "Galeri online privat"
+      ],
+      "ctaLabel": "Pilih Paket"
+    },
+    {
+      "packageName": "7 Bulanan Plus",
+      "targetAudience": "Sesi 3 jam · foto + video",
+      "priceLabel": "Rp 1.700.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "highlighted": true,
+      "badgeText": "Populer",
+      "turnaround": "6 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "3 jam liputan",
+        "70 foto edit",
+        "Video highlight 60 detik"
+      ],
+      "ctaLabel": "Pilih Paket"
+    }
+  ]
+}

@@ -53,8 +53,19 @@ content:
             label: Teks Menu (Bahasa Inggris)
             type: string
           - name: href
-            label: Target Section (cth. #about, #work, #graduation, #pricing, #contact)
+            label: Target Section / Halaman (cth. #about, #pricing, /portfolio)
             type: string
+          - name: children
+            label: Submenu (opsional, cth. daftar halaman Portfolio)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Teks Submenu
+                type: string
+              - name: href
+                label: Link Submenu (cth. /portfolio/couple)
+                type: string
       - name: navCtaLabel
         label: Teks Tombol CTA Navbar
         type: string
@@ -376,6 +387,23 @@ content:
             label: Aktifkan Section Ini?
             type: boolean
 
+      - name: portfolioPagesSection
+        label: Section Kartu Portfolio (6 Kategori)
+        type: object
+        fields:
+          - name: enabled
+            label: Tampilkan Section Ini?
+            type: boolean
+          - name: eyebrow
+            label: Label Kecil di Atas Judul
+            type: string
+          - name: title
+            label: Judul Section
+            type: string
+          - name: subtitle
+            label: Deskripsi Singkat
+            type: text
+
   - name: portfolio_categories
     label: Kategori Portfolio (Dinamis)
     type: collection
@@ -395,6 +423,140 @@ content:
       - name: order
         label: Urutan Tampil
         type: number
+
+  - name: portfolio_pages
+    label: Portfolio — Halaman Kategori (Couple, Graduation, dst)
+    type: collection
+    path: src/content/portfolio-pages
+    format: json
+    view:
+      fields: [title, slug, order]
+    fields:
+      - name: title
+        label: Nama Kategori
+        type: string
+        required: true
+      - name: slug
+        label: Slug URL (cth. couple → /portfolio/couple)
+        type: string
+        required: true
+      - name: order
+        label: Urutan Tampil
+        type: number
+      - name: enabled
+        label: Tampilkan Halaman Ini?
+        type: boolean
+      - name: eyebrow
+        label: Label Kecil (Eyebrow)
+        type: string
+      - name: subtitle
+        label: Deskripsi Halaman
+        type: text
+      - name: bannerImage
+        label: Gambar Banner
+        type: image
+        options:
+          media: photos
+      - name: bannerTitle
+        label: Judul di Banner
+        type: string
+      - name: bannerSubtitle
+        label: Subjudul di Banner
+        type: string
+
+  - name: portfolio_tabs
+    label: Portfolio — Tab (Galeri + Pricing per Tab)
+    type: collection
+    path: src/content/portfolio-tabs
+    format: json
+    view:
+      fields: [page, name, slug, order]
+    fields:
+      - name: page
+        label: Slug Halaman Induk (cth. couple, graduation)
+        type: string
+        required: true
+      - name: name
+        label: Nama Tab
+        type: string
+        required: true
+      - name: slug
+        label: Slug Tab (huruf kecil tanpa spasi)
+        type: string
+        required: true
+      - name: order
+        label: Urutan Tab
+        type: number
+      - name: title
+        label: Judul di Dalam Tab
+        type: string
+      - name: description
+        label: Deskripsi Tab
+        type: text
+      - name: gallery
+        label: Galeri (Foto / Video)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Judul
+            type: string
+          - name: mediaType
+            label: Tipe Media (photo / video)
+            type: string
+          - name: thumbnail
+            label: Thumbnail / Foto
+            type: image
+            options:
+              media: photos
+          - name: fullVideoUrl
+            label: URL Video (YouTube / Drive / Vimeo / MP4)
+            type: string
+          - name: aspectRatio
+            label: Rasio (4:5, 1:1, 16:9, 9:16)
+            type: string
+          - name: caption
+            label: Keterangan
+            type: text
+      - name: pricing
+        label: Paket Harga Tab Ini
+        type: object
+        list: true
+        fields:
+          - name: packageName
+            label: Nama Paket
+            type: string
+          - name: targetAudience
+            label: Cocok Untuk / Ringkasan
+            type: string
+          - name: pricePrefix
+            label: Prefix Harga (cth. Mulai dari / Harga)
+            type: string
+          - name: priceLabel
+            label: Harga (cth. Rp 1.500.000 atau By Dealing)
+            type: string
+          - name: unit
+            label: Satuan (cth. / sesi)
+            type: string
+          - name: highlighted
+            label: Tandai Paket Populer?
+            type: boolean
+          - name: badgeText
+            label: Badge (cth. Populer)
+            type: string
+          - name: turnaround
+            label: Estimasi Pengerjaan
+            type: string
+          - name: revisions
+            label: Jumlah Revisi
+            type: string
+          - name: features
+            label: Fitur Paket
+            type: string
+            list: true
+          - name: ctaLabel
+            label: Teks Tombol
+            type: string
 
   - name: projects
     label: Portfolio Gallery (Photo & Video Masonry)

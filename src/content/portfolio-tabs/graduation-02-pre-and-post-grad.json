@@ -1,0 +1,72 @@
+{
+  "page": "graduation",
+  "name": "Pre & Post Grad",
+  "slug": "pre-and-post-grad",
+  "order": 2,
+  "title": "Pre & Post Grad — Sesi Foto Kampus",
+  "description": "Sesi foto sebelum wisuda atau setelahnya — bebas di area kampus atau lokasi pilihan.",
+  "gallery": [
+    {
+      "title": "Pre Grad — Lorong Kampus",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/nikita-shirokov-qggjalogcde-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Post Grad — Toga",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/leon-wu-llfrmrt-9ay-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Sahabat Seperjuangan",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/caleb-holden-ik07skiu2qy-unsplash.jpg",
+      "aspectRatio": "1:1"
+    },
+    {
+      "title": "Sesi Kampus (Video)",
+      "mediaType": "video",
+      "thumbnail": "/media/photos/gallery-vertical-916.svg",
+      "aspectRatio": "9:16",
+      "fullVideoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "caption": "Behind the scene sesi kampus."
+    }
+  ],
+  "pricing": [
+    {
+      "packageName": "Pre/Post Grad",
+      "targetAudience": "Sesi 1,5 jam · 1 lokasi",
+      "priceLabel": "Rp 750.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "turnaround": "4 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "1,5 jam sesi",
+        "25 foto edit",
+        "2 outfit",
+        "Galeri online privat"
+      ],
+      "ctaLabel": "Pilih Paket"
+    },
+    {
+      "packageName": "Pre/Post Grad + Video",
+      "targetAudience": "Sesi 2,5 jam · foto + video reels",
+      "priceLabel": "Rp 1.600.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "highlighted": true,
+      "badgeText": "Favorit",
+      "turnaround": "7 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "2,5 jam sesi",
+        "50 foto edit",
+        "Video reels 30–45 detik",
+        "3 outfit"
+      ],
+      "ctaLabel": "Pilih Paket"
+    }
+  ]
+}

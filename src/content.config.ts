@@ -72,6 +72,62 @@ const graduationPricing = defineCollection({
   }),
 });
 
+const portfolioPages = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/portfolio-pages' }),
+  schema: z.object({
+    title: z.string(),
+    slug: z.string(),
+    eyebrow: z.string().optional(),
+    subtitle: z.string().optional(),
+    bannerImage: z.string().optional(),
+    bannerTitle: z.string().optional(),
+    bannerSubtitle: z.string().optional(),
+    enabled: z.boolean().optional(),
+    order: z.number().optional(),
+  }),
+});
+
+const portfolioTabSchema = z.object({
+  packageName: z.string(),
+  targetAudience: z.string().optional(),
+  priceLabel: z.string(),
+  pricePrefix: z.string().optional(),
+  unit: z.string().optional(),
+  highlighted: z.boolean().optional(),
+  badgeText: z.string().optional(),
+  turnaround: z.string().optional(),
+  revisions: z.string().optional(),
+  features: z.array(z.string()).optional(),
+  ctaLabel: z.string().optional(),
+  order: z.number().optional(),
+});
+
+const portfolioTabs = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/portfolio-tabs' }),
+  schema: z.object({
+    page: z.string(),
+    name: z.string(),
+    slug: z.string(),
+    order: z.number().optional(),
+    title: z.string().optional(),
+    description: z.string().optional(),
+    gallery: z
+      .array(
+        z.object({
+          title: z.string(),
+          mediaType: z.string().optional(),
+          thumbnail: z.string().optional(),
+          fullVideoUrl: z.string().optional(),
+          aspectRatio: z.string().optional(),
+          caption: z.string().optional(),
+          order: z.number().optional(),
+        })
+      )
+      .optional(),
+    pricing: z.array(portfolioTabSchema).optional(),
+  }),
+});
+
 const beforeAfter = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/before-after' }),
   schema: z.object({
@@ -127,6 +183,8 @@ const faq = defineCollection({
 
 export const collections = {
   'portfolio-categories': portfolioCategories,
+  'portfolio-pages': portfolioPages,
+  'portfolio-tabs': portfolioTabs,
   'pricing-categories': pricingCategories,
   projects,
   'graduation-gallery': graduationGallery,

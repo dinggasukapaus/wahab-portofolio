@@ -1,0 +1,74 @@
+---
+import { withBase, type PortfolioPageItem } from '../lib/content';
+
+interface Props {
+  page: PortfolioPageItem;
+  tabsCount?: number;
+  index?: number;
+}
+
+const { page, tabsCount = 0, index = 0 } = Astro.props;
+const href = withBase(`/portfolio/${page.slug}`);
+const cover = page.bannerImage ? withBase(page.bannerImage) : '';
+---
+
+<a
+  href={href}
+  data-reveal
+  style={`transition-delay: ${Math.min(index * 70, 350)}ms;`}
+  class="editorial-card group relative block overflow-hidden rounded-3xl border border-[#434343]/10 bg-[#FAEBCD]/40"
+  aria-label={`${page.title} portfolio`}
+>
+  <div class="relative aspect-[4/5] w-full overflow-hidden bg-[#FAEBCD]">
+    {cover ? (
+      <img
+        src={cover}
+        alt={page.title}
+        loading="lazy"
+        class="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
+      />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center bg-[#434343]">
+        <span class="font-display text-lg tracking-[0.2em] text-[#FAEBCD] uppercase">
+          {page.title}
+        </span>
+      </div>
+    )}
+
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a2723]/90 via-[#2a2723]/35 to-transparent" />
+
+    {tabsCount > 0 && (
+      <div class="absolute top-4 left-4 flex items-center gap-2">
+        <span class="rounded-full border border-[#F8F8F8]/25 bg-[#434343]/70 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
+          {tabsCount} {tabsCount > 1 ? 'Tabs' : 'Tab'}
+        </span>
+      </div>
+    )}
+
+    <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+      {page.eyebrow && (
+        <p class="font-mono-spec truncate text-[10px] tracking-[0.2em] text-[#FAEBCD]/80 uppercase">
+          {page.eyebrow}
+        </p>
+      )}
+      <h3 class="font-display mt-1.5 text-2xl font-semibold text-[#F8F8F8] drop-shadow-sm">
+        {page.title}
+      </h3>
+      {page.bannerSubtitle && (
+        <p class="mt-1.5 text-xs leading-relaxed text-[#FAEBCD]/90">
+          {page.bannerSubtitle}
+        </p>
+      )}
+
+      <span class="mt-4 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#F7C873] uppercase">
+        <span>Lihat Galeri</span>
+        <span
+          aria-hidden="true"
+          class="inline-block transition-transform duration-300 group-hover:translate-x-1"
+        >
+          →
+        </span>
+      </span>
+    </div>
+  </div>
+</a>

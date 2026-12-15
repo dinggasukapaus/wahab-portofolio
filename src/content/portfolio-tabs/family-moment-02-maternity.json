@@ -1,0 +1,64 @@
+{
+  "page": "family-moment",
+  "name": "Maternity",
+  "slug": "maternity",
+  "order": 2,
+  "title": "Maternity — Sesi Kehamilan",
+  "description": "Sesi foto kehamilan yang lembut, intim, dan fokus pada ekspresi ibu.",
+  "gallery": [
+    {
+      "title": "Maternity — Studio",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/nikita-shirokov-qggjalogcde-unsplash.jpg",
+      "aspectRatio": "4:5"
+    },
+    {
+      "title": "Maternity — Outdoor",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/caleb-holden-ik07skiu2qy-unsplash.jpg",
+      "aspectRatio": "1:1"
+    },
+    {
+      "title": "Detail & Siluet",
+      "mediaType": "photo",
+      "thumbnail": "/media/photos/albert-vincent-wu-m7yojx0alme-unsplash.jpg",
+      "aspectRatio": "4:5"
+    }
+  ],
+  "pricing": [
+    {
+      "packageName": "Maternity Intimate",
+      "targetAudience": "Sesi 1,5 jam · 2 outfit",
+      "priceLabel": "Rp 950.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "turnaround": "4 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "1,5 jam sesi",
+        "30 foto edit",
+        "2 outfit",
+        "Galeri online privat"
+      ],
+      "ctaLabel": "Pilih Paket"
+    },
+    {
+      "packageName": "Maternity + Partner",
+      "targetAudience": "Sesi 2,5 jam · foto + video",
+      "priceLabel": "Rp 1.650.000",
+      "pricePrefix": "Mulai dari",
+      "unit": "/ sesi",
+      "highlighted": true,
+      "badgeText": "Favorit",
+      "turnaround": "6 hari kerja",
+      "revisions": "2x revisi",
+      "features": [
+        "2,5 jam sesi",
+        "55 foto edit",
+        "Video reels 30 detik",
+        "3 outfit"
+      ],
+      "ctaLabel": "Pilih Paket"
+    }
+  ]
+}
