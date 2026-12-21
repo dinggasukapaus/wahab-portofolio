@@ -20,7 +20,7 @@ const tabPluralLabel = section?.tabPluralLabel || 'Tabs';
   href={href}
   data-reveal
   style={`transition-delay: ${Math.min(index * 70, 350)}ms;`}
-  class="editorial-card group relative block overflow-hidden rounded-3xl border border-[#434343]/10 bg-[#FAEBCD]/40"
+  class="editorial-card glass-card group relative block overflow-hidden"
   aria-label={`${page.title} portfolio`}
 >
   <div class="relative aspect-[4/5] w-full overflow-hidden bg-[#FAEBCD]">
@@ -43,7 +43,7 @@ const tabPluralLabel = section?.tabPluralLabel || 'Tabs';
 
     {tabsCount > 0 && (
       <div class="absolute top-4 left-4 flex items-center gap-2">
-        <span class="rounded-full border border-[#F8F8F8]/25 bg-[#434343]/70 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
+        <span class=" border border-[#F8F8F8]/25 bg-[#434343]/70 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
           {tabsCount} {tabsCount > 1 ? tabPluralLabel : tabSingularLabel}
         </span>
       </div>

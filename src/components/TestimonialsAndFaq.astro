@@ -7,7 +7,7 @@ const faqs = getFaqItems();
 ---
 
 {testimonialsSection?.enabled && testimonials.length > 0 && (
-  <section id="testimonials" class="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-24">
+  <section id="testimonials" class="dark-glass-bg border-b border-zinc-800/80 py-16 sm:py-24">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="max-w-2xl">
         {testimonialsSection.eyebrow && (
@@ -22,18 +22,18 @@ const faqs = getFaqItems();
 
       <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
         {testimonials.map((t) => (
-          <blockquote class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6">
+          <blockquote class="glass-card-dark flex flex-col justify-between p-6">
             <p class="text-sm leading-relaxed text-zinc-300">"{t.quote}"</p>
             <footer class="mt-6 flex items-center gap-3 border-t border-zinc-800/80 pt-4">
               {t.avatar ? (
                 <img
                   src={withBase(t.avatar)}
                   alt={t.clientName}
-                  class="h-10 w-10 rounded-full object-cover"
+                  class="h-10 w-10 object-cover"
                   loading="lazy"
                 />
               ) : (
-                <div class="font-display flex h-10 w-10 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-xs font-bold text-amber-300">
+                <div class="font-display flex h-10 w-10 items-center justify-center border border-zinc-700 bg-zinc-800 text-xs font-bold text-amber-300">
                   {t.clientName.slice(0, 2).toUpperCase()}
                 </div>
               )}
@@ -52,7 +52,7 @@ const faqs = getFaqItems();
 )}
 
 {faqSection?.enabled && faqs.length > 0 && (
-  <section id="faq" class="border-b border-zinc-800/80 bg-zinc-950/70 py-16 sm:py-24">
+  <section id="faq" class="dark-glass-bg border-b border-zinc-800/80 py-16 sm:py-24">
     <div class="mx-auto max-w-4xl px-4 sm:px-6">
       <div class="text-center">
         {faqSection.eyebrow && (
@@ -69,7 +69,7 @@ const faqs = getFaqItems();
         {faqs.map((faq, idx) => (
           <details
             open={idx === 0}
-            class="group rounded-2xl border border-zinc-800 bg-zinc-900/40 px-5 py-4 transition open:border-zinc-700"
+            class="glass-card-dark group px-5 py-4 transition open:border-zinc-700"
           >
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-zinc-100 sm:text-base">
               <span>{faq.question}</span>

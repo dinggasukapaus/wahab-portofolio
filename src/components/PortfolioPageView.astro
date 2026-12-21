@@ -91,10 +91,10 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
             data-portfolio-tab={tab.slug}
             aria-selected={idx === 0 ? 'true' : 'false'}
             aria-controls={`tab-panel-${tab.slug}`}
-            class={`shrink-0 cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all duration-300 active:scale-95 sm:text-sm ${
+            class={`shrink-0 cursor-pointer border px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all duration-300 active:scale-95 sm:text-sm ${
               idx === 0
-                ? 'border-[#F7C873] bg-[#F7C873] text-[#434343] shadow-sm'
-                : 'border-[#434343]/15 bg-[#FAEBCD]/40 text-[#434343]/80 hover:border-[#F7C873] hover:bg-[#FAEBCD]'
+                ? 'border-[#F7C873] text-[#c48a20]'
+                : 'border-[#434343]/15 text-[#434343]/80 hover:border-[#F7C873] hover:text-[#c48a20]'
             }`}
           >
             {tab.name}
@@ -117,7 +117,7 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
       role="tabpanel"
       aria-labelledby={`tab-btn-${tab.slug}`}
       data-portfolio-panel={tab.slug}
-      class={`border-b border-[#434343]/10 bg-[#F8F8F8] py-16 sm:py-20 ${tabIndex === 0 ? '' : 'hidden'}`}
+      class={`border-b border-[#434343]/10 py-16 sm:py-20 ${tabIndex === 0 ? '' : 'hidden'}`}
     >
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <!-- Tab heading -->
@@ -137,7 +137,7 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
 
         <!-- Gallery (masonry, natural aspect ratio) -->
         {gallery.length > 0 ? (
-          <div class="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3">
+          <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {gallery.map((item, index) => {
               const embed = getVideoEmbed(item.fullVideoUrl);
               const thumbSrc = item.thumbnail
@@ -166,7 +166,7 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
                   data-orientation={orientation}
                   data-reveal
                   style={`transition-delay: ${Math.min(index * 60, 300)}ms;`}
-                  class="editorial-card group relative mb-5 break-inside-avoid cursor-pointer overflow-hidden rounded-2xl border border-[#434343]/10 bg-[#FAEBCD]/45"
+                  class="editorial-card glass-card group relative cursor-pointer overflow-hidden"
                 >
                   <div class="relative w-full overflow-hidden bg-[#FAEBCD]">
                     {thumbSrc ? (
@@ -174,11 +174,11 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
                         src={thumbSrc}
                         alt={item.title}
                         loading="lazy"
-                        class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        class="block aspect-[3/2] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <div class="flex aspect-video w-full flex-col items-center justify-center bg-[#434343] p-6 text-center text-[#FAEBCD]">
-                        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#F7C873] text-[#434343]">▶</span>
+                      <div class="flex aspect-[3/2] w-full flex-col items-center justify-center bg-[#434343] p-6 text-center text-[#FAEBCD]">
+                        <span class="flex h-12 w-12 items-center justify-center bg-[#F7C873] text-[#434343]">▶</span>
                         <span class="font-display mt-3 text-base font-medium">{item.title}</span>
                       </div>
                     )}
@@ -186,7 +186,7 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
                     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a2723]/90 via-[#2a2723]/35 to-transparent opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100" />
 
                     <div class="absolute top-3 left-3 z-10">
-                      <span class="rounded-full border border-[#F8F8F8]/30 bg-[#434343]/75 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
+                      <span class=" border border-[#F8F8F8]/30 bg-[#434343]/75 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
                         {isVideo ? cfg.videoBadgeLabel || 'Video' : cfg.photoBadgeLabel || 'Photo'}
                       </span>
                     </div>
@@ -202,7 +202,7 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
                       )}
                     </div>
 
-                    <div class="absolute right-3 bottom-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#F7C873] text-[#434343] shadow-md transition-all duration-300 group-hover:scale-110">
+                    <div class="absolute right-3 bottom-3 z-10 flex h-9 w-9 items-center justify-center bg-[#F7C873] text-[#434343] shadow-md transition-all duration-300 group-hover:scale-110">
                       {isVideo ? (
                         <svg class="ml-0.5 h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M8 5v14l11-7z" />
@@ -219,7 +219,7 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
             })}
           </div>
         ) : (
-          <p class="mt-10 rounded-2xl border border-dashed border-[#434343]/20 bg-[#FAEBCD]/30 px-6 py-10 text-center text-sm text-[#434343]/70">
+          <p class="mt-10 border border-dashed border-[#434343]/20 bg-white/30 px-6 py-10 text-center text-sm text-[#434343]/70 backdrop-blur-xl">
             {cfg.emptyGalleryText || 'Galeri untuk tab ini belum diisi. Tambahkan foto atau video lewat Pages CMS.'}
           </p>
         )}
@@ -254,10 +254,8 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
                   <div
                     data-reveal
                     style={`transition-delay: ${idx * 80}ms;`}
-                    class={`editorial-card relative flex flex-col justify-between rounded-3xl border p-6 sm:p-7 ${
-                      pkg.highlighted
-                        ? 'border-[#F7C873] bg-[#FAEBCD]/70 ring-2 ring-[#F7C873]/40'
-                        : 'border-[#434343]/12 bg-[#FAEBCD]/30'
+                    class={`editorial-card glass-card relative flex flex-col justify-between p-6 sm:p-7 ${
+                      pkg.highlighted ? 'ring-2 ring-[#F7C873]/60' : ''
                     }`}
                   >
                     <div>
@@ -267,7 +265,7 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
                         </h3>
                         {pkg.badgeText && (
                           <span
-                            class={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold ${
+                            class={`shrink-0 px-3 py-1 text-[11px] font-semibold ${
                               pkg.highlighted
                                 ? 'bg-[#F7C873] text-[#434343]'
                                 : 'border border-[#434343]/15 bg-[#F8F8F8] text-[#434343]'
@@ -301,12 +299,12 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
 
                         <div class="mt-3 flex flex-wrap gap-2 text-[11px] text-[#434343]/80">
                           {pkg.turnaround && (
-                            <span class="font-mono-spec rounded-md bg-[#F8F8F8]/90 px-2.5 py-0.5">
+                            <span class="font-mono-spec bg-[#F8F8F8]/90 px-2.5 py-0.5">
                               ⏱ {pkg.turnaround}
                             </span>
                           )}
                           {pkg.revisions && (
-                            <span class="font-mono-spec rounded-md bg-[#F8F8F8]/90 px-2.5 py-0.5">
+                            <span class="font-mono-spec bg-[#F8F8F8]/90 px-2.5 py-0.5">
                               ↻ {pkg.revisions}
                             </span>
                           )}
@@ -328,10 +326,10 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
                     <button
                       type="button"
                       data-select-package={packageValue}
-                      class={`mt-7 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 active:scale-95 ${
+                      class={`mt-7 inline-flex w-full cursor-pointer items-center justify-center gap-2 px-5 py-3 text-sm font-semibold transition-all duration-300 active:scale-95 ${
                         pkg.highlighted
-                          ? 'bg-[#F7C873] text-[#434343] shadow-sm hover:bg-[#f2ba54]'
-                          : 'border border-[#434343]/25 bg-[#F8F8F8] text-[#434343] hover:border-[#F7C873] hover:bg-[#F7C873]'
+                          ? 'text-[#c48a20] hover:text-[#434343]'
+                          : 'border border-[#434343]/25 text-[#434343] hover:border-[#F7C873] hover:text-[#c48a20]'
                       }`}
                     >
                       <span>{pkg.ctaLabel || cfg.defaultPackageCtaLabel || 'Pilih Paket'}</span>
@@ -366,14 +364,14 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
       <div class="flex flex-wrap gap-3">
         <a
           href={withBase('/portfolio')}
-          class="inline-flex items-center gap-2 rounded-full border border-[#434343]/25 bg-[#F8F8F8] px-5 py-3 text-sm font-semibold text-[#434343] transition-all duration-300 hover:border-[#F7C873] hover:bg-[#F7C873] active:scale-95"
+          class="inline-flex items-center gap-2 border border-[#434343]/25 px-5 py-3 text-sm font-semibold text-[#434343] transition-all duration-300 hover:border-[#F7C873] hover:text-[#c48a20] active:scale-95"
         >
           <span aria-hidden="true">←</span>
           <span>{cfg.ctaBackLabel || 'Semua Kategori'}</span>
         </a>
         <a
           href="#contact"
-          class="inline-flex items-center gap-2 rounded-full bg-[#434343] px-5 py-3 text-sm font-semibold text-[#F8F8F8] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F7C873] hover:text-[#434343] active:scale-95"
+          class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#c48a20] transition-all duration-300 hover:-translate-y-0.5 hover:text-[#434343] active:scale-95"
         >
           <span>{cfg.ctaContactLabel || 'Hubungi Kami'}</span>
           <span aria-hidden="true">→</span>
@@ -388,8 +386,8 @@ const fillTemplate = (template: string, vars: Record<string, string>) =>
   const tabPanels = document.querySelectorAll<HTMLElement>('[data-portfolio-panel]');
   const tabBar = document.getElementById('portfolio-tabbar');
 
-  const ACTIVE_CLASSES = ['border-[#F7C873]', 'bg-[#F7C873]', 'text-[#434343]', 'shadow-sm'];
-  const IDLE_CLASSES = ['border-[#434343]/15', 'bg-[#FAEBCD]/40', 'text-[#434343]/80'];
+  const ACTIVE_CLASSES = ['border-[#F7C873]', 'text-[#c48a20]'];
+  const IDLE_CLASSES = ['border-[#434343]/15', 'text-[#434343]/80'];
 
   function activateTab(slug: string, scrollTabBar = false) {
     tabBtns.forEach((btn) => {

@@ -13,7 +13,7 @@ const ui = site.ui;
 >
   <div
     id="lb-dialog"
-    class="relative flex max-h-[92vh] w-full max-w-4xl scale-95 flex-col overflow-hidden rounded-3xl border border-[#FAEBCD]/20 bg-[#F8F8F8] text-[#434343] shadow-2xl transition-transform duration-300"
+    class="glass-card relative flex max-h-[92vh] w-full max-w-4xl scale-95 flex-col overflow-hidden text-[#434343] transition-transform duration-300"
   >
     <!-- Header -->
     <div class="flex items-center justify-between gap-4 border-b border-[#434343]/10 bg-[#FAEBCD]/50 px-5 py-3.5">
@@ -22,11 +22,11 @@ const ui = site.ui;
         <h3 id="lb-title" class="font-display truncate text-lg font-semibold text-[#434343] sm:text-xl" />
       </div>
       <div class="flex shrink-0 items-center gap-2">
-        <span id="lb-counter" class="font-mono-spec hidden rounded-full bg-[#434343]/10 px-2.5 py-1 text-[11px] text-[#434343] sm:inline-block" />
+        <span id="lb-counter" class="font-mono-spec hidden bg-[#434343]/10 px-2.5 py-1 text-[11px] text-[#434343] sm:inline-block" />
         <button
           type="button"
           id="lb-close"
-          class="cursor-pointer rounded-full border border-[#434343]/20 bg-[#F8F8F8] px-3 py-1.5 text-xs font-semibold text-[#434343] transition hover:border-[#F7C873] hover:bg-[#F7C873] active:scale-95"
+          class="cursor-pointer border border-[#434343]/20 px-3 py-1.5 text-xs font-semibold text-[#434343] transition hover:border-[#F7C873] hover:text-[#c48a20] active:scale-95"
         >
           {ui?.lightboxCloseLabel || 'Close ✕'}
         </button>
@@ -45,7 +45,7 @@ const ui = site.ui;
         type="button"
         id="lb-prev"
         aria-label="Previous item"
-        class="absolute top-1/2 left-3 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#FAEBCD]/30 bg-[#434343]/70 text-[#F8F8F8] backdrop-blur-sm transition hover:scale-105 hover:bg-[#F7C873] hover:text-[#434343] active:scale-95"
+        class="absolute top-1/2 left-3 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center border border-[#FAEBCD]/30 text-[#FAEBCD] transition hover:scale-105 hover:text-[#F7C873] active:scale-95"
       >
         ←
       </button>
@@ -53,7 +53,7 @@ const ui = site.ui;
         type="button"
         id="lb-next"
         aria-label="Next item"
-        class="absolute top-1/2 right-3 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#FAEBCD]/30 bg-[#434343]/70 text-[#F8F8F8] backdrop-blur-sm transition hover:scale-105 hover:bg-[#F7C873] hover:text-[#434343] active:scale-95"
+        class="absolute top-1/2 right-3 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center border border-[#FAEBCD]/30 text-[#FAEBCD] transition hover:scale-105 hover:text-[#F7C873] active:scale-95"
       >
         →
       </button>
@@ -119,7 +119,7 @@ const ui = site.ui;
       lbChips.innerHTML = '';
       chips.forEach((chip) => {
         const span = document.createElement('span');
-        span.className = 'rounded-full border border-[#434343]/15 bg-[#FAEBCD]/60 px-3 py-1 text-xs font-medium text-[#434343]';
+        span.className = ' border border-[#434343]/15 bg-[#FAEBCD]/60 px-3 py-1 text-xs font-medium text-[#434343]';
         span.textContent = chip;
         lbChips.appendChild(span);
       });
@@ -144,12 +144,12 @@ const ui = site.ui;
       video.controls = true;
       video.autoplay = true;
       video.playsInline = true;
-      video.className = `${aspectClass} rounded-xl bg-black object-contain`;
+      video.className = `${aspectClass} bg-black object-contain`;
       lbMediaSlot.appendChild(video);
     } else if (embedType === 'iframe' && embedSrc) {
       const iframe = document.createElement('iframe');
       iframe.src = embedSrc;
-      iframe.className = `${aspectClass} rounded-xl bg-black`;
+      iframe.className = `${aspectClass} bg-black`;
       iframe.allow = 'autoplay; fullscreen; picture-in-picture';
       iframe.allowFullscreen = true;
       lbMediaSlot.appendChild(iframe);
@@ -157,7 +157,7 @@ const ui = site.ui;
       const img = document.createElement('img');
       img.src = thumb;
       img.alt = title;
-      img.className = 'max-h-[70vh] w-auto max-w-full rounded-xl object-contain shadow-lg';
+      img.className = 'max-h-[70vh] w-auto max-w-full object-contain shadow-lg';
       lbMediaSlot.appendChild(img);
     }
   }

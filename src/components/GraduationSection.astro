@@ -23,7 +23,7 @@ const gradPackages = getGraduationPricing();
       <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div data-reveal class="max-w-2xl">
           {graduationSection.eyebrow && (
-            <span class="font-mono-spec inline-flex items-center gap-2 rounded-full border border-[#434343]/15 bg-[#F7C873]/70 px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#434343] uppercase">
+            <span class="font-mono-spec inline-flex items-center gap-2 border border-[#434343]/15 bg-[#F7C873]/70 px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#434343] uppercase">
               {graduationSection.eyebrow}
             </span>
           )}
@@ -43,7 +43,7 @@ const gradPackages = getGraduationPricing();
               href={graduationSection.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="group inline-flex items-center gap-2.5 rounded-full border border-[#434343]/20 bg-[#F8F8F8] px-5 py-2.5 text-xs font-semibold text-[#434343] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F7C873] hover:bg-[#F7C873] active:scale-95 sm:text-sm"
+              class="group inline-flex items-center gap-2.5 border border-[#434343]/20 px-5 py-2.5 text-xs font-semibold text-[#434343] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F7C873] hover:text-[#c48a20] active:scale-95 sm:text-sm"
             >
               <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                 <rect width="18" height="18" x="3" y="3" rx="5" />
@@ -69,7 +69,7 @@ const gradPackages = getGraduationPricing();
             </div>
           )}
 
-          <div class="columns-1 gap-5 sm:columns-2 lg:columns-4">
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {galleryItems.map((item, idx) => {
               const embed = getVideoEmbed(item.fullVideoUrl);
               const isVideo = item.mediaType === 'video' || embed.type !== 'none';
@@ -88,7 +88,7 @@ const gradPackages = getGraduationPricing();
                   data-orientation={item.videoOrientation || 'portrait'}
                   data-reveal
                   style={`transition-delay: ${Math.min(idx * 70, 280)}ms;`}
-                  class="editorial-card group relative mb-5 break-inside-avoid cursor-pointer overflow-hidden rounded-2xl border border-[#434343]/10 bg-[#F8F8F8]"
+                  class="editorial-card glass-card group relative cursor-pointer overflow-hidden"
                 >
                   <div class="relative w-full overflow-hidden bg-[#F8F8F8]">
                     {thumbSrc ? (
@@ -96,11 +96,11 @@ const gradPackages = getGraduationPricing();
                         src={thumbSrc}
                         alt={item.title}
                         loading="lazy"
-                        class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        class="block aspect-[3/2] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <div class="flex aspect-[3/4] w-full flex-col items-center justify-center bg-[#434343] p-5 text-center text-[#FAEBCD]">
-                        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F7C873] text-[#434343]">
+                      <div class="flex aspect-[3/2] w-full flex-col items-center justify-center bg-[#434343] p-5 text-center text-[#FAEBCD]">
+                        <span class="flex h-11 w-11 items-center justify-center bg-[#F7C873] text-[#434343]">
                           ▶
                         </span>
                         <span class="font-display mt-3 text-sm font-medium">{item.title}</span>
@@ -109,7 +109,7 @@ const gradPackages = getGraduationPricing();
 
                     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a2723]/90 via-[#2a2723]/35 to-transparent opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100" />
 
-                    <span class="absolute top-3 left-3 z-10 rounded-full bg-[#434343]/75 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
+                    <span class="absolute top-3 left-3 z-10 bg-[#434343]/75 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
                       {isVideo ? landing.portfolioDetailPage.videoBadgeLabel || 'Video' : landing.portfolioDetailPage.photoBadgeLabel || 'Photo'}
                     </span>
 
@@ -124,7 +124,7 @@ const gradPackages = getGraduationPricing();
                       )}
                     </div>
 
-                    <div class="absolute right-3 bottom-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#F7C873] text-[#434343] shadow transition-transform duration-300 group-hover:scale-110">
+                    <div class="absolute right-3 bottom-3 z-10 flex h-8 w-8 items-center justify-center bg-[#F7C873] text-[#434343] shadow transition-transform duration-300 group-hover:scale-110">
                       {isVideo ? (
                         <svg class="ml-0.5 h-3 w-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M8 5v14l11-7z" />
@@ -174,10 +174,8 @@ const gradPackages = getGraduationPricing();
                 <div
                   data-reveal
                   style={`transition-delay: ${idx * 80}ms;`}
-                  class={`editorial-card flex flex-col justify-between rounded-3xl border p-6 sm:p-7 ${
-                    pkg.highlighted
-                      ? 'border-[#F7C873] bg-[#F8F8F8] ring-2 ring-[#F7C873]/50'
-                      : 'border-[#434343]/12 bg-[#F8F8F8]/95'
+                  class={`editorial-card glass-card flex flex-col justify-between p-6 sm:p-7 ${
+                    pkg.highlighted ? 'ring-2 ring-[#F7C873]/60' : ''
                   }`}
                 >
                   <div>
@@ -187,7 +185,7 @@ const gradPackages = getGraduationPricing();
                       </h4>
                       {pkg.badgeText && (
                         <span
-                          class={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold ${
+                          class={`shrink-0 px-3 py-1 text-[11px] font-semibold ${
                             pkg.highlighted
                               ? 'bg-[#F7C873] text-[#434343]'
                               : 'border border-[#434343]/15 bg-[#FAEBCD] text-[#434343]'
@@ -222,12 +220,12 @@ const gradPackages = getGraduationPricing();
                       {(pkg.turnaround || pkg.revisions) && (
                         <div class="mt-3 flex flex-wrap gap-2 text-[11px] text-[#434343]/80">
                           {pkg.turnaround && (
-                            <span class="font-mono-spec rounded-md bg-[#FAEBCD]/80 px-2.5 py-0.5">
+                            <span class="font-mono-spec bg-[#FAEBCD]/80 px-2.5 py-0.5">
                               ⏱ {pkg.turnaround}
                             </span>
                           )}
                           {pkg.revisions && (
-                            <span class="font-mono-spec rounded-md bg-[#FAEBCD]/80 px-2.5 py-0.5">
+                            <span class="font-mono-spec bg-[#FAEBCD]/80 px-2.5 py-0.5">
                               ↻ {pkg.revisions}
                             </span>
                           )}
@@ -250,10 +248,10 @@ const gradPackages = getGraduationPricing();
                   <button
                     type="button"
                     data-select-package={packageValue}
-                    class={`mt-7 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 active:scale-95 ${
+                    class={`mt-7 inline-flex w-full cursor-pointer items-center justify-center gap-2 px-5 py-3 text-sm font-semibold transition-all duration-300 active:scale-95 ${
                       pkg.highlighted
-                        ? 'bg-[#F7C873] text-[#434343] shadow-sm hover:bg-[#f2ba54]'
-                        : 'border border-[#434343]/25 bg-[#FAEBCD]/45 text-[#434343] hover:border-[#F7C873] hover:bg-[#F7C873]'
+                        ? 'text-[#c48a20] hover:text-[#434343]'
+                        : 'border border-[#434343]/25 text-[#434343] hover:border-[#F7C873] hover:text-[#c48a20]'
                     }`}
                   >
                     <span>{pkg.ctaLabel || graduationSection.defaultPackageCtaLabel || 'Select Package'}</span>

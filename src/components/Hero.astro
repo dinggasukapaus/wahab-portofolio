@@ -44,9 +44,9 @@ const showScrollCue = hero.showScrollCue !== false;
         {showBadge && (
           <div
             data-reveal
-            class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#FAEBCD]/35 bg-[#434343]/45 px-4 py-1.5 text-xs font-medium tracking-wide text-[#FAEBCD] backdrop-blur-md"
+            class="mb-5 inline-flex items-center gap-2.5 border border-[#FAEBCD]/35 bg-[#434343]/45 px-4 py-1.5 text-xs font-medium tracking-wide text-[#FAEBCD] backdrop-blur-md"
           >
-            <span class="h-2 w-2 rounded-full bg-[#F7C873]" />
+            <span class="h-2 w-2 bg-[#F7C873]" />
             <span>{hero.availabilityBadge}</span>
           </div>
         )}
@@ -80,7 +80,7 @@ const showScrollCue = hero.showScrollCue !== false;
             <a
               href="#about"
               id="hero-scroll-about"
-              class="group inline-flex items-center gap-3 rounded-full bg-[#F7C873] px-7 py-3.5 text-sm font-semibold text-[#434343] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FAEBCD] active:scale-95"
+              class="group inline-flex items-center gap-3 px-7 py-3.5 text-sm font-semibold text-[#F7C873] transition-all duration-300 hover:-translate-y-0.5 hover:text-[#FAEBCD] active:scale-95"
             >
               <span>{hero.primaryCtaLabel || 'Explore Our Story'}</span>
               <svg
@@ -105,7 +105,7 @@ const showScrollCue = hero.showScrollCue !== false;
     <a
       href="#about"
       aria-label={hero.scrollCueAriaLabel || 'Scroll to About section'}
-      class="group absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.25em] text-[#FAEBCD]/95 uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] transition hover:text-[#F7C873] active:scale-95 sm:bottom-6"
+      class="group absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 px-3 py-1 text-[10px] font-semibold tracking-[0.25em] text-[#FAEBCD]/95 uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] transition hover:text-[#F7C873] active:scale-95 sm:bottom-6"
     >
       <span>{hero.scrollCueLabel || 'Scroll'}</span>
       <span class="animate-gentle-float h-6 w-[1.5px] bg-gradient-to-b from-[#F7C873] to-transparent transition-all duration-300 group-hover:h-8" />

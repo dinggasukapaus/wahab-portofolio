@@ -5,7 +5,7 @@ const { trustBar } = landing;
 ---
 
 {trustBar?.enabled && (
-  <section class="border-b border-zinc-800/80 bg-zinc-950/90">
+  <section class="dark-glass-bg border-b border-zinc-800/80">
     <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       {trustBar.stats && trustBar.stats.length > 0 && (
         <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
@@ -27,7 +27,7 @@ const { trustBar } = landing;
           </p>
           <div class="grid grid-cols-2 items-center gap-6 sm:grid-cols-3 md:grid-cols-5">
             {trustBar.clientLogos.map((client) => (
-              <div class="flex items-center justify-center rounded-lg border border-zinc-900 bg-zinc-900/30 px-4 py-3 opacity-80 transition hover:border-zinc-800 hover:opacity-100">
+              <div class="glass-card-dark flex items-center justify-center px-4 py-3 opacity-80 transition hover:border-zinc-700 hover:opacity-100">
                 {client.logo ? (
                   <img
                     src={withBase(client.logo)}

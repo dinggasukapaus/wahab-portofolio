@@ -15,8 +15,8 @@ Website personal branding & portofolio untuk **Titik Semu** (`@titik.semu_photog
   - **Kategori Price List (`src/content/pricing-categories/`)**: Tambah, ubah, atau urutkan tab harga langsung dari CMS — tab di section Pricing dan grup pilihan di form Contact Us otomatis mengikuti.
 - **Full-Page Image Banner & Scroll Flow**
   - Banner layar penuh di bagian atas (`#top`) dengan tombol *smooth scroll* ke **About** (`#about`), serta opsi di CMS untuk menampilkan/menyembunyikan teks overlay dan badge di atas banner.
-- **About / The Prologue (`#about`)**
-  - Menampilkan kutipan (*quote*) dari fotografer/videografer ternama, prolog personal branding foto & video, serta tautan ke `@titik.semu_photography`.
+ - **About / The Prologue (`#about`)**
+   - Menampilkan kutipan (*quote*) dari fotografer/videografer ternama dalam kartu *glass blur*, prolog personal branding foto & video, serta tautan ke `@titik.semu_photography`. Tata letak teks terpusat (tanpa foto pendukung).
 - **Halaman Portfolio per Kategori + Tab (`/portfolio/{kategori}`)**
   - Menu **Portfolio** di navbar punya submenu 6 halaman kategori: **Couple**, **Graduation**, **Family Moment**, **Event**, **Photo Shout**, dan **Product** (semua bisa diatur dari CMS lewat `src/content/portfolio-pages/`).
   - Setiap halaman punya **tab internal** (`src/content/portfolio-tabs/`), masing-masing dengan flow yang sama: **banner section → gallery foto/video → pricing**.
@@ -25,8 +25,12 @@ Website personal branding & portofolio untuk **Titik Semu** (`@titik.semu_photog
     - **Family Moment** — 4 tab: 7 Bulanan, Maternity, Tedak Siten, Birthday.
     - **Event**, **Photo Shout**, **Product** — 1 tab, harga *by dealing* (bisa beda tiap paket).
   - Tab bisa di-deep-link lewat hash (`#tab-wedding`) dan tetap *sticky* di bawah navbar saat di-scroll.
-- **Pinterest-Style Masonry Portfolio Gallery**
-  - Menampilkan foto sesuai **rasio asli** saat diunggah (portrait, square, maupun landscape) tanpa terpotong paksa, serta pemutar video dari **YouTube**, **Google Drive**, Vimeo, atau MP4/WebM langsung di modal *lightbox* (mendukung *swipe* kiri/kanan pada layar sentuh dan tombol panah keyboard).
+- **Portfolio Gallery Grid 3:2**
+  - Thumbnail galeri memakai rasio **3:2** (grid maks. 3 kolom di desktop), sedangkan di *lightbox* preview foto tampil sesuai **rasio asli**. Pemutar video mendukung **YouTube**, **Google Drive**, Vimeo, atau MP4/WebM (dengan *swipe* kiri/kanan dan tombol panah keyboard).
+- **Glassmorphism & Sudut Tajam**
+  - Semua kartu (termasuk kartu gelap Before/After & Trust Bar) memakai efek *glass blur* di atas *ambient gradient wash*. Semua sudut elemen (kartu, tombol, input, dropdown) beradius **0** (kotak tegas).
+- **Tombol Tanpa Background**
+  - Semua tombol, tab, chip filter, dan tautan CTA memakai warna font saja (aksen emas `#c48a20` di latar terang, `#F7C873` di latar gelap/foto) tanpa isian background; hover mengubah warna teks.
 - **Halaman Index Portfolio (`/portfolio`)**
   - Banner + grid 6 kartu kategori yang otomatis menampilkan jumlah tab tiap kategori; klik kartu untuk masuk ke halaman kategorinya.
 - **Interactive Pricing → Contact Us → WhatsApp (`#pricing` & `#contact`)**
@@ -39,7 +43,7 @@ Website personal branding & portofolio untuk **Titik Semu** (`@titik.semu_photog
 
 ## Palet Warna & Tipografi
 
-- **Palet Warna:** `#F8F8F8` (Canvas), `#FAEBCD` (Warm Cream Highlight), `#F7C873` (Gold Accent & CTA), `#434343` (Primary Ink).
+- **Palet Warna:** `#F8F8F8` (Canvas), `#FAEBCD` (Warm Cream Highlight), `#F7C873` (Gold Accent & CTA), `#c48a20` (Gold Text on Light), `#434343` (Primary Ink).
 - **Font:** `Playfair Display` (judul & kutipan) + `Plus Jakarta Sans` (teks isi, pricelist, form) + `JetBrains Mono` (label teknis/spec).
 
 ---

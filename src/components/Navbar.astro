@@ -279,7 +279,7 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
     left: 50%;
     min-width: 232px;
     padding: 8px;
-    border-radius: 18px;
+    border-radius: 0;
     border: 1px solid rgba(67, 67, 67, 0.1);
     background-color: rgba(248, 248, 248, 0.82);
     -webkit-backdrop-filter: blur(18px) saturate(180%);
@@ -306,22 +306,19 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
   .nav-dropdown-link {
     display: block;
     padding: 0.6rem 0.75rem;
-    border-radius: 12px;
+    border-radius: 0;
     font-family: var(--font-display);
     font-size: 0.875rem;
     letter-spacing: 0.05em;
     color: #434343;
     white-space: nowrap;
-    transition: background-color 0.2s ease;
+    transition: color 0.2s ease;
   }
 
   .nav-dropdown-link:hover,
-  .nav-dropdown-link:focus-visible {
-    background-color: rgba(247, 200, 115, 0.35);
-  }
-
+  .nav-dropdown-link:focus-visible,
   .nav-dropdown-link[data-nav-active='true'] {
-    background-color: rgba(247, 200, 115, 0.5);
+    color: #c48a20;
   }
 
   /* ---- mobile drawer accordion (submenu) ---- */
@@ -336,7 +333,7 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
     width: 100%;
     padding: 0.75rem 0.9rem;
     border: 0;
-    border-radius: 10px;
+    border-radius: 0;
     background: transparent;
     cursor: pointer;
     font-family: var(--font-display);
@@ -345,12 +342,12 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
     color: inherit;
     opacity: 0.85;
     transition:
-      background-color 0.25s ease,
+      color 0.25s ease,
       opacity 0.25s ease;
   }
 
   .nav-drawer-group-toggle:hover {
-    background-color: rgba(247, 200, 115, 0.28);
+    color: #c48a20;
     opacity: 1;
   }
 
@@ -419,25 +416,30 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
     align-items: center;
     gap: 0.45rem;
     padding: 0.6rem 1.15rem;
-    border-radius: 999px;
-    background-color: #f7c873;
-    color: #434343;
+    border-radius: 0;
+    background-color: transparent;
+    color: #f7c873;
     font-family: var(--font-display);
     font-size: 0.75rem;
     letter-spacing: 0.14em;
     line-height: 1;
     text-transform: uppercase;
-    box-shadow: 0 6px 20px -12px rgba(67, 67, 67, 0.6);
     transition:
-      background-color 0.3s ease,
-      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.3s ease;
+      color 0.3s ease,
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #site-navbar[data-navbar-state='scrolled'] .nav-cta {
+    color: #c48a20;
   }
 
   .nav-cta:hover {
-    background-color: #f5bd58;
+    color: #faebcd;
     transform: translateY(-1px);
-    box-shadow: 0 10px 24px -12px rgba(67, 67, 67, 0.55);
+  }
+
+  #site-navbar[data-navbar-state='scrolled'] .nav-cta:hover {
+    color: #434343;
   }
 
   .nav-cta:active {
@@ -460,7 +462,7 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
     height: 38px;
     width: 38px;
     cursor: pointer;
-    border-radius: 999px;
+    border-radius: 0;
     border: 1px solid currentColor;
     background-color: transparent;
     color: inherit;
@@ -521,20 +523,20 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
   .nav-drawer-link {
     display: block;
     padding: 0.75rem 0.9rem;
-    border-radius: 10px;
+    border-radius: 0;
     font-family: var(--font-display);
     font-size: 1rem;
     letter-spacing: 0.06em;
     color: inherit;
     opacity: 0.85;
     transition:
-      background-color 0.25s ease,
+      color 0.25s ease,
       opacity 0.25s ease;
   }
 
   .nav-drawer-link:hover,
   .nav-drawer-link[data-nav-active='true'] {
-    background-color: rgba(247, 200, 115, 0.28);
+    color: #c48a20;
     opacity: 1;
   }
 
@@ -545,9 +547,9 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
     gap: 0.5rem;
     margin-top: 12px;
     padding: 0.85rem 1.25rem;
-    border-radius: 999px;
-    background-color: #f7c873;
-    color: #434343;
+    border-radius: 0;
+    background-color: transparent;
+    color: #c48a20;
     font-family: var(--font-display);
     font-size: 0.8125rem;
     letter-spacing: 0.14em;
@@ -612,7 +614,6 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
 
   #site-navbar[data-navbar-state='scrolled'] .nav-mobile-btn {
     border-color: rgba(67, 67, 67, 0.22);
-    background-color: rgba(250, 235, 205, 0.35);
   }
 
   #site-navbar[data-navbar-state='scrolled'] .nav-drawer {

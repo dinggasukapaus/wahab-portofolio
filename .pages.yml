@@ -230,20 +230,6 @@ content:
           - name: storyBody
             label: Narasi Prolog Personal Branding (Photo & Video)
             type: text
-          - name: aboutImage
-            label: Foto Pendukung About (Opsional)
-            type: image
-            options:
-              media: photos
-          - name: imageAlt
-            label: Alt Text Foto About
-            type: string
-          - name: imageCaptionLeft
-            label: Caption Kiri di Bawah Foto About
-            type: string
-          - name: imageCaptionRight
-            label: Caption Kanan di Bawah Foto About
-            type: string
           - name: instagramLabel
             label: Label Tombol Instagram
             type: string
