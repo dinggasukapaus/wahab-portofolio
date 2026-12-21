@@ -27,6 +27,9 @@ content:
     type: file
     path: src/content/site.json
     fields:
+      - name: language
+        label: Kode Bahasa HTML (cth. id / en)
+        type: string
       - name: brandName
         label: Nama Brand
         type: string
@@ -118,6 +121,34 @@ content:
             type: image
             options:
               media: photos
+      - name: ui
+        label: Label UI Global (Lightbox & Tombol)
+        type: object
+        fields:
+          - name: lightboxAriaLabel
+            label: Aria Label Dialog Lightbox
+            type: string
+          - name: lightboxCloseLabel
+            label: Teks Tombol Tutup Lightbox
+            type: string
+          - name: lightboxTip
+            label: Teks Petunjuk Navigasi Lightbox
+            type: string
+          - name: backToTopLabel
+            label: Label Tombol Back to Top
+            type: string
+          - name: menuToggleLabel
+            label: Aria Label Tombol Menu Mobile
+            type: string
+          - name: primaryNavLabel
+            label: Aria Label Navigasi Kiri (Desktop)
+            type: string
+          - name: secondaryNavLabel
+            label: Aria Label Navigasi Kanan (Desktop)
+            type: string
+          - name: mobileNavLabel
+            label: Aria Label Navigasi Drawer Mobile
+            type: string
 
   - name: landing
     label: Pengaturan Halaman Utama
@@ -162,6 +193,9 @@ content:
           - name: scrollCueLabel
             label: Teks Indikator Scroll Bawah
             type: string
+          - name: scrollCueAriaLabel
+            label: Aria Label Indikator Scroll Bawah
+            type: string
           - name: heroPoster
             label: Gambar Banner Full-Page
             type: image
@@ -201,6 +235,9 @@ content:
             type: image
             options:
               media: photos
+          - name: imageAlt
+            label: Alt Text Foto About
+            type: string
           - name: imageCaptionLeft
             label: Caption Kiri di Bawah Foto About
             type: string
@@ -233,6 +270,12 @@ content:
           - name: allFilterLabel
             label: Label Tombol Semua Karya (cth. All Works)
             type: string
+          - name: filterAriaLabel
+            label: Aria Label Filter Kategori
+            type: string
+          - name: cardFallbackPrefix
+            label: Prefix Fallback Nama Karya (cth. Selected Work)
+            type: string
 
       - name: graduationSection
         label: 4. Section Graduation (Highlight di Atas Pricing)
@@ -259,12 +302,18 @@ content:
           - name: galleryTitle
             label: Judul Sub-Bagian Galeri Graduation
             type: string
+          - name: galleryEyebrow
+            label: Eyebrow di Lightbox Galeri Graduation
+            type: string
           - name: pricingTitle
             label: Judul Sub-Bagian Pricelist Graduation
             type: string
           - name: pricingSubtitle
             label: Subjudul Pricelist Graduation
             type: text
+          - name: defaultPackageCtaLabel
+            label: Teks Tombol Paket Default Graduation
+            type: string
 
       - name: pricingSection
         label: 5. Header Section Pricing
@@ -283,6 +332,12 @@ content:
             label: Subjudul Section
             description: "Tab kategori harga diambil otomatis dari koleksi Kategori Price List."
             type: text
+          - name: tabsAriaLabel
+            label: Aria Label Tab Kategori Harga
+            type: string
+          - name: defaultPackageCtaLabel
+            label: Teks Tombol Paket Default
+            type: string
 
       - name: footerCta
         label: 6. Section Contact Us & Footer
@@ -311,6 +366,21 @@ content:
             type: boolean
           - name: copyrightText
             label: Teks Copyright Bawah
+            type: string
+          - name: selectedPackagePrefix
+            label: Prefix Banner Paket Terpilih
+            type: string
+          - name: resetPackageLabel
+            label: Teks Tombol Reset Paket
+            type: string
+          - name: resetPackageAriaLabel
+            label: Aria Label Tombol Reset Paket
+            type: string
+          - name: waFallbackText
+            label: Teks Cadangan WhatsApp
+            type: text
+          - name: waFallbackLinkLabel
+            label: Teks Link Cadangan WhatsApp
             type: string
           - name: contactForm
             label: Pengaturan Label & Placeholder Form Contact Us
@@ -348,44 +418,131 @@ content:
                 type: text
 
       - name: trustBar
-        label: "[Nonaktif] Trust Bar (Brand & Studio)"
+        label: Trust Bar (Brand & Studio)
         type: object
         fields:
           - name: enabled
             label: Aktifkan Section Ini?
             type: boolean
+          - name: clientsHeading
+            label: Judul Daftar Klien / Brand
+            type: string
+          - name: stats
+            label: Statistik / Angka Pencapaian
+            type: object
+            list: true
+            fields:
+              - name: value
+                label: Angka / Nilai
+                type: string
+              - name: label
+                label: Keterangan
+                type: string
+          - name: clientLogos
+            label: Logo Klien / Brand
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Nama Klien
+                type: string
+              - name: logo
+                label: File Logo (Opsional, fallback teks)
+                type: image
+                options:
+                  media: logos
 
       - name: beforeAfterSection
-        label: "[Nonaktif] Before / After"
+        label: Before / After
         type: object
         fields:
           - name: enabled
             label: Aktifkan Section Ini?
             type: boolean
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: title
+            label: Judul Section
+            type: string
+          - name: subtitle
+            label: Deskripsi Singkat
+            type: text
 
       - name: workflowSection
-        label: "[Nonaktif] Workflow"
+        label: Workflow & Tools
         type: object
         fields:
           - name: enabled
             label: Aktifkan Section Ini?
             type: boolean
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: title
+            label: Judul Section
+            type: string
+          - name: steps
+            label: Langkah Kerja
+            type: object
+            list: true
+            fields:
+              - name: stepNumber
+                label: Nomor Langkah (cth. 01)
+                type: string
+              - name: title
+                label: Judul Langkah
+                type: string
+              - name: description
+                label: Deskripsi Langkah
+                type: text
+          - name: toolsTitle
+            label: Judul Blok Tools
+            type: string
+          - name: tools
+            label: Tools / Software
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Nama Tool
+                type: string
+              - name: category
+                label: Kategori / Fungsi
+                type: string
+              - name: icon
+                label: Ikon Tool (Opsional)
+                type: image
+                options:
+                  media: logos
 
       - name: testimonialsSection
-        label: "[Nonaktif] Testimonials"
+        label: Testimonials
         type: object
         fields:
           - name: enabled
             label: Aktifkan Section Ini?
             type: boolean
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: title
+            label: Judul Section
+            type: string
 
       - name: faqSection
-        label: "[Nonaktif] FAQ"
+        label: FAQ
         type: object
         fields:
           - name: enabled
             label: Aktifkan Section Ini?
             type: boolean
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: title
+            label: Judul Section
+            type: string
 
       - name: portfolioPagesSection
         label: Section Kartu Portfolio (6 Kategori)
@@ -403,6 +560,108 @@ content:
           - name: subtitle
             label: Deskripsi Singkat
             type: text
+          - name: cardCtaLabel
+            label: Teks Tombol di Kartu Kategori
+            type: string
+          - name: tabSingularLabel
+            label: Label Jumlah Tab (Tunggal)
+            type: string
+          - name: tabPluralLabel
+            label: Label Jumlah Tab (Jamak)
+            type: string
+
+      - name: portfolioIndexPage
+        label: Halaman /portfolio (Daftar Kategori)
+        type: object
+        fields:
+          - name: metaTitle
+            label: Judul Tab Browser
+            type: string
+          - name: metaDescription
+            label: Deskripsi SEO
+            type: text
+          - name: bannerImage
+            label: Gambar Banner
+            type: image
+            options:
+              media: photos
+          - name: bannerAlt
+            label: Alt Text Banner
+            type: string
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: title
+            label: Judul Halaman
+            type: string
+          - name: subtitle
+            label: Deskripsi Halaman
+            type: text
+          - name: breadcrumbHomeLabel
+            label: Label Breadcrumb Home
+            type: string
+          - name: breadcrumbCurrentLabel
+            label: Label Breadcrumb Halaman Ini
+            type: string
+
+      - name: portfolioDetailPage
+        label: Halaman Detail /portfolio/[slug]
+        type: object
+        fields:
+          - name: metaTitleTemplate
+            label: Template Judul Tab (gunakan {title})
+            type: string
+          - name: metaDescriptionFallback
+            label: Template Deskripsi SEO Cadangan (gunakan {title})
+            type: text
+          - name: breadcrumbHomeLabel
+            label: Label Breadcrumb Home
+            type: string
+          - name: breadcrumbPortfolioLabel
+            label: Label Breadcrumb Portfolio
+            type: string
+          - name: tabsAriaLabel
+            label: Aria Label Daftar Tab Portfolio
+            type: string
+          - name: tabsCountLabel
+            label: Label Jumlah Tab (cth. Tab)
+            type: string
+          - name: photoBadgeLabel
+            label: Label Badge Foto
+            type: string
+          - name: videoBadgeLabel
+            label: Label Badge Video
+            type: string
+          - name: emptyGalleryText
+            label: Teks Galeri Kosong
+            type: text
+          - name: priceListEyebrow
+            label: Eyebrow Price List
+            type: string
+          - name: priceListTitleTemplate
+            label: Template Judul Price List (gunakan {tab})
+            type: string
+          - name: priceListHint
+            label: Teks Petunjuk Price List
+            type: text
+          - name: defaultPackageCtaLabel
+            label: Teks Tombol Paket Default
+            type: string
+          - name: ctaEyebrow
+            label: Eyebrow CTA Bawah
+            type: string
+          - name: ctaTitleTemplate
+            label: Template Judul CTA Bawah (gunakan {category})
+            type: string
+          - name: ctaDescription
+            label: Deskripsi CTA Bawah
+            type: text
+          - name: ctaBackLabel
+            label: Teks Tombol Kembali ke Kategori
+            type: string
+          - name: ctaContactLabel
+            label: Teks Tombol Hubungi Kami
+            type: string
 
   - name: portfolio_categories
     label: Kategori Portfolio (Dinamis)
@@ -518,6 +777,9 @@ content:
           - name: caption
             label: Keterangan
             type: text
+          - name: order
+            label: Urutan Tampil
+            type: number
       - name: pricing
         label: Paket Harga Tab Ini
         type: object
@@ -526,6 +788,9 @@ content:
           - name: packageName
             label: Nama Paket
             type: string
+          - name: order
+            label: Urutan Tampil
+            type: number
           - name: targetAudience
             label: Cocok Untuk / Ringkasan
             type: string
@@ -604,6 +869,17 @@ content:
         label: Link Video (YouTube atau Google Drive)
         description: "Opsional untuk foto. Untuk YouTube / Google Drive, pastikan file Drive diset Anyone with the link."
         type: string
+      - name: aspectRatio
+        label: Rasio Media (Opsional)
+        type: select
+        options:
+          values:
+            - "4:5"
+            - "1:1"
+            - "16:9"
+            - "9:16"
+            - "3:2"
+            - "3:4"
       - name: videoOrientation
         label: Orientasi Video Modal (jika Video)
         type: select
@@ -830,3 +1106,89 @@ content:
           - name: buttonLabel
             label: Teks Tombol
             type: string
+
+  - name: before_after
+    label: Before / After Showcase
+    type: collection
+    path: src/content/before-after
+    format: json
+    fields:
+      - name: title
+        label: Judul Karya
+        type: string
+        required: true
+      - name: mediaType
+        label: Jenis Media
+        type: select
+        options:
+          values:
+            - photo
+            - video-grade
+      - name: beforeLabel
+        label: Label Before
+        type: string
+      - name: afterLabel
+        label: Label After
+        type: string
+      - name: beforeImage
+        label: Gambar Before
+        type: image
+        options:
+          media: photos
+        required: true
+      - name: afterImage
+        label: Gambar After
+        type: image
+        options:
+          media: photos
+        required: true
+      - name: notes
+        label: Catatan Singkat
+        type: text
+      - name: order
+        label: Urutan Tampil
+        type: number
+
+  - name: testimonials
+    label: Testimonials
+    type: collection
+    path: src/content/testimonials
+    format: json
+    fields:
+      - name: clientName
+        label: Nama Klien
+        type: string
+        required: true
+      - name: clientRole
+        label: Peran / Profesi Klien
+        type: string
+      - name: quote
+        label: Kutipan Testimoni
+        type: text
+        required: true
+      - name: avatar
+        label: Foto Klien (Opsional)
+        type: image
+        options:
+          media: photos
+      - name: order
+        label: Urutan Tampil
+        type: number
+
+  - name: faq
+    label: FAQ
+    type: collection
+    path: src/content/faq
+    format: json
+    fields:
+      - name: question
+        label: Pertanyaan
+        type: string
+        required: true
+      - name: answer
+        label: Jawaban
+        type: text
+        required: true
+      - name: order
+        label: Urutan Tampil
+        type: number

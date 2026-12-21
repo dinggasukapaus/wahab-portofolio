@@ -6,8 +6,10 @@ Website personal branding & portofolio untuk **Titik Semu** (`@titik.semu_photog
 
 ## Fitur Utama
 
-- **100% Editable via Pages CMS (`.pages.yml`)**
-  - Seluruh teks, label form, placeholder, foto/banner, logo, tautan sosial media, hingga toggle aktif/nonaktif section dan elemen Hero bisa diatur langsung dari panel Pages CMS.
+ - **100% Editable via Pages CMS (`.pages.yml`)**
+   - Seluruh teks, label form, placeholder, foto/banner, logo, tautan sosial media, hingga toggle aktif/nonaktif section dan elemen Hero bisa diatur langsung dari panel Pages CMS.
+   - Termasuk **Trust Bar** (heading klien, statistik, logo klien), **Before/After Showcase**, **Workflow** (judul, langkah, tools), **Testimonials**, **FAQ**, **halaman index & detail portfolio** (SEO, breadcrumb, badge, CTA), serta **label UI global** (lightbox, navbar, back-to-top, `lang` HTML di `site.json`).
+   - Semua koleksi konten (Portfolio Gallery, Graduation Gallery, Pricing, Before/After, Testimonials, FAQ) punya field `order` untuk mengatur urutan tampil, dan karya portfolio punya field `aspectRatio` opsional.
 - **Kategori Dinamis (`type: reference`)**
   - **Kategori Portfolio (`src/content/portfolio-categories/`)**: Tambah, ubah, atau urutkan kategori filter galeri langsung dari CMS — tombol filter di halaman utama otomatis menyesuaikan.
   - **Kategori Price List (`src/content/pricing-categories/`)**: Tambah, ubah, atau urutkan tab harga langsung dari CMS — tab di section Pricing dan grup pilihan di form Contact Us otomatis mengikuti.
@@ -88,6 +90,11 @@ npm run build
    - **Portfolio — Halaman Kategori** (`src/content/portfolio-pages/`) → atur nama kategori, `slug` URL (`/portfolio/{slug}`), urutan tampil, banner, dan toggle tampil/sembunyi. Submenu navbar otomatis mengikuti daftar ini.
    - **Portfolio — Tab** (`src/content/portfolio-tabs/`) → satu file per tab. Isi `page` dengan slug halaman induk (mis. `couple`), lalu atur `name`, `slug`, `order`, judul, deskripsi, **Galeri** (foto/video + rasio + caption), dan **Paket Harga** khusus tab tersebut. Untuk paket *by dealing*, isi `priceLabel` dengan `By Dealing` dan biarkan `pricePrefix`/`unit` kosong.
    - Ingin menambah tab baru? Cukup tambah file JSON baru di `src/content/portfolio-tabs/` dan isi `page` sesuai halaman induknya — tab otomatis muncul tanpa perlu mengubah kode.
-6. **Catatan Media & Video:**
+ 6. **Koleksi Konten Lain:**
+   - **Before/After Showcase** (`src/content/before-after/`) → pasangan foto before/after dengan label dan urutan.
+   - **Testimonials** (`src/content/testimonials/`) → nama, peran, isi testimoni, dan urutan.
+   - **FAQ** (`src/content/faq/`) → pertanyaan, jawaban, dan urutan.
+   - **Label UI Global** (`src/content/site.json` → `ui`) → teks/aria label lightbox, tombol menu mobile, navigasi, dan back-to-top.
+7. **Catatan Media & Video:**
    - **Foto / Banner:** Kompres ke WebP/JPEG/PNG (disarankan lebar maks. `1600px`, ukuran `< 4 MB`) agar halaman cepat dimuat di mobile.
    - **Video Google Drive:** Pastikan akses link video diset ke **Anyone with the link** agar embed di lightbox dapat diputar.

@@ -11,6 +11,7 @@
     "primaryCtaLabel": "Explore Our Story",
     "showScrollCue": true,
     "scrollCueLabel": "Scroll",
+    "scrollCueAriaLabel": "Scroll to About section",
     "heroPoster": "/media/photos/hero-banner.jpg"
   },
   "aboutSection": {
@@ -23,34 +24,41 @@
     "storyTitle": "Crafting Honest Frames in Motion & Stills",
     "storyBody": "Titik Semu lahir dari keyakinan bahwa setiap momen—baik potret intim, karya komersial, maupun langkah kecil menuju babak baru—layak diabadikan tanpa kehilangan kejujurannya. Melalui perpaduan fotografi editorial dan videografi naratif, kami merangkai cahaya, ritme, dan rasa menjadi karya visual yang tetap hangat untuk dikenang bertahun-tahun mendatang.",
     "aboutImage": "/media/photos/hero-banner.jpg",
+    "imageAlt": "Titik Semu Photography & Videography",
     "imageCaptionLeft": "Photo & Video Storytelling",
     "imageCaptionRight": "@titik.semu_photography",
     "instagramLabel": "Follow @titik.semu_photography",
     "instagramUrl": "https://www.instagram.com/titik.semu_photography/"
   },
   "worksSection": {
-    "enabled": true,
+    "enabled": false,
     "eyebrow": "PORTFOLIO GALLERY",
     "title": "Selected Works",
     "subtitle": "Kurasi foto dan video pilihan dalam rasio asli — klik karya untuk melihat detail penuh atau memutar video.",
-    "allFilterLabel": "All Works"
+    "allFilterLabel": "All Works",
+    "filterAriaLabel": "Filter portfolio works",
+    "cardFallbackPrefix": "Selected Work"
   },
   "graduationSection": {
-    "enabled": true,
+    "enabled": false,
     "eyebrow": "SPECIAL FEATURE",
     "title": "Graduation Moments",
     "subtitle": "Merayakan hari kelulusan Anda dengan sesi foto dan video yang natural, hangat, dan berkesan bersama keluarga maupun sahabat.",
     "instagramLabel": "@titik.semu_graduation",
     "instagramUrl": "https://www.instagram.com/titik.semu_graduation/",
     "galleryTitle": "Graduation Photo & Video Gallery",
+    "galleryEyebrow": "Graduation Gallery • @titik.semu_graduation",
     "pricingTitle": "Graduation Price List",
-    "pricingSubtitle": "Pilih paket wisuda yang sesuai dengan kebutuhan Anda—klik tombol untuk langsung mengisi form pemesanan."
+    "pricingSubtitle": "Pilih paket wisuda yang sesuai dengan kebutuhan Anda—klik tombol untuk langsung mengisi form pemesanan.",
+    "defaultPackageCtaLabel": "Select Package"
   },
   "pricingSection": {
     "enabled": true,
     "eyebrow": "INVESTMENT & PACKAGES",
     "title": "Pricing & Packages",
-    "subtitle": "Pilih paket layanan foto atau video Anda. Klik tombol pada paket untuk langsung terisi di formulir Contact Us."
+    "subtitle": "Pilih paket layanan foto atau video Anda. Klik tombol pada paket untuk langsung terisi di formulir Contact Us.",
+    "tabsAriaLabel": "Pricing category tabs",
+    "defaultPackageCtaLabel": "Choose Package"
   },
   "footerCta": {
     "eyebrow": "CONTACT US",
@@ -61,6 +69,11 @@
     "secondaryButtonLabel": "Send Email",
     "showFooterLogo": true,
     "copyrightText": "© 2026 Titik Semu. All rights reserved.",
+    "selectedPackagePrefix": "Paket terpilih:",
+    "resetPackageLabel": "Reset",
+    "resetPackageAriaLabel": "Reset selected package",
+    "waFallbackText": "Pesan WhatsApp siap dikirim. Jika jendela WhatsApp tidak terbuka otomatis, klik",
+    "waFallbackLinkLabel": "buka WhatsApp di sini",
     "contactForm": {
       "nameLabel": "Name",
       "namePlaceholder": "Nama lengkap Anda",
@@ -75,24 +88,111 @@
     }
   },
   "trustBar": {
-    "enabled": false
+    "enabled": false,
+    "clientsHeading": "Brand & Studio Kolaborasi",
+    "stats": [
+      { "value": "180+", "label": "Proyek Video Selesai" },
+      { "value": "1.400+", "label": "Foto Di-Retouch" },
+      { "value": "48 Jam", "label": "Rata-rata First Draft" },
+      { "value": "4K / 10-Bit", "label": "Color Pipeline" }
+    ],
+    "clientLogos": [
+      { "name": "VELVET ROAST", "logo": "/media/logos/client-velvet.svg" },
+      { "name": "AURORA SKIN", "logo": "/media/logos/client-aurora.svg" },
+      { "name": "KINETIC LAB", "logo": "/media/logos/client-kinetic.svg" },
+      { "name": "NOIR ATELIER", "logo": "/media/logos/client-noir.svg" },
+      { "name": "ORBIT MEDIA", "logo": "/media/logos/client-orbit.svg" }
+    ]
   },
   "beforeAfterSection": {
-    "enabled": false
+    "enabled": false,
+    "eyebrow": "THE DIFFERENCE",
+    "title": "Before & After",
+    "subtitle": ""
   },
   "workflowSection": {
-    "enabled": false
+    "enabled": false,
+    "eyebrow": "WORKFLOW & TOOLS",
+    "title": "Proses Kerja Rapi & Terstruktur",
+    "steps": [
+      {
+        "stepNumber": "01",
+        "title": "Kirim Brief & Raw File",
+        "description": "Unggah materi mentah ke Google Drive atau Frame.io beserta referensi mood, musik, dan target rasio."
+      },
+      {
+        "stepNumber": "02",
+        "title": "Editing & Color Pass",
+        "description": "Kami menyusun alur cerita, ritme cut, sound design, atau retouching detail dengan manajemen warna terkalibrasi."
+      },
+      {
+        "stepNumber": "03",
+        "title": "Review & Revisi Terarah",
+        "description": "Anda menerima preview beresolusi bersih untuk memberi catatan revisi berbasis timestamp atau detail foto."
+      },
+      {
+        "stepNumber": "04",
+        "title": "Final Master Delivery",
+        "description": "File final siap tayang (16:9, 9:16, TIFF/JPEG/PSD) dikirim rapi tanpa watermark setelah pelunasan."
+      }
+    ],
+    "toolsTitle": "Pipeline & Software Standar Industri",
+    "tools": [
+      { "name": "DaVinci Resolve Studio", "category": "Color Grading & Finishing", "icon": "" },
+      { "name": "Adobe Premiere Pro", "category": "Commercial & Narrative Cut", "icon": "" },
+      { "name": "After Effects", "category": "Motion Graphics & Cleanup", "icon": "" },
+      { "name": "Adobe Photoshop", "category": "High-End Retouching", "icon": "" },
+      { "name": "Capture One Pro", "category": "RAW Processing & Tethering", "icon": "" }
+    ]
   },
   "testimonialsSection": {
-    "enabled": false
+    "enabled": false,
+    "eyebrow": "CLIENT FEEDBACK",
+    "title": "Dipercaya Kreator, Fotografer & Brand"
   },
   "faqSection": {
-    "enabled": false
+    "enabled": false,
+    "eyebrow": "FAQ",
+    "title": "Pertanyaan yang Sering Diajukan"
   },
   "portfolioPagesSection": {
     "enabled": true,
     "eyebrow": "PORTFOLIO",
     "title": "Pilih Kategori Ceritamu",
-    "subtitle": "Enam kategori dengan galeri foto & video serta price list masing-masing — klik untuk masuk ke halaman kategori."
+    "subtitle": "Enam kategori dengan galeri foto & video serta price list masing-masing — klik untuk masuk ke halaman kategori.",
+    "cardCtaLabel": "Lihat Galeri",
+    "tabSingularLabel": "Tab",
+    "tabPluralLabel": "Tabs"
+  },
+  "portfolioIndexPage": {
+    "metaTitle": "Portfolio",
+    "metaDescription": "Kategori portfolio Titik Semu: Couple, Graduation, Family Moment, Event, Photo Shout, dan Product.",
+    "bannerImage": "/media/photos/hero-banner.jpg",
+    "bannerAlt": "Portfolio Titik Semu",
+    "eyebrow": "Portfolio",
+    "title": "Pilih Ceritamu",
+    "subtitle": "Enam kategori, masing-masing dengan tab dan price list sendiri. Klik salah satu untuk melihat galeri foto & video.",
+    "breadcrumbHomeLabel": "Home",
+    "breadcrumbCurrentLabel": "Portfolio"
+  },
+  "portfolioDetailPage": {
+    "metaTitleTemplate": "{title} Portfolio",
+    "metaDescriptionFallback": "{title} portfolio by Titik Semu.",
+    "breadcrumbHomeLabel": "Home",
+    "breadcrumbPortfolioLabel": "Portfolio",
+    "tabsAriaLabel": "Portfolio tabs",
+    "tabsCountLabel": "Tab",
+    "photoBadgeLabel": "Photo",
+    "videoBadgeLabel": "Video",
+    "emptyGalleryText": "Galeri untuk tab ini belum diisi. Tambahkan foto atau video lewat Pages CMS.",
+    "priceListEyebrow": "Price List",
+    "priceListTitleTemplate": "{tab} — Paket & Harga",
+    "priceListHint": "Klik paket untuk mengisi form pemesanan di bagian Contact Us.",
+    "defaultPackageCtaLabel": "Pilih Paket",
+    "ctaEyebrow": "Siap Booking?",
+    "ctaTitleTemplate": "Diskusikan kebutuhan {category} Anda",
+    "ctaDescription": "Pilih paket di atas atau hubungi kami langsung lewat WhatsApp untuk penawaran khusus.",
+    "ctaBackLabel": "Semua Kategori",
+    "ctaContactLabel": "Hubungi Kami"
   }
 }

@@ -1,5 +1,5 @@
 ---
-import { withBase, type PortfolioPageItem } from '../lib/content';
+import { landing, withBase, type PortfolioPageItem } from '../lib/content';
 
 interface Props {
   page: PortfolioPageItem;
@@ -10,6 +10,10 @@ interface Props {
 const { page, tabsCount = 0, index = 0 } = Astro.props;
 const href = withBase(`/portfolio/${page.slug}`);
 const cover = page.bannerImage ? withBase(page.bannerImage) : '';
+const section = landing.portfolioPagesSection;
+const ctaLabel = section?.cardCtaLabel || 'Lihat Galeri';
+const tabSingularLabel = section?.tabSingularLabel || 'Tab';
+const tabPluralLabel = section?.tabPluralLabel || 'Tabs';
 ---
 
 <a
@@ -40,7 +44,7 @@ const cover = page.bannerImage ? withBase(page.bannerImage) : '';
     {tabsCount > 0 && (
       <div class="absolute top-4 left-4 flex items-center gap-2">
         <span class="rounded-full border border-[#F8F8F8]/25 bg-[#434343]/70 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
-          {tabsCount} {tabsCount > 1 ? 'Tabs' : 'Tab'}
+          {tabsCount} {tabsCount > 1 ? tabPluralLabel : tabSingularLabel}
         </span>
       </div>
     )}
@@ -61,7 +65,7 @@ const cover = page.bannerImage ? withBase(page.bannerImage) : '';
       )}
 
       <span class="mt-4 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#F7C873] uppercase">
-        <span>Lihat Galeri</span>
+        <span>{ctaLabel}</span>
         <span
           aria-hidden="true"
           class="inline-block transition-transform duration-300 group-hover:translate-x-1"

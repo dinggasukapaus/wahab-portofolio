@@ -1,4 +1,5 @@
 {
+  "language": "id",
   "brandName": "TITIK SEMU",
   "brandTagline": "Photography & Videography Studio",
   "logoMark": "/media/logos/titik-semu-mark.png",
@@ -71,5 +72,15 @@
     "metaTitle": "Titik Semu — Photography, Videography & Graduation Storytelling",
     "metaDescription": "Personal branding fotografi, videografi, dan dokumentasi wisuda oleh Titik Semu. Mengabadikan cerita visual yang hangat, jujur, dan abadi.",
     "ogImage": "/media/photos/hero-banner.jpg"
+  },
+  "ui": {
+    "lightboxAriaLabel": "Gallery Preview",
+    "lightboxCloseLabel": "Close ✕",
+    "lightboxTip": "Tip: Swipe left/right or use arrow keys to browse",
+    "backToTopLabel": "Back to top",
+    "menuToggleLabel": "Toggle navigation menu",
+    "primaryNavLabel": "Primary Navigation",
+    "secondaryNavLabel": "Secondary Navigation",
+    "mobileNavLabel": "Mobile Navigation"
   }
 }

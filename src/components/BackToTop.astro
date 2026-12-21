@@ -1,9 +1,14 @@
+---
+import { site } from '../lib/content';
+const backLabel = site.ui?.backToTopLabel || 'Back to top';
+---
+
 <!-- Floating Back-to-Top Button with Scroll Progress Ring -->
 <button
   type="button"
   id="back-to-top-btn"
-  aria-label="Back to top"
-  title="Back to top"
+  aria-label={backLabel}
+  title={backLabel}
   class="pointer-events-none fixed right-5 bottom-6 z-40 flex h-12 w-12 translate-y-4 cursor-pointer items-center justify-center rounded-full bg-[#434343] text-[#F8F8F8] opacity-0 shadow-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-[#F7C873] hover:text-[#434343] active:scale-90 sm:right-7 sm:bottom-8"
 >
   <!-- Circular Scroll Progress SVG -->

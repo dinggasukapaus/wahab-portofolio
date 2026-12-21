@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PortfolioCategoryCard from '../../components/PortfolioCategoryCard.astro';
 import {
+  landing,
   getPortfolioPages,
   getPortfolioTabsByPage,
   withBase,
@@ -9,36 +10,39 @@ import {
 
 const pages = getPortfolioPages().filter((p) => p.enabled !== false);
 const tabsByPage = getPortfolioTabsByPage();
+const pageCfg = landing.portfolioIndexPage;
 ---
 
 <BaseLayout
-  title="Portfolio"
-  description="Kategori portfolio Titik Semu: Couple, Graduation, Family Moment, Event, Photo Shout, dan Product."
+  title={pageCfg.metaTitle || 'Portfolio'}
+  description={pageCfg.metaDescription || 'Kategori portfolio Titik Semu: Couple, Graduation, Family Moment, Event, Photo Shout, dan Product.'}
 >
   <!-- Banner -->
   <section class="relative flex min-h-[52svh] w-full items-end overflow-hidden bg-[#434343]">
-    <img
-      src={withBase('/media/photos/hero-banner.jpg')}
-      alt="Portfolio Titik Semu"
-      class="absolute inset-0 h-full w-full object-cover object-center"
-      loading="eager"
-    />
+    {pageCfg.bannerImage && (
+      <img
+        src={withBase(pageCfg.bannerImage)}
+        alt={pageCfg.bannerAlt || pageCfg.title || 'Portfolio'}
+        class="absolute inset-0 h-full w-full object-cover object-center"
+        loading="eager"
+      />
+    )}
     <div class="absolute inset-0 bg-gradient-to-t from-[#2a2723]/85 via-[#2a2723]/45 to-[#2a2723]/60" />
 
     <div class="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-12 sm:px-6 sm:pb-16">
       <nav class="font-mono-spec flex items-center gap-2 text-[11px] tracking-[0.18em] text-[#FAEBCD]/75 uppercase" aria-label="Breadcrumb">
-        <a href={withBase('/')} class="transition-colors hover:text-[#F7C873]">Home</a>
+        <a href={withBase('/')} class="transition-colors hover:text-[#F7C873]">{pageCfg.breadcrumbHomeLabel || 'Home'}</a>
         <span aria-hidden="true">/</span>
-        <span class="text-[#F7C873]">Portfolio</span>
+        <span class="text-[#F7C873]">{pageCfg.breadcrumbCurrentLabel || 'Portfolio'}</span>
       </nav>
       <p class="font-mono-spec mt-5 text-xs font-medium tracking-[0.22em] text-[#FAEBCD]/80 uppercase">
-        Portfolio
+        {pageCfg.eyebrow || 'Portfolio'}
       </p>
       <h1 class="font-display mt-2 text-4xl font-semibold tracking-tight text-[#F8F8F8] sm:text-5xl lg:text-6xl">
-        Pilih Ceritamu
+        {pageCfg.title || 'Pilih Ceritamu'}
       </h1>
       <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#FAEBCD]/90 sm:text-base">
-        Enam kategori, masing-masing dengan tab dan price list sendiri. Klik salah satu untuk melihat galeri foto &amp; video.
+        {pageCfg.subtitle}
       </p>
     </div>
   </section>

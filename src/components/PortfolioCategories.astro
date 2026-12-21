@@ -6,7 +6,7 @@ import {
 } from '../lib/content';
 import PortfolioCategoryCard from './PortfolioCategoryCard.astro';
 
-const section = (landing as Record<string, any>).portfolioPagesSection;
+const section = landing.portfolioPagesSection;
 const pages = getPortfolioPages().filter((p) => p.enabled !== false);
 const tabsByPage = getPortfolioTabsByPage();
 ---

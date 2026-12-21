@@ -1,5 +1,6 @@
 ---
 import {
+  landing,
   site,
   withBase,
   getVideoEmbed,
@@ -16,6 +17,9 @@ const { page, tabs } = Astro.props;
 const banner = page.bannerImage ? withBase(page.bannerImage) : '';
 const allTabs = tabs ?? [];
 const defaultTab = allTabs[0];
+const cfg = landing.portfolioDetailPage;
+const fillTemplate = (template: string, vars: Record<string, string>) =>
+  template.replace(/\{(\w+)\}/g, (_, key: string) => vars[key] ?? '');
 ---
 
 <!-- ============ BANNER SECTION ============ -->
@@ -36,9 +40,9 @@ const defaultTab = allTabs[0];
 
   <div class="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-12 sm:px-6 sm:pb-16">
     <nav class="font-mono-spec flex items-center gap-2 text-[11px] tracking-[0.18em] text-[#FAEBCD]/75 uppercase" aria-label="Breadcrumb">
-      <a href={withBase('/')} class="transition-colors hover:text-[#F7C873]">Home</a>
+      <a href={withBase('/')} class="transition-colors hover:text-[#F7C873]">{cfg.breadcrumbHomeLabel || 'Home'}</a>
       <span aria-hidden="true">/</span>
-      <a href={withBase('/portfolio')} class="transition-colors hover:text-[#F7C873]">Portfolio</a>
+      <a href={withBase('/portfolio')} class="transition-colors hover:text-[#F7C873]">{cfg.breadcrumbPortfolioLabel || 'Portfolio'}</a>
       <span aria-hidden="true">/</span>
       <span class="text-[#F7C873]">{page.title}</span>
     </nav>
@@ -59,7 +63,7 @@ const defaultTab = allTabs[0];
 
     {allTabs.length > 0 && (
       <div class="font-mono-spec mt-6 flex flex-wrap items-center gap-2 text-[11px] tracking-[0.16em] text-[#FAEBCD]/70 uppercase">
-        <span>{allTabs.length} Tab</span>
+        <span>{allTabs.length} {cfg.tabsCountLabel || 'Tab'}</span>
         <span aria-hidden="true">·</span>
         <span>{allTabs.map((t) => t.name).join(' / ')}</span>
       </div>
@@ -77,7 +81,7 @@ const defaultTab = allTabs[0];
       <div
         class="flex gap-2 overflow-x-auto py-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="tablist"
-        aria-label="Portfolio tabs"
+        aria-label={cfg.tabsAriaLabel || 'Portfolio tabs'}
       >
         {allTabs.map((tab, idx) => (
           <button
@@ -183,7 +187,7 @@ const defaultTab = allTabs[0];
 
                     <div class="absolute top-3 left-3 z-10">
                       <span class="rounded-full border border-[#F8F8F8]/30 bg-[#434343]/75 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
-                        {isVideo ? 'Video' : 'Photo'}
+                        {isVideo ? cfg.videoBadgeLabel || 'Video' : cfg.photoBadgeLabel || 'Photo'}
                       </span>
                     </div>
 
@@ -216,7 +220,7 @@ const defaultTab = allTabs[0];
           </div>
         ) : (
           <p class="mt-10 rounded-2xl border border-dashed border-[#434343]/20 bg-[#FAEBCD]/30 px-6 py-10 text-center text-sm text-[#434343]/70">
-            Galeri untuk tab ini belum diisi. Tambahkan foto atau video lewat Pages CMS.
+            {cfg.emptyGalleryText || 'Galeri untuk tab ini belum diisi. Tambahkan foto atau video lewat Pages CMS.'}
           </p>
         )}
 
@@ -225,13 +229,13 @@ const defaultTab = allTabs[0];
           <div class="mt-16 border-t border-[#434343]/10 pt-12">
             <div data-reveal class="max-w-2xl">
               <p class="font-mono-spec text-xs font-medium tracking-[0.22em] text-[#434343]/65 uppercase">
-                Price List
+                {cfg.priceListEyebrow || 'Price List'}
               </p>
               <h2 class="font-display mt-2 text-2xl font-semibold tracking-tight text-[#434343] sm:text-3xl">
-                {tab.name} — Paket & Harga
+                {fillTemplate(cfg.priceListTitleTemplate || '{tab} — Paket & Harga', { tab: tab.name })}
               </h2>
               <p class="mt-2 text-sm leading-relaxed text-[#434343]/75">
-                Klik paket untuk mengisi form pemesanan di bagian Contact Us.
+                {cfg.priceListHint || 'Klik paket untuk mengisi form pemesanan di bagian Contact Us.'}
               </p>
             </div>
 
@@ -330,7 +334,7 @@ const defaultTab = allTabs[0];
                           : 'border border-[#434343]/25 bg-[#F8F8F8] text-[#434343] hover:border-[#F7C873] hover:bg-[#F7C873]'
                       }`}
                     >
-                      <span>{pkg.ctaLabel || 'Pilih Paket'}</span>
+                      <span>{pkg.ctaLabel || cfg.defaultPackageCtaLabel || 'Pilih Paket'}</span>
                       <span aria-hidden="true">→</span>
                     </button>
                   </div>
@@ -350,13 +354,13 @@ const defaultTab = allTabs[0];
     <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
       <div class="max-w-2xl">
         <p class="font-mono-spec text-xs font-medium tracking-[0.22em] text-[#434343]/65 uppercase">
-          Siap Booking?
+          {cfg.ctaEyebrow || 'Siap Booking?'}
         </p>
         <h2 class="font-display mt-2 text-2xl font-semibold tracking-tight text-[#434343] sm:text-3xl">
-          Diskusikan kebutuhan {page.title.toLowerCase()} Anda
+          {fillTemplate(cfg.ctaTitleTemplate || 'Diskusikan kebutuhan {category} Anda', { category: page.title.toLowerCase() })}
         </h2>
         <p class="mt-2 text-sm leading-relaxed text-[#434343]/80">
-          Pilih paket di atas atau hubungi kami langsung lewat WhatsApp untuk penawaran khusus.
+          {cfg.ctaDescription || 'Pilih paket di atas atau hubungi kami langsung lewat WhatsApp untuk penawaran khusus.'}
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
@@ -365,13 +369,13 @@ const defaultTab = allTabs[0];
           class="inline-flex items-center gap-2 rounded-full border border-[#434343]/25 bg-[#F8F8F8] px-5 py-3 text-sm font-semibold text-[#434343] transition-all duration-300 hover:border-[#F7C873] hover:bg-[#F7C873] active:scale-95"
         >
           <span aria-hidden="true">←</span>
-          <span>Semua Kategori</span>
+          <span>{cfg.ctaBackLabel || 'Semua Kategori'}</span>
         </a>
         <a
           href="#contact"
           class="inline-flex items-center gap-2 rounded-full bg-[#434343] px-5 py-3 text-sm font-semibold text-[#F8F8F8] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F7C873] hover:text-[#434343] active:scale-95"
         >
-          <span>Hubungi Kami</span>
+          <span>{cfg.ctaContactLabel || 'Hubungi Kami'}</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>

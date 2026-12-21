@@ -83,7 +83,7 @@ const { aboutSection } = landing;
               <div class="overflow-hidden rounded-2xl">
                 <img
                   src={withBase(aboutSection.aboutImage)}
-                  alt="Titik Semu Photography & Videography"
+                  alt={aboutSection.imageAlt || 'Titik Semu Photography & Videography'}
                   loading="lazy"
                   class="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />

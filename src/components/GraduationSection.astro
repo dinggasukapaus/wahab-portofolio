@@ -80,7 +80,7 @@ const gradPackages = getGraduationPricing();
                   data-gallery-item
                   data-gallery-group="graduation"
                   data-title={item.title}
-                  data-eyebrow="Graduation Gallery • @titik.semu_graduation"
+                  data-eyebrow={graduationSection.galleryEyebrow || `${graduationSection.galleryTitle || 'Graduation Gallery'} • ${graduationSection.instagramLabel || '@titik.semu_graduation'}`}
                   data-summary={item.caption || ''}
                   data-thumb={thumbSrc}
                   data-embed-type={embed.type}
@@ -110,7 +110,7 @@ const gradPackages = getGraduationPricing();
                     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a2723]/90 via-[#2a2723]/35 to-transparent opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100" />
 
                     <span class="absolute top-3 left-3 z-10 rounded-full bg-[#434343]/75 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F8F8F8] uppercase backdrop-blur-sm">
-                      {isVideo ? 'Video' : 'Photo'}
+                      {isVideo ? landing.portfolioDetailPage.videoBadgeLabel || 'Video' : landing.portfolioDetailPage.photoBadgeLabel || 'Photo'}
                     </span>
 
                     <div class="pointer-events-none absolute inset-x-0 bottom-0 p-4 pr-14 opacity-100 transition-all duration-300 md:translate-y-1 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100">
@@ -256,7 +256,7 @@ const gradPackages = getGraduationPricing();
                         : 'border border-[#434343]/25 bg-[#FAEBCD]/45 text-[#434343] hover:border-[#F7C873] hover:bg-[#F7C873]'
                     }`}
                   >
-                    <span>{pkg.ctaLabel || 'Select Package'}</span>
+                    <span>{pkg.ctaLabel || graduationSection.defaultPackageCtaLabel || 'Select Package'}</span>
                     <span aria-hidden="true">→</span>
                   </button>
                 </div>

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PortfolioPageView from '../../components/PortfolioPageView.astro';
-import { getPortfolioPages, getPortfolioTabs } from '../../lib/content';
+import { landing, getPortfolioPages, getPortfolioTabs } from '../../lib/content';
 
 export async function getStaticPaths() {
   return getPortfolioPages()
@@ -14,9 +14,18 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 const tabs = getPortfolioTabs(page.slug);
-const metaTitle = `${page.title} Portfolio`;
+const detailCfg = landing.portfolioDetailPage;
+const fillTemplate = (template: string, vars: Record<string, string>) =>
+  template.replace(/\{(\w+)\}/g, (_, key: string) => vars[key] ?? '');
+const metaTitle = fillTemplate(detailCfg.metaTitleTemplate || '{title} Portfolio', {
+  title: page.title,
+});
 const metaDescription =
-  page.subtitle || page.bannerSubtitle || `${page.title} portfolio by Titik Semu.`;
+  page.subtitle ||
+  page.bannerSubtitle ||
+  fillTemplate(detailCfg.metaDescriptionFallback || '{title} portfolio by Titik Semu.', {
+    title: page.title,
+  });
 ---
 
 <BaseLayout title={metaTitle} description={metaDescription} ogImage={page.bannerImage}>

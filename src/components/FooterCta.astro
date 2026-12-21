@@ -100,15 +100,15 @@ const mailUrl = site.contact?.email ? `mailto:${site.contact.email}` : '';
         >
           <div id="selected-package-banner" class="mb-5 hidden items-center justify-between gap-2 rounded-2xl border border-[#F7C873] bg-[#F8F8F8] px-4 py-2.5 text-xs text-[#434343]">
             <span>
-              Paket terpilih: <strong id="selected-package-text" class="font-semibold" />
+              {footerCta.selectedPackagePrefix || 'Paket terpilih:'} <strong id="selected-package-text" class="font-semibold" />
             </span>
             <button
               type="button"
               id="clear-selected-package"
               class="cursor-pointer font-semibold text-[#434343]/60 hover:text-[#434343]"
-              aria-label="Reset selected package"
+              aria-label={footerCta.resetPackageAriaLabel || 'Reset selected package'}
             >
-              Reset
+              {footerCta.resetPackageLabel || 'Reset'}
             </button>
           </div>
 
@@ -218,7 +218,7 @@ const mailUrl = site.contact?.email ? `mailto:${site.contact.email}` : '';
             </div>
 
             <div id="wa-fallback-box" class="hidden rounded-2xl border border-[#F7C873] bg-[#F8F8F8] p-3.5 text-xs text-[#434343]">
-              Pesan WhatsApp siap dikirim. Jika jendela WhatsApp tidak terbuka otomatis, klik{' '}
+              {footerCta.waFallbackText || 'Pesan WhatsApp siap dikirim. Jika jendela WhatsApp tidak terbuka otomatis, klik'}{' '}
               <a
                 id="wa-fallback-link"
                 href="#"
@@ -226,7 +226,7 @@ const mailUrl = site.contact?.email ? `mailto:${site.contact.email}` : '';
                 rel="noopener noreferrer"
                 class="font-semibold underline decoration-[#F7C873] underline-offset-2"
               >
-                buka WhatsApp di sini
+                {footerCta.waFallbackLinkLabel || 'buka WhatsApp di sini'}
               </a>.
             </div>
           </form>

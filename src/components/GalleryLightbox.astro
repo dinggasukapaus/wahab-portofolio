@@ -1,10 +1,15 @@
+---
+import { site } from '../lib/content';
+const ui = site.ui;
+---
+
 <!-- Shared Swipeable Lightbox Modal for Portfolio & Graduation Galleries -->
 <div
   id="gallery-lightbox"
   class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-[#23211e]/90 p-3 opacity-0 backdrop-blur-md transition-opacity duration-300 sm:p-6"
   role="dialog"
   aria-modal="true"
-  aria-label="Gallery Preview"
+  aria-label={ui?.lightboxAriaLabel || 'Gallery Preview'}
 >
   <div
     id="lb-dialog"
@@ -23,7 +28,7 @@
           id="lb-close"
           class="cursor-pointer rounded-full border border-[#434343]/20 bg-[#F8F8F8] px-3 py-1.5 text-xs font-semibold text-[#434343] transition hover:border-[#F7C873] hover:bg-[#F7C873] active:scale-95"
         >
-          Close ✕
+          {ui?.lightboxCloseLabel || 'Close ✕'}
         </button>
       </div>
     </div>
@@ -59,7 +64,7 @@
       <div id="lb-chips" class="flex flex-wrap gap-2 text-xs" />
       <p id="lb-summary" class="text-sm leading-relaxed text-[#434343]/85" />
       <p class="font-mono-spec text-[10px] tracking-wider text-[#434343]/50 uppercase">
-        Tip: Swipe left/right or use arrow keys to browse
+        {ui?.lightboxTip || 'Tip: Swipe left/right or use arrow keys to browse'}
       </p>
     </div>
   </div>

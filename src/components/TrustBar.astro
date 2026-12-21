@@ -23,7 +23,7 @@ const { trustBar } = landing;
       {trustBar.clientLogos && trustBar.clientLogos.length > 0 && (
         <div class="mt-8 border-t border-zinc-900 pt-6">
           <p class="font-mono-spec mb-4 text-[11px] uppercase tracking-widest text-zinc-500">
-            Brand & Studio Kolaborasi
+            {trustBar.clientsHeading || 'Brand & Studio Kolaborasi'}
           </p>
           <div class="grid grid-cols-2 items-center gap-6 sm:grid-cols-3 md:grid-cols-5">
             {trustBar.clientLogos.map((client) => (

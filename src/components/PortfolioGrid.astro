@@ -47,7 +47,7 @@ const categoryNameMap = new Map(categories.map((c) => [c.slug, c.name]));
           style="transition-delay: 100ms;"
           class="inline-flex flex-wrap gap-2"
           role="tablist"
-          aria-label="Filter portfolio works"
+          aria-label={worksSection.filterAriaLabel || 'Filter portfolio works'}
         >
           <button
             type="button"
@@ -97,7 +97,7 @@ const categoryNameMap = new Map(categories.map((c) => [c.slug, c.name]));
               data-gallery-group="portfolio"
               data-category={categorySlug}
               data-title={project.title}
-              data-eyebrow={project.client || `Selected Work #${index + 1}`}
+              data-eyebrow={project.client || `${worksSection.cardFallbackPrefix || 'Selected Work'} #${index + 1}`}
               data-role={project.role || ''}
               data-duration={project.durationOrCount || ''}
               data-tools={project.tools || ''}
@@ -141,7 +141,7 @@ const categoryNameMap = new Map(categories.map((c) => [c.slug, c.name]));
                 <div class="pointer-events-none absolute inset-x-0 bottom-0 p-4 pr-14 opacity-100 transition-all duration-300 sm:p-5 sm:pr-16 md:translate-y-1 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100">
                   <div class="flex items-center justify-between gap-2">
                     <p class="font-mono-spec truncate text-[11px] tracking-wider text-[#FAEBCD]/80 uppercase drop-shadow-sm">
-                      {project.client || `Work #${index + 1}`}
+                      {project.client || `${worksSection.cardFallbackPrefix || 'Selected Work'} #${index + 1}`}
                     </p>
                     {project.durationOrCount && (
                       <span class="font-mono-spec shrink-0 text-[10px] text-[#FAEBCD]/80 drop-shadow-sm">
