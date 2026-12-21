@@ -51,6 +51,10 @@ const tabs = categories.filter((cat) =>
             {tabs.map((tab, idx) => (
               <button
                 type="button"
+                id={`pricing-tab-${tab.slug}`}
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls={`pricing-panel-${tab.slug}`}
                 data-pricing-tab={tab.slug}
                 class={`cursor-pointer px-4 py-2 text-xs font-semibold transition-all duration-300 active:scale-95 sm:text-sm ${
                   idx === 0
@@ -72,6 +76,9 @@ const tabs = categories.filter((cat) =>
         );
         return (
           <div
+            id={`pricing-panel-${tab.slug}`}
+            role="tabpanel"
+            aria-labelledby={`pricing-tab-${tab.slug}`}
             data-pricing-panel={tab.slug}
             class={`mt-12 grid grid-cols-1 gap-6 ${
               packages.length === 1
@@ -254,6 +261,7 @@ const tabs = categories.filter((cat) =>
 
       pricingTabs.forEach((t) => {
         const active = t === tab;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
         t.classList.toggle('text-[#c48a20]', active);
         t.classList.toggle('text-[#434343]/75', !active);
       });

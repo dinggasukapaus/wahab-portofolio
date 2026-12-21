@@ -45,6 +45,8 @@ Website personal branding & portofolio untuk **Titik Semu** (`@titik.semu_photog
 
 - **Palet Warna:** `#F8F8F8` (Canvas), `#FAEBCD` (Warm Cream Highlight), `#F7C873` (Gold Accent & CTA), `#c48a20` (Gold Text on Light), `#434343` (Primary Ink).
 - **Font:** `Playfair Display` (judul & kutipan) + `Plus Jakarta Sans` (teks isi, pricelist, form) + `JetBrains Mono` (label teknis/spec).
+- **Self-Hosted Variable Fonts:** Semua font disimpan lokal di `public/fonts/` (woff2 variable, latin) dan di-preload di `BaseLayout.astro` — tanpa request render-blocking ke Google Fonts.
+- **Optimasi Gambar & Aksesibilitas:** Foto dikompres (maks. 2000px, JPEG q82 progressive, logo mark 128px). Tab Pricing memakai ARIA `role="tab"`/`aria-selected`/`role="tabpanel"` yang valid.
 
 ---
 
@@ -100,5 +102,5 @@ npm run build
    - **FAQ** (`src/content/faq/`) → pertanyaan, jawaban, dan urutan.
    - **Label UI Global** (`src/content/site.json` → `ui`) → teks/aria label lightbox, tombol menu mobile, navigasi, dan back-to-top.
 7. **Catatan Media & Video:**
-   - **Foto / Banner:** Kompres ke WebP/JPEG/PNG (disarankan lebar maks. `1600px`, ukuran `< 4 MB`) agar halaman cepat dimuat di mobile.
+   - **Foto / Banner:** Kompres ke WebP/JPEG/PNG (disarankan lebar maks. `2000px`, ukuran `< 500 KB`) agar halaman cepat dimuat di mobile.
    - **Video Google Drive:** Pastikan akses link video diset ke **Anyone with the link** agar embed di lightbox dapat diputar.
