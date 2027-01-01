@@ -2,7 +2,7 @@
 import { site, withBase } from '../lib/content';
 import NavItem from './NavItem.astro';
 
-const ctaHref = site.contact?.bookingUrl ? site.contact.bookingUrl : '#contact';
+const ctaHref = site.contact?.bookingUrl ? site.contact.bookingUrl : '#contact-form-card';
 const navLinks = site.navLinks ?? [];
 const splitAt = Math.ceil(navLinks.length / 2);
 const leftLinks = navLinks.slice(0, splitAt);
@@ -62,15 +62,20 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
         ))}
       </nav>
 
-      <a
-        href={resolvedCta}
-        target={ctaHref.startsWith('http') ? '_blank' : undefined}
-        rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-        class="nav-cta"
-      >
-        <span>{site.navCtaLabel || 'Book Now'}</span>
-        <span aria-hidden="true" class="nav-cta-arrow">→</span>
-      </a>
+      {site.navCtaEnabled !== false && (
+        <a
+          href={resolvedCta}
+          target={ctaHref.startsWith('http') ? '_blank' : undefined}
+          rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+          class="nav-cta"
+        >
+          <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="4" rx="2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4" />
+          </svg>
+          <span>{site.navCtaLabel || 'Book Now'}</span>
+        </a>
+      )}
 
       <!-- Mobile menu toggle -->
       <button
@@ -133,15 +138,21 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
           </a>
         )
       )}
-      <a
-        href={resolvedCta}
-        target={ctaHref.startsWith('http') ? '_blank' : undefined}
-        rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-        class="nav-drawer-cta"
-      >
-        <span>{site.navCtaLabel || 'Book Now'}</span>
-        <span aria-hidden="true">→</span>
-      </a>
+      {site.navCtaEnabled !== false && (
+        <a
+          href={resolvedCta}
+          target={ctaHref.startsWith('http') ? '_blank' : undefined}
+          rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+          data-mobile-nav-link
+          class="nav-drawer-cta"
+        >
+          <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="4" rx="2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4" />
+          </svg>
+          <span>{site.navCtaLabel || 'Book Now'}</span>
+        </a>
+      )}
     </nav>
   </div>
 </header>
@@ -195,6 +206,7 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
   }
 
   .nav-group {
+    scroll-target-group: auto;
     display: flex;
     align-items: center;
     gap: clamp(18px, 2vw, 34px);
@@ -234,11 +246,11 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
 
   .nav-link:hover::after,
   .nav-link:focus-visible::after,
-  .nav-link[data-nav-active='true']::after {
+  .nav-link:is(:target-current, [data-nav-active='true'])::after {
     transform: scaleX(1);
   }
 
-  .nav-link[data-nav-active='true'] {
+  .nav-link:is(:target-current, [data-nav-active='true']) {
     opacity: 1;
   }
 
@@ -417,6 +429,8 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
     gap: 0.45rem;
     padding: 0.6rem 1.15rem;
     border-radius: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
     background-color: transparent;
     color: #f7c873;
     font-family: var(--font-display);
@@ -480,7 +494,7 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
   /* ---- mobile drawer ---- */
   .nav-drawer {
     pointer-events: none;
-    max-height: 0;
+    block-size: 0;
     overflow: hidden;
     opacity: 0;
     border-top: 1px solid transparent;
@@ -488,7 +502,7 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
     -webkit-backdrop-filter: blur(18px) saturate(180%);
     backdrop-filter: blur(18px) saturate(180%);
     transition:
-      max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      block-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.35s ease,
       border-color 0.35s ease;
   }
@@ -501,12 +515,14 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
     margin: 0 auto;
     padding: 10px clamp(16px, 4vw, 24px) 22px;
     color: #434343;
+    scroll-target-group: auto;
   }
 
   /* Drawer open state, driven by data-menu-open on the header */
   #site-navbar[data-menu-open='true'] .nav-drawer {
     pointer-events: auto;
-    max-height: 70vh;
+    block-size: auto;
+    max-block-size: 70vh;
     opacity: 1;
     overflow-y: auto;
     border-top-color: rgba(67, 67, 67, 0.1);
@@ -535,7 +551,7 @@ const homeHref = isHome ? '#top' : `${normalizedBase}/`;
   }
 
   .nav-drawer-link:hover,
-  .nav-drawer-link[data-nav-active='true'] {
+  .nav-drawer-link:is(:target-current, [data-nav-active='true']) {
     color: #c48a20;
     opacity: 1;
   }

@@ -116,7 +116,7 @@ const ui = site.ui;
       lbSummary.classList.toggle('hidden', !summary);
     }
     if (lbChips) {
-      lbChips.innerHTML = '';
+      lbChips.replaceChildren();
       chips.forEach((chip) => {
         const span = document.createElement('span');
         span.className = ' border border-[#434343]/15 bg-[#FAEBCD]/60 px-3 py-1 text-xs font-medium text-[#434343]';
@@ -130,7 +130,7 @@ const ui = site.ui;
     lbPrev?.classList.toggle('hidden', !showNav);
     lbNext?.classList.toggle('hidden', !showNav);
 
-    lbMediaSlot.innerHTML = '';
+    lbMediaSlot.replaceChildren();
     const aspectClass =
       orientation === 'portrait'
         ? 'aspect-[9/16] max-h-[68vh] w-auto max-w-full'
@@ -184,7 +184,7 @@ const ui = site.ui;
   function closeLightbox() {
     if (!lightbox || !lbDialog || !lbMediaSlot) return;
     isOpen = false;
-    lbMediaSlot.innerHTML = '';
+    lbMediaSlot.replaceChildren();
     lightbox.classList.add('pointer-events-none', 'opacity-0');
     lightbox.classList.remove('opacity-100');
     lbDialog.classList.add('scale-95');

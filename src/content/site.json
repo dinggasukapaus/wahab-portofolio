@@ -40,14 +40,11 @@
       ]
     },
     {
-      "label": "Pricing",
-      "href": "#pricing"
-    },
-    {
       "label": "Contact",
       "href": "#contact"
     }
   ],
+  "navCtaEnabled": true,
   "navCtaLabel": "Book Now",
   "contact": {
     "whatsappNumber": "6281234567890",

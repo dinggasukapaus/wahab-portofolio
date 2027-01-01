@@ -42,8 +42,14 @@
 }
 
 @layer base {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
   html {
     background-color: #F8F8F8;
+    scrollbar-color: #D8D1C5 #F8F8F8;
+    scrollbar-width: thin;
     color: #434343;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -74,19 +80,21 @@
   font-family: var(--font-mono);
 }
 
-/* Custom editorial scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #F8F8F8;
-}
-::-webkit-scrollbar-thumb {
-  background: #D8D1C5;
-  border-radius: 0;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #F7C873;
+/* Custom editorial scrollbar — WebKit fallback for browsers without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F8F8F8;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D8D1C5;
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #F7C873;
+  }
 }
 
 /* Scroll reveal animations — smooth, visible, editorial */

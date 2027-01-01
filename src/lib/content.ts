@@ -142,7 +142,7 @@ export interface PortfolioTabItem {
 }
 
 function sortByOrder<T extends { order?: number }>(items: T[]): T[] {
-  return [...items].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+  return items.toSorted((a, b) => (a.order ?? 999) - (b.order ?? 999));
 }
 
 function unwrapGlob<T extends { order?: number }>(
@@ -180,8 +180,8 @@ export function getPortfolioTabs(pageSlug?: string): PortfolioTabItem[] {
   return filtered
     .map((tab) => ({
       ...tab,
-      gallery: tab.gallery ? [...tab.gallery].sort((a, b) => (a.order ?? 999) - (b.order ?? 999)) : [],
-      pricing: tab.pricing ? [...tab.pricing].sort((a, b) => (a.order ?? 999) - (b.order ?? 999)) : [],
+      gallery: tab.gallery ? tab.gallery.toSorted((a, b) => (a.order ?? 999) - (b.order ?? 999)) : [],
+      pricing: tab.pricing ? tab.pricing.toSorted((a, b) => (a.order ?? 999) - (b.order ?? 999)) : [],
     }))
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.name.localeCompare(b.name));
 }

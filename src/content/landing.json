@@ -49,7 +49,7 @@
     "defaultPackageCtaLabel": "Select Package"
   },
   "pricingSection": {
-    "enabled": true,
+    "enabled": false,
     "eyebrow": "INVESTMENT & PACKAGES",
     "title": "Pricing & Packages",
     "subtitle": "Pilih paket layanan foto atau video Anda. Klik tombol pada paket untuk langsung terisi di formulir Contact Us.",

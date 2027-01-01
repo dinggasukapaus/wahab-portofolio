@@ -143,27 +143,46 @@ const favicon = site.logoMark ? withBase(site.logoMark) : '';
       });
 
       // Highlight active section in Navbar while scrolling
-      const trackedSections = ['about', 'portfolio', 'pricing', 'contact']
-        .map((id) => document.getElementById(id))
-        .filter((el): el is HTMLElement => Boolean(el));
-
-      function updateActiveNav() {
-        if (!trackedSections.length) return;
-        const scrollPos = window.scrollY + (headerEl?.offsetHeight || 64) + 120;
-        let currentId = '';
-        for (const sec of trackedSections) {
-          if (scrollPos >= sec.offsetTop) {
-            currentId = `#${sec.id}`;
-          }
-        }
+      // Native scroll-target-group + :target-current where supported; scroll-position fallback elsewhere
+      function applyActiveNav(currentHref: string) {
         navLinks.forEach((link) => {
-          const isMatch = link.getAttribute('data-nav-link') === currentId;
+          const isMatch = link.getAttribute('data-nav-link') === currentHref;
           link.setAttribute('data-nav-active', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            link.setAttribute('aria-current', 'true');
+          } else {
+            link.removeAttribute('aria-current');
+          }
         });
       }
 
-      window.addEventListener('scroll', updateActiveNav, { passive: true });
-      updateActiveNav();
+      if (CSS.supports('scroll-target-group: auto')) {
+        const syncFromTargetCurrent = () => {
+          const active = document.querySelector<HTMLElement>('[data-nav-link]:target-current');
+          applyActiveNav(active?.getAttribute('data-nav-link') ?? '');
+        };
+        document.addEventListener('scrollend', syncFromTargetCurrent);
+        syncFromTargetCurrent();
+      } else {
+        const trackedSections = ['about', 'portfolio', 'pricing', 'contact']
+          .map((id) => document.getElementById(id))
+          .filter((el): el is HTMLElement => Boolean(el));
+
+        const updateActiveNav = () => {
+          if (!trackedSections.length) return;
+          const scrollPos = window.scrollY + (headerEl?.offsetHeight || 64) + 120;
+          let currentId = '';
+          for (const sec of trackedSections) {
+            if (scrollPos >= sec.offsetTop) {
+              currentId = `#${sec.id}`;
+            }
+          }
+          applyActiveNav(currentId);
+        };
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+      }
 
       if (!('IntersectionObserver' in window)) {
         revealEls.forEach((el) => el.classList.add('is-revealed'));
